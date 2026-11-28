@@ -9,6 +9,7 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,6 +45,8 @@ import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import io.libreware.simplerepeatalarm.Permissions
+
+const val PRIVACY_POLICY_URL = "https://github.com/tfritzy/libreware/blob/master/simple-repeat-alarm/store/privacy-policy.md"
 
 private const val PREFS = "setup"
 private const val KEY_ASKED_NOTIFICATIONS = "asked_notifications"
@@ -167,6 +170,22 @@ fun SetupScreen(
                     optional = true,
                 )
             }
+            Text(
+                "Simple Repeat Alarm collects no data and never uses the internet. Privacy policy",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .padding(top = 8.dp)
+                    .clickable {
+                        runCatching {
+                            context.startActivity(
+                                android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(PRIVACY_POLICY_URL))
+                                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK),
+                            )
+                        }
+                    }
+                    .padding(vertical = 8.dp),
+            )
             Spacer(Modifier.height(16.dp))
         }
 
