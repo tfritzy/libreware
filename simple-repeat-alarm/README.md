@@ -69,7 +69,7 @@ Bump `versionCode`/`versionName` in `android/app/build.gradle.kts` for every upl
 
 ### Google Play submission checklist
 
-- Create the app in Play Console. Package: `io.libreware.simplerepeatalarm`. Enable Play App Signing.
+- Create the app in Play Console. Package: `com.libreware.simplerepeatalarm`. Enable Play App Signing.
 - Store listing: use the text in `store/listing.md`, `store/android/icon-512.png`,
   `store/android/feature-graphic-1024x500.png`, and the six images in `store/android/screenshots/`.
 - App content:
@@ -103,8 +103,8 @@ Run the tests with ⌘U. AlarmKit only rings on a real device, not in the Simula
 
 ### App Store submission checklist
 
-- In App Store Connect create the app with bundle ID `io.libreware.simplerepeatalarm`. The widget uses
-  `io.libreware.simplerepeatalarm.widget`, and Xcode's automatic signing registers both.
+- In App Store Connect create the app with bundle ID `com.libreware.simplerepeatalarm`. The widget uses
+  `com.libreware.simplerepeatalarm.widget`, and Xcode's automatic signing registers both.
 - Product → Archive → Distribute App → App Store Connect.
 - Listing: text from `store/listing.md`, 6.9" iPhone screenshots, privacy policy URL, support URL.
 - **App Privacy**: Data Not Collected. Export compliance is pre-answered (`ITSAppUsesNonExemptEncryption = NO`).

@@ -18,7 +18,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "io.libreware.simplerepeatalarm"
+        applicationId = "com.libreware.simplerepeatalarm"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

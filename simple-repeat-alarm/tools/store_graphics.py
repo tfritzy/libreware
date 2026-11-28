@@ -132,14 +132,14 @@ def frames(shots):
             <div class="copy">
               <div class="kicker">Simple Repeat Alarm</div>
               <h1>The alarm clock with no&nbsp;catch.</h1>
-              <div class="sub" style="opacity:.92">No ads. No subscription. No tracking.<br>Not now, not ever.</div>
+              <div class="sub" style="opacity:.92">No ads, no subscription, no tracking.</div>
             </div>
             {phone(shots['list'], 780, 640)}""")),
 
         ("02-ring-every", page(f"background:{PAPER};color:{INK}", f"""
             <div class="copy">
-              <h1>Ring every 45&nbsp;minutes. <span style="color:{ACCENT}">Or every&nbsp;5.</span></h1>
-              <div class="sub" style="color:#5F5E5A">Pick a start, an end and an interval. It tells you exactly what it will do.</div>
+              <h1>Ring every Tuesday. <span style="color:{ACCENT}">Or every 5&nbsp;minutes.</span></h1>
+              <div class="sub" style="color:#5F5E5A">Pick a start, an end and an interval. The app shows exactly when it will ring.</div>
             </div>
             {phone(shots['edit'], 780, 680)}""")),
 
@@ -162,16 +162,16 @@ def frames(shots):
         ("05-stays-on-phone", page(f"background:#1A1A1C;color:#fff", f"""
             <div class="copy">
               <h1>Your alarms never leave your&nbsp;phone.</h1>
-              <div class="sub" style="color:#B5B5B8">There's no server and no account. The app can't even connect to the internet.</div>
+              <div class="sub" style="color:#B5B5B8">No account, no server. The app doesn't use the internet at all.</div>
             </div>
             {phone(shots['list-dark'], 780, 680, dark=True, bezel='#2a2a2d')}""")),
 
         ("06-should-be-free", page(f"background:{PAPER};color:{INK}", f"""
             <div class="center">
               <img src="{data_uri(ICON)}" style="width:calc(200*var(--u));border-radius:calc(46*var(--u));display:block">
-              <h1 style="font-size:calc(116*var(--u));margin-top:calc(90*var(--u))">Simple software should be&nbsp;<span style="color:{ACCENT}">free.</span></h1>
-              <div class="sub" style="color:#5F5E5A;margin-top:calc(56*var(--u))">An alarm clock is a solved problem. Nobody should be charging you rent for one.</div>
-              <div class="sub" style="color:#5F5E5A">Simple Repeat Alarm is open source and free for good. Read every line of it:</div>
+              <h1 style="font-size:calc(116*var(--u));margin-top:calc(90*var(--u))">Free and <span style="color:{ACCENT}">open&nbsp;source.</span></h1>
+              <div class="sub" style="color:#5F5E5A;margin-top:calc(56*var(--u))">Simple Repeat Alarm is part of Libreware, a small collection of simple apps with no ads or in-app purchases.</div>
+              <div class="sub" style="color:#5F5E5A">The source code is public under the GPL-3.0 license:</div>
               <div class="sub" style="font-weight:700;color:{INK}">github.com/tfritzy/libreware</div>
             </div>
             {brand("GPL-3.0")}""")),

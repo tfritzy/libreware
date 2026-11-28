@@ -1,7 +1,7 @@
 # Generate the Xcode project with:  brew install xcodegen && xcodegen
 name: SimpleRepeatAlarm
 options:
-  bundleIdPrefix: io.libreware
+  bundleIdPrefix: com.libreware
   deploymentTarget:
     iOS: "26.0"
   createIntermediateGroups: true
@@ -42,7 +42,7 @@ targets:
           - UIInterfaceOrientationPortrait
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.libreware.simplerepeatalarm
+        PRODUCT_BUNDLE_IDENTIFIER: com.libreware.simplerepeatalarm
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
     dependencies:
@@ -65,7 +65,7 @@ targets:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.libreware.simplerepeatalarm.widget
+        PRODUCT_BUNDLE_IDENTIFIER: com.libreware.simplerepeatalarm.widget
 
   SimpleRepeatAlarmTests:
     type: bundle.unit-test
@@ -76,7 +76,7 @@ targets:
       - target: SimpleRepeatAlarm
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.libreware.simplerepeatalarm.tests
+        PRODUCT_BUNDLE_IDENTIFIER: com.libreware.simplerepeatalarm.tests
         GENERATE_INFOPLIST_FILE: YES
 
 schemes:

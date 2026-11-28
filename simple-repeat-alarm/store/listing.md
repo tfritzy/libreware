@@ -1,8 +1,7 @@
 # Store listing
 
-The whole pitch is one idea: **an alarm clock with no catch.** No ads, no subscription,
-no tracking, no account, no internet access, and every feature included for everyone.
-Every claim below is true of the shipped app; keep it that way if the app changes.
+Keep the tone plain and factual: say what the app does and what it doesn't do, without
+slogans. Every claim below is true of the shipped app; keep it that way if the app changes.
 
 Graphics: `store/android/` (icon, feature graphic, 6 screenshots). Regenerate them with
 `python tools/store_graphics.py`. For the App Store, capture the four iOS screens and run
@@ -15,44 +14,36 @@ Graphics: `store/android/` (icon, feature graphic, 6 screenshots). Regenerate th
 **App name (≤30):** Simple Repeat Alarm
 
 **Short description (≤80):**
-Repeating & interval alarms. No ads, no subscription, no tracking. No catch.
+Ring every Tuesday, or every 5 minutes. No ads, no subscriptions, no tracking.
 
 **Category:** Tools · **Tags:** Alarm clock, Productivity
+
+**Contact email:** libreware0@gmail.com · **Website / phone:** leave blank
+
+**Privacy policy:** https://github.com/tfritzy/libreware/blob/master/simple-repeat-alarm/store/privacy-policy.md
 
 **Screenshot order:** 01-no-catch, 02-ring-every, 03-no-strings, 04-rings, 05-stays-on-phone, 06-should-be-free
 
 **Full description (≤4000):**
 
-An alarm clock with no catch.
+Simple Repeat Alarm is a straightforward alarm clock for alarms that repeat. Ring every Tuesday at 7:00, or every 5 minutes from 9:00 to 5:00, or both.
 
-Simple Repeat Alarm does what alarm apps should do, and nothing they shouldn't. It rings when you asked it to. That's it. There are no ads, no subscription, no "Pro" version, no account, and no tracking. Every feature is included for everyone, and it will stay that way.
+It's free, with no ads, subscriptions or in-app purchases. It doesn't collect any data or require an account, and it doesn't use the internet, so your alarms stay on your phone.
 
-RING ONCE, ON CERTAIN DAYS, OR EVERY FEW MINUTES
-• Set a one-time alarm, or repeat it on the days you choose
-• Ring every 5 minutes, every 45 minutes or every 2 hours, from a start time until an end time
-• Windows can run past midnight, for night shifts or late study sessions
-• The editor spells out exactly what will happen: "Rings at 9:00 AM, then every 45 min until 5:00 PM, on weekdays."
+Features
+• One-time alarms, or alarms that repeat on the days you choose
+• Ring every 1 minute to 12 hours between a start and an end time, including past midnight
+• A plain summary of each alarm, for example "Rings at 9:00 AM, then every 45 min until 5:00 PM, on weekdays"
+• Full-screen alarm on the lock screen, with Snooze and Dismiss
+• Keeps working while your phone is asleep and after a restart
+• Choose the sound, vibration, gradually increasing volume and how long each alarm rings
+• Labels, adjustable snooze, and light and dark themes
+• A short setup screen that explains each permission Android asks for
 
-Use it to wake up in stages, take breaks, stretch, drink water, take medication, check the oven, or stay on schedule.
+Useful for waking up in stages, regular breaks, stretching, medication, cooking, or anything else that needs a reminder on a schedule.
 
-RINGS WHEN IT SHOULD
-• Wakes your locked screen with big Snooze and Dismiss buttons
-• Keeps ringing on time when your phone is asleep, and after a restart
-• Choose any alarm sound, vibration, gradually increasing volume, and how long each ring lasts
-• A short setup screen walks you through the permissions Android needs, in plain language
-
-NO STRINGS ATTACHED
-• No ads
-• No subscriptions, trials or in-app purchases
-• No sign-up or account
-• No trackers or analytics
-• No internet access at all: the app doesn't request it, so your alarms physically can't leave your phone
-
-WHY IS IT FREE?
-Because an alarm clock is a solved problem, and nobody should be charging rent for one. Simple Repeat Alarm is part of Libreware, a collection of simple, free and open-source apps with no monetization whatsoever. The full source code is public under the GPL-3.0 license, so anyone can check exactly what it does:
-github.com/tfritzy/libreware
-
-If it's useful to you, the best thing you can do is tell a friend who's paying for an alarm app.
+Open source
+Simple Repeat Alarm is part of Libreware, a small collection of free, open-source apps. The source code is available under the GPL-3.0 license at github.com/tfritzy/libreware.
 
 ---
 
@@ -60,10 +51,10 @@ If it's useful to you, the best thing you can do is tell a friend who's paying f
 
 **Name (≤30):** Simple Repeat Alarm
 
-**Subtitle (≤30):** Interval alarms. No catch.
+**Subtitle (≤30):** Repeating & interval alarms
 
 **Promotional text (≤170):**
-Repeating and interval alarms with no ads, no subscription, no tracking and no account. Every feature included, for everyone, for good.
+Ring every Tuesday, or every 5 minutes from 9 to 5. No ads, subscriptions, tracking or account.
 
 **Keywords (≤100, comma-separated, no spaces):**
 interval,repeat,reminder,every,minutes,hourly,timer,wake,snooze,medication,break,stretch,no ads
@@ -72,31 +63,22 @@ interval,repeat,reminder,every,minutes,hourly,timer,wake,snooze,medication,break
 
 **Description (≤4000):**
 
-An alarm clock with no catch.
+Simple Repeat Alarm is a straightforward alarm clock for alarms that repeat. Ring every Tuesday at 7:00, or every 5 minutes from 9:00 to 5:00, or both.
 
-Simple Repeat Alarm does what alarm apps should do, and nothing they shouldn't. It rings when you asked it to. There are no ads, no subscription, no "Pro" version, no account, and no tracking. Every feature is included for everyone, and it will stay that way.
+It's free, with no ads, subscriptions or in-app purchases. It doesn't collect any data or require an account, and your alarms are stored only on your iPhone.
 
-RING ONCE, ON CERTAIN DAYS, OR EVERY FEW MINUTES
-• Set a one-time alarm, or repeat it on the days you choose
-• Ring every 5 minutes, every 45 minutes or every 2 hours, from a start time until an end time
-• Windows can run past midnight
-• The editor spells out exactly what will happen: "Rings at 9:00 AM, then every 45 min until 5:00 PM, on weekdays."
+Features
+• One-time alarms, or alarms that repeat on the days you choose
+• Ring every 1 minute to 12 hours between a start and an end time, including past midnight
+• A plain summary of each alarm, for example "Rings at 9:00 AM, then every 45 min until 5:00 PM, on weekdays"
+• Built on Apple's AlarmKit, so alarms ring in Silent mode and during Focus
+• Full-screen alert on the Lock Screen, with a snooze countdown in the Dynamic Island
+• Labels and adjustable snooze
 
-RINGS LIKE A REAL ALARM
-• Built on Apple's AlarmKit, so alarms ring even in Silent mode and through Focus
-• Full-screen alert on the Lock Screen
-• Snooze countdown on the Lock Screen and in the Dynamic Island
+Useful for waking up in stages, regular breaks, stretching, medication, cooking, or anything else that needs a reminder on a schedule.
 
-NO STRINGS ATTACHED
-• No ads
-• No subscriptions, trials or in-app purchases
-• No sign-up or account
-• No trackers or analytics
-• Your alarms are stored only on your iPhone
-
-WHY IS IT FREE?
-Because an alarm clock is a solved problem, and nobody should be charging rent for one. Simple Repeat Alarm is part of Libreware, a collection of simple, free and open-source apps with no monetization whatsoever. The full source code is public under the GPL-3.0 license:
-github.com/tfritzy/libreware
+Open source
+Simple Repeat Alarm is part of Libreware, a small collection of free, open-source apps. The source code is available under the GPL-3.0 license at github.com/tfritzy/libreware.
 
 **App Privacy:** Data Not Collected.
 
@@ -104,4 +86,4 @@ github.com/tfritzy/libreware
 
 ## What's new (1.0.0)
 
-First release. Every feature, free, forever.
+First release.
