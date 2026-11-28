@@ -1,0 +1,89 @@
+# Generate the Xcode project with:  brew install xcodegen && xcodegen
+name: SimpleRepeatAlarm
+options:
+  bundleIdPrefix: io.libreware
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Set your Apple Developer Team ID here (or in Xcode > Signing & Capabilities).
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  SimpleRepeatAlarm:
+    type: application
+    platform: iOS
+    sources:
+      - SimpleRepeatAlarm
+      - Shared
+    info:
+      path: SimpleRepeatAlarm/Info.plist
+      properties:
+        CFBundleDisplayName: Repeat Alarm
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSAlarmKitUsageDescription: Simple Repeat Alarm schedules the alarms you create so they ring on time, even in Silent mode or a Focus.
+        NSSupportsLiveActivities: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.libreware.simplerepeatalarm
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - target: AlarmWidget
+        embed: true
+
+  AlarmWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - AlarmWidget
+      - Shared
+    info:
+      path: AlarmWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Repeat Alarm
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.libreware.simplerepeatalarm.widget
+
+  SimpleRepeatAlarmTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - SimpleRepeatAlarmTests
+    dependencies:
+      - target: SimpleRepeatAlarm
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.libreware.simplerepeatalarm.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  SimpleRepeatAlarm:
+    build:
+      targets:
+        SimpleRepeatAlarm: all
+    test:
+      targets:
+        - SimpleRepeatAlarmTests

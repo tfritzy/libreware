@@ -1,0 +1,24 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Clock face drawn as a three-quarter "repeat" arc with an arrow head. -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,34 A20,20 0 1,0 74,54"
+        android:strokeWidth="5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M74,44 L80.5,54.5 L67.5,54.5 Z" />
+    <!-- Hands -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,43 L54,54 L61,58"
+        android:strokeWidth="4.5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Simple Repeat Alarm</string>
+    <string name="alarm">Alarm</string>
+    <string name="snooze">Snooze</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="cancel_snooze">Cancel snooze</string>
+    <string name="snoozed_until">Snoozed until %1$s</string>
+    <string name="channel_ringing">Ringing alarms</string>
+    <string name="channel_ringing_desc">Shows the alarm while it rings</string>
+    <string name="channel_ringing_quiet">Ringing alarm (screen open)</string>
+    <string name="channel_status">Snoozed and missed alarms</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+    <color name="accent">#E4572E</color>
+    <color name="window_light">#FAFAF8</color>
+    <color name="window_dark">#0F0F10</color>
+</resources>
