@@ -6,8 +6,7 @@ import com.google.android.play.core.review.ReviewManagerFactory
 
 /**
  * Asks for a Play Store rating, but only from people who clearly use the app: at least
- * [MIN_RINGS] alarms handled, [MIN_DAYS] days after first use, and at most once every
- * [REASK_DAYS] days. Google Play further limits how often the dialog really appears.
+ * [MIN_RINGS] alarms handled and [MIN_DAYS] days after first use. Asks at most once, ever.
  */
 object ReviewPrompt {
     private const val PREFS = "review"
@@ -16,7 +15,6 @@ object ReviewPrompt {
     private const val KEY_LAST_ASKED = "last_asked"
     private const val MIN_RINGS = 10
     private const val MIN_DAYS = 7L
-    private const val REASK_DAYS = 120L
     private const val DAY_MS = 24 * 60 * 60 * 1000L
 
     // Device-protected so alarms that ring before the first unlock still count.
@@ -38,7 +36,7 @@ object ReviewPrompt {
 
         val qualifies = p.getInt(KEY_RINGS, 0) >= MIN_RINGS &&
             now - p.getLong(KEY_FIRST_USE, now) >= MIN_DAYS * DAY_MS &&
-            now - p.getLong(KEY_LAST_ASKED, 0L) >= REASK_DAYS * DAY_MS
+            !p.contains(KEY_LAST_ASKED)
         if (!qualifies) return
 
         p.edit().putLong(KEY_LAST_ASKED, now).apply()
