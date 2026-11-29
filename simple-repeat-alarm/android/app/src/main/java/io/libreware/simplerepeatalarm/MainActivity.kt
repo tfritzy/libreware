@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import io.libreware.simplerepeatalarm.alarm.AlarmScheduler
+import io.libreware.simplerepeatalarm.alarm.RingService
 import io.libreware.simplerepeatalarm.data.Alarm
 import io.libreware.simplerepeatalarm.data.AlarmStore
 import io.libreware.simplerepeatalarm.ui.AlarmActions
@@ -43,6 +44,11 @@ class MainActivity : ComponentActivity() {
         // Idempotent: re-arms everything in case the app was force-stopped or restored from backup.
         AlarmScheduler.scheduleAll(this)
         setContent { AppTheme { AppRoot() } }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (RingService.ringing.value == null) ReviewPrompt.maybeAsk(this)
     }
 }
 

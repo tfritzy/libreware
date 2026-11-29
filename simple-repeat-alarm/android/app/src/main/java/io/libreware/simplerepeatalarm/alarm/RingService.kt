@@ -117,8 +117,14 @@ class RingService : Service() {
                     startRinging(alarm)
                 }
             }
-            ACTION_SNOOZE -> snoozeCurrent()
-            ACTION_DISMISS -> stopRinging()
+            ACTION_SNOOZE -> {
+                if (current != null) io.libreware.simplerepeatalarm.ReviewPrompt.recordRingHandled(this)
+                snoozeCurrent()
+            }
+            ACTION_DISMISS -> {
+                if (current != null) io.libreware.simplerepeatalarm.ReviewPrompt.recordRingHandled(this)
+                stopRinging()
+            }
             ACTION_SCREEN_SHOWN, ACTION_SCREEN_HIDDEN -> current?.let {
                 val visible = intent.action == ACTION_SCREEN_SHOWN
                 if (visible != screenVisible) {

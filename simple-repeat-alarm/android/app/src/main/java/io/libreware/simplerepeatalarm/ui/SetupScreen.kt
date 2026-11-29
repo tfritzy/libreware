@@ -136,7 +136,7 @@ fun SetupScreen(
             if (Permissions.fullScreenApplies) {
                 Step(
                     title = "Show on lock screen",
-                    body = "When your phone is locked, alarms fill the screen. While you're using it, they appear as a banner." +
+                    body = "Lets alarms wake your screen when your phone is locked." +
                         if (status.fullScreen) "" else " Turn on the switch on the next screen.",
                     done = status.fullScreen,
                     action = "Open",

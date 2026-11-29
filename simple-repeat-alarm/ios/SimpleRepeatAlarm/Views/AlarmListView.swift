@@ -1,7 +1,9 @@
+import StoreKit
 import SwiftUI
 
 struct AlarmListView: View {
     @Environment(AlarmStore.self) private var store
+    @Environment(\.requestReview) private var requestReview
     @State private var editing: EditTarget?
     @State private var showSetup = false
     @State private var toast: String?
@@ -62,6 +64,13 @@ struct AlarmListView: View {
             message: { Text(store.errorMessage ?? "") }
         )
         .overlay(alignment: .bottom) { toastView }
+        .task {
+            // Ask regular users for a rating, after the list has settled on screen.
+            try? await Task.sleep(for: .seconds(2))
+            if ReviewPrompt.shouldAsk(hasEnabledAlarm: store.alarms.contains(where: \.enabled)) {
+                requestReview()
+            }
+        }
         .animation(.snappy, value: toast)
     }
 
