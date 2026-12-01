@@ -104,6 +104,20 @@ def phone(shot, width_u, top_u, dark=False, left="50%", bezel="#0c0c0c"):
       <div class="screen"><img src="{data_uri(shot)}">{status_bar(dark) if DRAW_STATUS_BAR else ""}</div></div>"""
 
 
+def crop(shot, x, y, w, h, width_u):
+    """A piece of a 1080-wide capture (x, y, w, h in capture pixels), shown width_u units wide."""
+    k = width_u / w
+    return (f"<div style='position:relative;overflow:hidden;width:calc({width_u}*var(--u));"
+            f"height:calc({h * k:.1f}*var(--u))'><img src='{data_uri(shot)}' style='position:absolute;"
+            f"width:calc({1080 * k:.1f}*var(--u));left:calc({-x * k:.1f}*var(--u));"
+            f"top:calc({-y * k:.1f}*var(--u))'></div>")
+
+
+def card(inner):
+    return (f"<div style='background:{PAPER};border-radius:calc(44*var(--u));padding:calc(28*var(--u));"
+            f"box-shadow:0 calc(18*var(--u)) calc(60*var(--u)) rgba(0,0,0,.10)'>{inner}</div>")
+
+
 def page(body_style, inner):
     return f"<!doctype html><html><head><meta charset='utf-8'><style>{BASE_CSS}</style></head><body style='{body_style}'>{inner}</body></html>"
 
@@ -137,12 +151,19 @@ def frames(shots):
             </div>
             {phone(shots['list'], 780, 640)}""")),
 
-        ("02-interval", page(f"background:{PAPER};color:{INK}", f"""
+        # Real pieces of the editor (Android capture coordinates), enlarged.
+        ("02-interval", page(f"background:#EFEEEA;color:{INK}", f"""
             <div class="copy">
               <h1>Every 45 minutes,<br>9 to 5.</h1>
               <div class="sub" style="color:#5F5E5A">Any interval, any hours, any days.</div>
             </div>
-            {phone(shots['edit'], 780, 560)}""")),
+            <div style="position:absolute;left:calc(70*var(--u));right:calc(70*var(--u));top:calc(600*var(--u));
+                        display:flex;flex-direction:column;gap:calc(52*var(--u))">
+              {card(crop(shots['edit'], 36, 876, 1008, 290, 884))}
+              {card(crop(shots['edit'], 42, 1226, 996, 378, 884))}
+              {card(crop(shots['edit'], 60, 590, 960, 120, 884))}
+            </div>
+            {brand()}""")),
 
         ("03-nothing-to-unlock", page(f"background:{PAPER};color:{INK}", f"""
             <div class="center">
