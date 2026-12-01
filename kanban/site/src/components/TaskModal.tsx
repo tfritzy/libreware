@@ -35,11 +35,11 @@ export function TaskModal({
   return (
     <>
       <div
-        className="fixed left-0 top-0 h-screen w-screen bg-zinc-900/25"
+        className="fixed left-0 top-0 h-screen w-screen bg-zinc-950/25"
         onClick={() => close()}
       />
 
-      <div className="w-300 max-w-[90%] px-3 py-2 pb-6 grow-3 text-zinc-200 bg-zinc-800 border border-zinc-700 shadow-2xl shadow-black/40 rounded-2xl fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+      <div className="w-300 max-w-[90%] px-3 py-2 pb-6 grow-3 text-zinc-200 bg-zinc-900 border border-zinc-700 shadow-2xl shadow-black/40 rounded-2xl fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
         <Input
           value={name}
           ref={inputRef}
