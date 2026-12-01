@@ -165,7 +165,7 @@ def frames(shots):
               <img src="{data_uri(ICON)}" style="width:calc(200*var(--u));border-radius:calc(46*var(--u));display:block">
               <h1 style="font-size:calc(116*var(--u));margin-top:calc(90*var(--u))">Free and <span style="color:{ACCENT}">open&nbsp;source.</span></h1>
               <div class="sub" style="color:#5F5E5A;margin-top:calc(56*var(--u))">Made by Libreware: small, useful apps with no ads and no in-app purchases.</div>
-              <div class="sub" style="color:#5F5E5A">Read the code:</div>
+              <div class="sub" style="color:#5F5E5A">See the repository:</div>
               <div class="sub" style="font-weight:700;color:{INK}">github.com/tfritzy/libreware</div>
             </div>
             {brand("GPL-3.0")}""")),
