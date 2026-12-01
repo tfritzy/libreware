@@ -5,7 +5,9 @@ Layout units scale with the canvas width, so the same frames render for Google P
 (1080x1920) and the App Store (1320x2868).
 
 Usage:
-    python tools/store_graphics.py                # Google Play set + feature graphic
+    python tools/store_graphics.py                # Google Play set + feature graphic, every language
+                                                  # (English in store/android/screenshots,
+                                                  #  others in store/android/screenshots-<lang>)
     python tools/store_graphics.py --ios DIR      # App Store set, using iOS screenshots in DIR
                                                   # (list.png, edit.png, ring.png, list-dark.png)
 """
@@ -16,6 +18,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from store_copy import COPY  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ICON = os.path.join(ROOT, "store", "android", "icon-512.png")
@@ -46,12 +51,12 @@ def data_uri(path):
 # Building blocks. 1u = 1/1080 of the canvas width.
 
 BASE_CSS = f"""
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=block');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=block');
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
 html, body {{ width: 100vw; height: 100vh; overflow: hidden; }}
 body {{
   --u: calc(100vw / 1080);
-  font-family: 'Inter', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Inter', 'Noto Sans JP', 'Noto Sans Devanagari', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   position: relative;
 }}
@@ -76,6 +81,9 @@ h1 {{ font-size: calc(96 * var(--u)); line-height: 1.02; font-weight: 800; lette
   display: flex; align-items: center; gap: calc(24 * var(--u)); font-size: calc(34 * var(--u)); font-weight: 600; }}
 .brand img {{ width: calc(76 * var(--u)); border-radius: calc(18 * var(--u)); }}
 .brand .muted {{ font-weight: 500; opacity: .6; margin-left: auto; }}
+/* Tight tracking suits Latin display type, not Japanese or Devanagari. */
+body.wide h1, body.wide .sub, body.wide .kicker {{ letter-spacing: 0; }}
+body.wide h1 {{ line-height: 1.2; }}
 .status {{
   position: absolute; left: 0; right: 0; top: 0; height: 5%;
   display: flex; align-items: center; justify-content: space-between;
@@ -118,24 +126,30 @@ def card(inner):
             f"box-shadow:0 calc(18*var(--u)) calc(60*var(--u)) rgba(0,0,0,.10)'>{inner}</div>")
 
 
+LANG = "en-US"
+
+
 def page(body_style, inner):
-    return f"<!doctype html><html><head><meta charset='utf-8'><style>{BASE_CSS}</style></head><body style='{body_style}'>{inner}</body></html>"
+    cls = "wide" if LANG in ("ja-JP", "hi-IN") else ""
+    return (f"<!doctype html><html lang='{LANG}'><head><meta charset='utf-8'><style>{BASE_CSS}</style></head>"
+            f"<body class='{cls}' style='{body_style}'>{inner}</body></html>")
 
 
 # --------------------------------------------------------------------------------------------
 # The frames.
 
-def brand(free_line="Free · Open source"):
+def brand(free_line=None):
+    free_line = free_line or COPY[LANG]["brand_free"]
     return f"""<div class="brand"><img src="{data_uri(ICON)}"><span>Simple Repeat Alarm</span><span class="muted">{free_line}</span></div>"""
 
 
 def frames(shots):
+    c = COPY[LANG]
     check = (f"<svg viewBox='0 0 24 24' style='width:calc(56*var(--u));height:calc(56*var(--u));flex:none'>"
              f"<circle cx='12' cy='12' r='12' fill='{ACCENT}'/>"
              "<path d='M7 12.5l3.2 3.2L17 9' stroke='#fff' stroke-width='2.4' fill='none' "
              "stroke-linecap='round' stroke-linejoin='round'/></svg>")
-    included = ["Unlimited alarms", "Any interval, 1 minute to 12 hours", "Any days of the week",
-                "Your own alarm sounds", "Snooze, vibration and ring length", "Light and dark themes"]
+    included = c["included"]
     included_rows = "".join(
         f"<div style='display:flex;align-items:center;gap:calc(34*var(--u));font-size:calc(48*var(--u));"
         f"font-weight:600;letter-spacing:-.015em;padding:calc(26*var(--u)) 0;"
@@ -146,16 +160,16 @@ def frames(shots):
         ("01-no-ads", page(f"background:{ACCENT};color:#fff", f"""
             <div class="copy">
               <div class="kicker">Simple Repeat Alarm</div>
-              <h1>No ads.<br>No Pro version.<br>No subscription.</h1>
-              <div class="sub" style="opacity:.92">Repeating alarms with every feature included.</div>
+              <h1>{c["no_ads"]}</h1>
+              <div class="sub" style="opacity:.92">{c["list_sub"]}</div>
             </div>
-            {phone(shots['list'], 780, 640)}""")),
+            {phone(shots['list'], 780, 700)}""")),
 
         # Real pieces of the editor (Android capture coordinates), enlarged.
         ("02-interval", page(f"background:#EFEEEA;color:{INK}", f"""
             <div class="copy">
-              <h1>Every 45 minutes,<br>9 to 5.</h1>
-              <div class="sub" style="color:#5F5E5A">Any interval, any hours, any days.</div>
+              <h1>{c["interval_h1"]}</h1>
+              <div class="sub" style="color:#5F5E5A">{c["interval_sub"]}</div>
             </div>
             <div style="position:absolute;left:calc(70*var(--u));right:calc(70*var(--u));top:calc(600*var(--u));
                         display:flex;flex-direction:column;gap:calc(52*var(--u))">
@@ -167,26 +181,26 @@ def frames(shots):
 
         ("03-nothing-to-unlock", page(f"background:{PAPER};color:{INK}", f"""
             <div class="center">
-              <div class="kicker" style="color:{ACCENT};opacity:1">All included</div>
-              <h1 style="font-size:calc(120*var(--u))">Nothing to unlock.</h1>
+              <div class="kicker" style="color:{ACCENT};opacity:1">{c["kicker_all"]}</div>
+              <h1 style="font-size:calc(120*var(--u))">{c["unlock_h1"]}</h1>
               <div style="margin-top:calc(60*var(--u))">{included_rows}</div>
-              <div class="sub" style="margin-top:calc(60*var(--u));color:#5F5E5A">Every feature works for everyone, from the first launch.</div>
+              <div class="sub" style="margin-top:calc(60*var(--u));color:#5F5E5A">{c["unlock_sub"]}</div>
             </div>
             {brand()}""")),
 
         ("04-dismiss-and-done", page(f"background:{NIGHT};color:#fff", f"""
             <div class="copy">
-              <h1>Dismiss it, and you're&nbsp;done.</h1>
-              <div class="sub" style="color:#B5B5B8">No ad after your alarm. No upsell. Snooze or dismiss in one&nbsp;tap.</div>
+              <h1>{c["dismiss_h1"]}</h1>
+              <div class="sub" style="color:#B5B5B8">{c["dismiss_sub"]}</div>
             </div>
             {phone(shots['ring'], 560, 640, bezel='#2a2a2d')}""")),
 
         ("05-open-source", page(f"background:{PAPER};color:{INK}", f"""
             <div class="center">
               <img src="{data_uri(ICON)}" style="width:calc(200*var(--u));border-radius:calc(46*var(--u));display:block">
-              <h1 style="font-size:calc(116*var(--u));margin-top:calc(90*var(--u))">Free and <span style="color:{ACCENT}">open&nbsp;source.</span></h1>
-              <div class="sub" style="color:#5F5E5A;margin-top:calc(56*var(--u))">Made by Libreware: small, useful apps with no ads and no in-app purchases.</div>
-              <div class="sub" style="color:#5F5E5A">See the repository:</div>
+              <h1 style="font-size:calc(116*var(--u));margin-top:calc(90*var(--u))">{c["oss"][0]}<span style="color:{ACCENT}">{c["oss"][1]}</span></h1>
+              <div class="sub" style="color:#5F5E5A;margin-top:calc(56*var(--u))">{c["oss_sub"]}</div>
+              <div class="sub" style="color:#5F5E5A">{c["see_repo"]}</div>
               <div class="sub" style="font-weight:700;color:{INK}">github.com/tfritzy/libreware</div>
             </div>
             {brand("GPL-3.0")}""")),
@@ -194,14 +208,15 @@ def frames(shots):
 
 
 def feature_graphic(shots):
+    c = COPY[LANG]
     return page(f"background:{ACCENT};color:#fff;--u:calc(100vw/1024)", f"""
       <div style="position:absolute;left:calc(64*var(--u));top:calc(70*var(--u));width:calc(560*var(--u))">
         <div style="display:flex;align-items:center;gap:calc(20*var(--u))">
           <img src="{data_uri(ICON)}" style="width:calc(64*var(--u));border-radius:calc(15*var(--u));box-shadow:0 0 0 calc(2*var(--u)) rgba(255,255,255,.35)">
           <span style="font-size:calc(28*var(--u));font-weight:700;letter-spacing:-.01em">Simple Repeat Alarm</span>
         </div>
-        <div style="font-size:calc(58*var(--u));line-height:1.05;font-weight:800;letter-spacing:-.035em;margin-top:calc(40*var(--u));white-space:nowrap">No ads.<br>No Pro version.<br>No subscription.</div>
-        <div style="font-size:calc(25*var(--u));font-weight:600;margin-top:calc(26*var(--u));opacity:.92">Repeating alarms with every feature included</div>
+        <div style="font-size:calc(58*var(--u));line-height:1.05;font-weight:800;letter-spacing:-.035em;margin-top:calc(40*var(--u));white-space:nowrap">{c["no_ads"]}</div>
+        <div style="font-size:calc(25*var(--u));font-weight:600;margin-top:calc(26*var(--u));opacity:.92">{c["fg_sub"]}</div>
       </div>
       {phone(shots['list'], 330, 64, left="83%")}""")
 
@@ -230,7 +245,16 @@ def render(browser, html, out, w, h, tmp):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ios", help="directory with iOS screenshots (list.png, edit.png, ring.png, list-dark.png)")
+    ap.add_argument("--lang", action="append", help="only these languages (default: all in store_copy.py)")
     args = ap.parse_args()
+    for lang in args.lang or COPY:
+        build(lang, args)
+
+
+def build(lang, args):
+    global LANG
+    LANG = lang
+    suffix = "" if lang == "en-US" else f"-{lang}"
     browser = find_browser()
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -238,19 +262,19 @@ def main():
             global DRAW_STATUS_BAR
             DRAW_STATUS_BAR = False
             shots = {k: os.path.join(args.ios, f"{k}.png") for k in ["list", "edit", "ring", "list-dark"]}
-            out_dir = os.path.join(ROOT, "store", "ios", "screenshots-6.9in")
+            out_dir = os.path.join(ROOT, "store", "ios", "screenshots-6.9in" + suffix)
             size = (1320, 2868)
         else:
             raw = os.path.join(ROOT, "store", "android", "raw")
             shots = {k: os.path.join(raw, f"raw-{k}.png") for k in ["list", "edit", "ring", "list-dark"]}
-            out_dir = os.path.join(ROOT, "store", "android", "screenshots")
+            out_dir = os.path.join(ROOT, "store", "android", "screenshots" + suffix)
             size = (1080, 1920)
         os.makedirs(out_dir, exist_ok=True)
         for name, html in frames(shots):
             render(browser, html, os.path.join(out_dir, name + ".png"), *size, tmp)
         if not args.ios:
             render(browser, feature_graphic(shots),
-                   os.path.join(ROOT, "store", "android", "feature-graphic-1024x500.png"), 1024, 500, tmp)
+                   os.path.join(ROOT, "store", "android", f"feature-graphic-1024x500{suffix}.png"), 1024, 500, tmp)
 
 
 if __name__ == "__main__":
