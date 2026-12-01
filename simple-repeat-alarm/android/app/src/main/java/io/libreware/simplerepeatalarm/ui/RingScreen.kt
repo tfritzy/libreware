@@ -62,7 +62,7 @@ fun RingScreen(ringing: Ringing, onSnooze: () -> Unit, onDismiss: () -> Unit) {
         )
         Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.Bottom) {
-            Text(time, fontSize = 96.sp, fontWeight = FontWeight.Thin, letterSpacing = (-3).sp)
+            Text(time, fontSize = 96.sp, fontWeight = FontWeight.Thin, letterSpacing = tightSpacing(time, (-3).sp))
             if (period != null) {
                 Spacer(Modifier.width(8.dp))
                 Text(period, fontSize = 26.sp, fontWeight = FontWeight.Light, modifier = Modifier.padding(bottom = 20.dp))

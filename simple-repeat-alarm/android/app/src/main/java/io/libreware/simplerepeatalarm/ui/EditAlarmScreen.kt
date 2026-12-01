@@ -138,7 +138,7 @@ fun EditAlarmScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Row(verticalAlignment = Alignment.Bottom) {
-                    Text(time, fontSize = 72.sp, fontWeight = FontWeight.Light, letterSpacing = (-2).sp)
+                    Text(time, fontSize = 72.sp, fontWeight = FontWeight.Light, letterSpacing = tightSpacing(time, (-2).sp))
                     if (period != null) {
                         Spacer(Modifier.width(6.dp))
                         Text(period, fontSize = 22.sp, modifier = Modifier.padding(bottom = 14.dp))

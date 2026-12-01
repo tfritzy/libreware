@@ -202,7 +202,7 @@ private fun AlarmCard(
                     )
                 }
                 Row(verticalAlignment = Alignment.Bottom) {
-                    Text(time, style = TimeStyle, color = primaryText)
+                    Text(time, style = TimeStyle, color = primaryText, letterSpacing = tightSpacing(time, (-1).sp))
                     if (period != null) {
                         Spacer(Modifier.width(4.dp))
                         Text(

@@ -168,3 +168,10 @@ fun describeAlarm(context: Context, alarm: Alarm): String {
     return if (dayPhrase == null) context.getString(R.string.desc_interval_once, start, every, end)
     else tidy(context.getString(R.string.desc_interval_days, start, every, end, dayPhrase))
 }
+
+/**
+ * Tight tracking for the big clock digits, but only for Latin digits: Arabic-Indic and Bengali
+ * digits come from a fallback font, and negative spacing clips their last glyph.
+ */
+fun tightSpacing(text: String, amount: androidx.compose.ui.unit.TextUnit): androidx.compose.ui.unit.TextUnit =
+    if (text.all { it.code < 128 }) amount else androidx.compose.ui.unit.TextUnit(0f, androidx.compose.ui.unit.TextUnitType.Sp)

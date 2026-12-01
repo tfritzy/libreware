@@ -156,7 +156,13 @@ def capture(play, tmp):
     sh(f"input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}")
     time.sleep(2)
     screencap(os.path.join(out_dir, "raw-edit.png"))
-    crops = edit_crops(ui_nodes())
+    nodes = ui_nodes()
+    try:
+        crops = edit_crops(nodes)
+    except StopIteration:
+        for n in sorted(nodes, key=lambda n: n[1][1]):
+            print("   ", n)
+        sys.exit(f"{play}: couldn't find the editor parts to crop")
     with open(os.path.join(out_dir, "crops.json"), "w", encoding="utf-8") as f:
         json.dump(crops, f, indent=1)
     sh("input keyevent 4")
@@ -193,20 +199,22 @@ def edit_crops(nodes):
     big = [n for n in by_y if re.fullmatch(r"\d{1,2}:\d\d", n[0])]
     summary = next(n for n in by_y if big and n[1][1] > big[0][1][3] and len(n[0]) > 12)
     l, t, r, btm = summary[1]
-    s["summary"] = [36, t - 24, 1008, btm - t + 48]
+    s["summary"] = [36, t - 24, 1008, btm - t + 30]
 
     # Days: section label down to the line under the day toggles.
-    days_label = next(n for n in by_y if n[1][1] > btm and len(n[0]) < 20)
+    # (skipping the "Next in 1 h 18 min" line, the only short line with digits)
+    days_label = next(n for n in by_y if n[1][1] > btm and len(n[0]) < 20 and not re.search(r"\d", n[0]))
     after = [n for n in by_y if n[1][1] > days_label[1][3]]
-    toggles = [n for n in after if len(n[0]) <= 3]
+    short = [n for n in after if len(n[0]) <= 3]
+    toggles = [n for n in short if abs(n[1][1] - short[0][1][1]) < 20]  # one row of day buttons
     days_line = next(n for n in after if toggles and n[1][1] > toggles[-1][1][3])
-    s["days"] = [36, days_label[1][1] - 26, 1008, days_line[1][3] - days_label[1][1] + 52]
+    s["days"] = [36, days_label[1][1] - 26, 1008, days_line[1][3] - days_label[1][1] + 40]
 
     # Interval group: "Ring every" row down to the "N rings" line.
     rest = [n for n in by_y if n[1][1] > days_line[1][3]]
     rings_line = next(n for n in rest if re.search(r"\d", n[0]) and len(n[0]) > 12)
     top = rest[0][1][1]
-    s["interval"] = [42, top - 50, 996, rings_line[1][3] - top + 80]
+    s["interval"] = [42, top - 50, 996, rings_line[1][3] - top + 98]
     return s
 
 

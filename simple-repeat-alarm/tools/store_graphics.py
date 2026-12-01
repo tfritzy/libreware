@@ -52,7 +52,7 @@ def data_uri(path):
 # Building blocks. 1u = 1/1080 of the canvas width.
 
 BASE_CSS = f"""
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=block');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=block');
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
 html, body {{ width: 100vw; height: 100vh; overflow: hidden; }}
 body {{
@@ -80,6 +80,7 @@ h1 {{ font-size: calc(96 * var(--u)); line-height: 1.02; font-weight: 800; lette
 .center > * + * {{ margin-top: calc(32 * var(--u)); }}
 .brand {{ position: absolute; left: calc(80 * var(--u)); right: calc(80 * var(--u)); bottom: calc(110 * var(--u));
   display: flex; align-items: center; gap: calc(24 * var(--u)); font-size: calc(34 * var(--u)); font-weight: 600; }}
+.brand span:first-of-type {{ white-space: nowrap; }}
 .brand img {{ width: calc(76 * var(--u)); border-radius: calc(18 * var(--u)); }}
 .brand .muted {{ font-weight: 500; opacity: .6; margin-left: auto; }}
 /* Tight tracking suits Latin display type, not Japanese or Devanagari. */
@@ -131,7 +132,7 @@ def card(inner):
 LANG = "en-US"
 # Scripts whose own font should lead (Latin, Cyrillic and Vietnamese use Inter).
 SCRIPT_FONT = {"ja-JP": "Noto Sans JP", "ko-KR": "Noto Sans KR", "zh-CN": "Noto Sans SC", "zh-TW": "Noto Sans TC",
-               "ar": "Noto Sans Arabic", "ur": "Noto Nastaliq Urdu", "bn-BD": "Noto Sans Bengali", "th": "Noto Sans Thai",
+               "ar": "Noto Sans Arabic", "ur": "Noto Sans Arabic", "bn-BD": "Noto Sans Bengali", "th": "Noto Sans Thai",
                "hi-IN": "Noto Sans Devanagari"}
 # Loose tracking and taller lines for scripts that don't suit tight Latin display type.
 WIDE = set(SCRIPT_FONT)
