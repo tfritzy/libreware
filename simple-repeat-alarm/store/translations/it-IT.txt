@@ -1,0 +1,27 @@
+Simple Repeat Alarm
+Sveglie ripetute e a intervalli. Niente pubblicità, versione Pro o abbonamento.
+
+Sveglie ripetute e a intervalli, con tutte le funzioni gratis.
+
+Niente pubblicità, niente versione Pro, niente abbonamento e nessun account. Niente è bloccato e niente si mette in mezzo quando suona una sveglia.
+
+COSA FA
+• Suona ogni pochi minuti o ore tra due orari qualsiasi, da ogni minuto a ogni 12 ore
+• Si ripete nei giorni della settimana che vuoi, oppure suona una volta sola
+• Sveglie illimitate, ognuna con etichetta, suono, vibrazione, posticipo e durata propri
+• Gestisce fasce orarie che superano la mezzanotte
+• Descrive ogni sveglia in parole semplici, per esempio "Suona alle 9:00, poi ogni 45 min fino alle 17:00, nei giorni feriali"
+• Mostra la sveglia a tutto schermo sulla schermata di blocco. Posticipa o disattiva con un tocco
+• Suona in orario anche con il telefono in standby e dopo un riavvio
+
+COSA NON FA
+• Mostrare pubblicità
+• Bloccare funzioni dietro una versione a pagamento o un abbonamento
+• Chiederti di registrarti
+• Raccogliere o condividere dati
+• Usare internet. Non chiede nemmeno il permesso
+
+PERCHÉ È GRATIS
+Simple Repeat Alarm è realizzata da Libreware, un piccolo progetto che crea app utili senza monetizzazione. Il codice sorgente è pubblico con licenza GPL-3.0 su github.com/tfritzy/libreware.
+
+Ideale per allenamenti a intervalli, studio, pause regolari, farmaci, cucina e risvegli graduali.

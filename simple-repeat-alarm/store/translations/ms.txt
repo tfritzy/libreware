@@ -1,0 +1,27 @@
+Simple Repeat Alarm
+Penggera berulang dan selang masa. Tiada iklan, versi Pro atau langganan.
+
+Penggera berulang dan selang masa, dengan semua ciri percuma.
+
+Tiada iklan, tiada versi Pro, tiada langganan dan tiada akaun. Tiada apa-apa yang dikunci, dan tiada apa-apa yang mengganggu apabila penggera berbunyi.
+
+APA YANG IA LAKUKAN
+• Berbunyi setiap beberapa minit atau jam antara mana-mana dua masa, dari setiap 1 minit hingga setiap 12 jam
+• Berulang pada mana-mana hari dalam minggu, atau berbunyi sekali sahaja
+• Penggera tanpa had, setiap satu dengan label, bunyi, getaran, tunda dan tempoh bunyi tersendiri
+• Menyokong tempoh masa yang melepasi tengah malam
+• Menerangkan setiap penggera dalam ayat mudah, contohnya "Berbunyi pada 9:00, kemudian setiap 45 min hingga 17:00, pada hari bekerja"
+• Menunjukkan penggera skrin penuh pada skrin kunci. Tunda atau matikan dengan satu ketikan
+• Berbunyi tepat pada masanya semasa telefon tidur, dan selepas dimulakan semula
+
+APA YANG IA TIDAK LAKUKAN
+• Menunjukkan iklan
+• Mengunci ciri di sebalik versi berbayar atau langganan
+• Meminta anda mendaftar
+• Mengumpul atau berkongsi data
+• Menggunakan internet. Ia tidak meminta kebenaran itu pun
+
+KENAPA PERCUMA
+Simple Repeat Alarm dibuat oleh Libreware, projek kecil yang membina apl berguna tanpa monetisasi. Kod sumbernya terbuka di bawah lesen GPL-3.0 di github.com/tfritzy/libreware.
+
+Sesuai untuk latihan selang masa, sesi belajar, rehat berkala, ubat, memasak dan bangun secara beransur.

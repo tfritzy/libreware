@@ -149,3 +149,8 @@ COPY = {
         fg_sub="Alarm berulang dengan semua fitur tersedia",
     ),
 }
+
+
+from store_copy_more import MORE  # noqa: E402
+
+COPY.update(MORE)

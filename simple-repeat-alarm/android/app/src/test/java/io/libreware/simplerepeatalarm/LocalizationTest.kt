@@ -27,7 +27,10 @@ import java.util.Locale
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class LocalizationTest {
-    private val languages = listOf("en", "es", "pt", "de", "fr", "ja", "hi", "in")
+    private val languages = listOf(
+        "en", "es", "pt", "de", "fr", "ja", "hi", "in", "ru", "uk", "pl", "it", "nl", "tr", "vi", "th",
+        "ms", "ko", "zh-Hans", "zh-Hant", "ar", "ur", "bn",
+    )
     private val weekdays = setOf(DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.THURSDAY, DayOfWeek.FRIDAY)
     private val now = ZonedDateTime.of(2026, 11, 25, 8, 0, 0, 0, ZoneId.of("America/New_York"))
 

@@ -51,6 +51,96 @@
             "state": "translated",
             "value": "Simple Repeat Alarm menjadwalkan alarm yang Anda buat agar berbunyi tepat waktu, bahkan dalam mode Senyap atau Fokus."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجدول Simple Repeat Alarm المنبّهات التي تنشئها لترن في وقتها، حتى في الوضع الصامت أو وضع التركيز."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarm আপনার তৈরি অ্যালার্মগুলো সময়সূচিতে রাখে, যাতে সাইলেন্ট মোড বা ফোকাসেও সেগুলো ঠিক সময়ে বাজে।"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarm programma le sveglie che crei perché suonino in orario, anche in modalità silenziosa o Full immersion."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarm은 무음 모드나 집중 모드에서도 제시간에 울리도록 사용자가 만든 알람을 예약합니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarm menjadualkan penggera yang anda buat supaya berbunyi tepat pada masanya, walaupun dalam mod Senyap atau Fokus."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarm plant de wekkers die je maakt, zodat ze op tijd afgaan, ook in de stille modus of een focus."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarm planuje utworzone przez Ciebie alarmy, aby dzwoniły punktualnie, nawet w trybie cichym lub skupienia."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarm устанавливает созданные вами будильники, чтобы они звонили вовремя, даже в беззвучном режиме или в режиме фокусирования."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarm ตั้งเวลาปลุกที่คุณสร้างไว้ให้ดังตรงเวลา แม้อยู่ในโหมดเงียบหรือโหมดโฟกัส"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarm, oluşturduğunuz alarmları sessiz modda veya odak modunda bile zamanında çalması için planlar."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarm встановлює створені вами будильники, щоб вони дзвонили вчасно, навіть у беззвучному режимі чи режимі зосередження."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarm آپ کے بنائے ہوئے الارمز شیڈول کرتا ہے تاکہ وہ خاموش موڈ یا فوکس میں بھی وقت پر بجیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarm lên lịch các báo thức bạn tạo để chúng reo đúng giờ, kể cả ở chế độ Im lặng hoặc Tập trung."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarm 会安排你创建的闹钟，让它们准时响铃，即使在静音模式或专注模式下也是如此。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarm 會排定你建立的鬧鐘，讓它們準時響鈴，即使在靜音模式或專注模式下也一樣。"
+          }
         }
       }
     }

@@ -1,0 +1,27 @@
+Simple Repeat Alarm
+Tekrarlayan ve aralıklı alarmlar. Reklam yok, Pro sürüm yok, abonelik yok.
+
+Tekrarlayan ve aralıklı alarmlar, tüm özellikler ücretsiz.
+
+Reklam yok, Pro sürüm yok, abonelik yok, hesap yok. Hiçbir şey kilitli değil ve alarm çaldığında hiçbir şey önünüze çıkmaz.
+
+NELER YAPAR
+• İstediğiniz iki saat arasında birkaç dakikada veya saatte bir çalar; her dakikadan her 12 saate kadar
+• Haftanın istediğiniz günlerinde tekrarlar ya da yalnızca bir kez çalar
+• Sınırsız alarm; her birinin kendi etiketi, sesi, titreşimi, ertelemesi ve çalma süresi
+• Gece yarısını geçen zaman aralıklarını destekler
+• Her alarmı sade bir cümleyle anlatır, örneğin "Hafta içi 9:00 saatinde çalar, ardından 17:00 saatine kadar her 45 dk çalar"
+• Kilit ekranında tam ekran alarm gösterir. Tek dokunuşla erteleyin veya kapatın
+• Telefon uykudayken ve yeniden başlatıldıktan sonra bile zamanında çalar
+
+NELER YAPMAZ
+• Reklam göstermez
+• Özellikleri ücretli sürüme ya da aboneliğe kilitlemez
+• Kayıt olmanızı istemez
+• Veri toplamaz ve paylaşmaz
+• İnternet kullanmaz. Bu izni istemez bile
+
+NEDEN ÜCRETSİZ
+Simple Repeat Alarm, para kazanma amacı olmadan faydalı uygulamalar yapan küçük bir proje olan Libreware tarafından geliştirildi. Kaynak kodu GPL-3.0 lisansıyla github.com/tfritzy/libreware adresinde herkese açık.
+
+Aralıklı antrenman, ders çalışma, düzenli molalar, ilaçlar, yemek yapma ve adım adım uyanmak için ideal.

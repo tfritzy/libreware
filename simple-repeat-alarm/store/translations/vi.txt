@@ -1,0 +1,27 @@
+Simple Repeat Alarm
+Báo thức lặp lại theo chu kỳ. Không quảng cáo, không bản Pro, không thuê bao.
+
+Báo thức lặp lại và theo chu kỳ, mọi tính năng đều miễn phí.
+
+Không quảng cáo, không bản Pro, không gói thuê bao và không cần tài khoản. Không có gì bị khóa, và không có gì cản trở bạn khi báo thức reo.
+
+ỨNG DỤNG LÀM ĐƯỢC GÌ
+• Reo mỗi vài phút hoặc vài giờ giữa hai mốc giờ bất kỳ, từ mỗi 1 phút đến mỗi 12 giờ
+• Lặp lại vào bất kỳ ngày nào trong tuần, hoặc chỉ reo một lần
+• Không giới hạn số báo thức, mỗi báo thức có nhãn, âm thanh, rung, báo lại và thời gian reo riêng
+• Hỗ trợ khung giờ kéo qua nửa đêm
+• Mô tả mỗi báo thức bằng câu đơn giản, ví dụ "Reo lúc 9:00, sau đó mỗi 45 phút đến 17:00, vào ngày thường"
+• Hiện báo thức toàn màn hình trên màn hình khóa. Báo lại hoặc tắt chỉ với một chạm
+• Reo đúng giờ khi điện thoại đang ngủ, và cả sau khi khởi động lại
+
+ỨNG DỤNG KHÔNG LÀM GÌ
+• Hiển thị quảng cáo
+• Khóa tính năng sau bản trả phí hoặc gói thuê bao
+• Yêu cầu bạn đăng ký
+• Thu thập hay chia sẻ dữ liệu
+• Dùng internet. Thậm chí không xin quyền này
+
+VÌ SAO MIỄN PHÍ
+Simple Repeat Alarm do Libreware phát triển, một dự án nhỏ làm ứng dụng hữu ích mà không kiếm tiền. Mã nguồn được công khai theo giấy phép GPL-3.0 tại github.com/tfritzy/libreware.
+
+Phù hợp cho tập luyện ngắt quãng, học bài, nghỉ giải lao đều đặn, uống thuốc, nấu ăn và thức dậy từ từ.

@@ -12,6 +12,7 @@ import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
+import java.time.format.DecimalStyle
 import java.time.format.TextStyle
 import java.time.temporal.TemporalAccessor
 import java.time.temporal.WeekFields
@@ -20,25 +21,31 @@ import java.util.Locale
 fun is24Hour(context: Context): Boolean = DateFormat.is24HourFormat(context)
 
 fun formatTime(context: Context, hour: Int, minute: Int): String {
-    val pattern = if (is24Hour(context)) "H:mm" else "h:mm a"
-    return LocalTime.of(hour, minute).format(DateTimeFormatter.ofPattern(pattern, Locale.getDefault()))
+    val locale = Locale.getDefault()
+    // 12-hour patterns come from the locale, so AM/PM lands where it belongs ("오전 9:00", "上午9:00").
+    val pattern = if (is24Hour(context)) "H:mm" else DateFormat.getBestDateTimePattern(locale, "hmma")
+    return LocalTime.of(hour, minute).format(formatter(pattern))
+}
+
+/** A formatter that also uses the locale's digits (Arabic-Indic, Bengali, ...), like the rest of the UI. */
+private fun formatter(pattern: String): DateTimeFormatter {
+    val locale = Locale.getDefault()
+    return DateTimeFormatter.ofPattern(pattern, locale).withDecimalStyle(DecimalStyle.of(locale))
 }
 
 /** "7:30" and "AM" separately (period is null in 24-hour mode). */
 fun timeParts(context: Context, hour: Int, minute: Int): Pair<String, String?> {
     val t = LocalTime.of(hour, minute)
     return if (is24Hour(context)) {
-        t.format(DateTimeFormatter.ofPattern("H:mm")) to null
+        t.format(formatter("H:mm")) to null
     } else {
-        t.format(DateTimeFormatter.ofPattern("h:mm")) to t.format(DateTimeFormatter.ofPattern("a", Locale.getDefault()))
+        t.format(formatter("h:mm")) to t.format(formatter("a"))
     }
 }
 
 /** Formats a date with the locale's own ordering for the given skeleton, e.g. "EEEMMMd". */
-fun formatDate(date: TemporalAccessor, skeleton: String): String {
-    val locale = Locale.getDefault()
-    return DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale).format(date)
-}
+fun formatDate(date: TemporalAccessor, skeleton: String): String =
+    formatter(DateFormat.getBestDateTimePattern(Locale.getDefault(), skeleton)).format(date)
 
 /** Days of the week in the order the user's locale expects (Sunday or Monday first). */
 fun orderedWeek(): List<DayOfWeek> {

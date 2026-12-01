@@ -1,0 +1,27 @@
+Simple Repeat Alarm
+Herhalende en intervalwekkers. Geen advertenties, geen Pro-versie, geen abo.
+
+Herhalende en intervalwekkers, met alle functies gratis.
+
+Geen advertenties, geen Pro-versie, geen abonnement en geen account. Niets is vergrendeld en niets zit in de weg als een wekker afgaat.
+
+WAT HET DOET
+• Gaat om de paar minuten of uren af tussen twee willekeurige tijden, van elke minuut tot elke 12 uur
+• Herhaalt op elke gewenste dag van de week, of gaat één keer af
+• Onbeperkt wekkers, elk met een eigen label, geluid, trilling, snooze en afgaanduur
+• Werkt met periodes die over middernacht heen lopen
+• Beschrijft elke wekker in gewone taal, bijvoorbeeld 'Gaat af om 9:00, daarna elke 45 min tot 17:00, op werkdagen'
+• Toont de wekker schermvullend op het vergrendelscherm. Snoozen of uitzetten met één tik
+• Gaat op tijd af terwijl je telefoon slaapt, en na een herstart
+
+WAT HET NIET DOET
+• Advertenties tonen
+• Functies achter een betaalde versie of abonnement zetten
+• Je laten registreren
+• Gegevens verzamelen of delen
+• Internet gebruiken. Het vraagt die toestemming niet eens
+
+WAAROM GRATIS
+Simple Repeat Alarm is gemaakt door Libreware, een klein project dat handige apps maakt zonder verdienmodel. De broncode is openbaar onder de GPL-3.0-licentie op github.com/tfritzy/libreware.
+
+Handig voor intervaltraining, studeren, vaste pauzes, medicijnen, koken en geleidelijk wakker worden.

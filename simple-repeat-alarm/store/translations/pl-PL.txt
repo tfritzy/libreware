@@ -1,0 +1,27 @@
+Simple Repeat Alarm
+Alarmy cykliczne i interwałowe. Bez reklam, bez wersji Pro, bez subskrypcji.
+
+Alarmy cykliczne i interwałowe, wszystkie funkcje za darmo.
+
+Bez reklam, bez wersji Pro, bez subskrypcji i bez konta. Nic nie jest zablokowane i nic nie przeszkadza, gdy dzwoni alarm.
+
+CO POTRAFI
+• Dzwoni co kilka minut lub godzin między dowolnymi dwiema godzinami, od co minutę do co 12 godzin
+• Powtarza się w dowolne dni tygodnia albo dzwoni tylko raz
+• Nieograniczona liczba alarmów, każdy z własną etykietą, dźwiękiem, wibracją, drzemką i czasem dzwonienia
+• Obsługuje przedziały, które przechodzą przez północ
+• Opisuje każdy alarm prostymi słowami, na przykład „Dzwoni o 9:00, potem co 45 min do 17:00, w dni robocze”
+• Pokazuje alarm na całym ekranie blokady. Drzemka lub wyłączenie jednym dotknięciem
+• Dzwoni punktualnie, gdy telefon jest uśpiony, i po ponownym uruchomieniu
+
+CZEGO NIE ROBI
+• Nie wyświetla reklam
+• Nie blokuje funkcji za płatną wersją ani subskrypcją
+• Nie wymaga rejestracji
+• Nie zbiera ani nie udostępnia danych
+• Nie korzysta z internetu. Nawet nie prosi o takie uprawnienie
+
+DLACZEGO ZA DARMO
+Simple Repeat Alarm tworzy Libreware, mały projekt, który robi przydatne aplikacje bez monetyzacji. Kod źródłowy jest publiczny na licencji GPL-3.0: github.com/tfritzy/libreware.
+
+Przydaje się do treningu interwałowego, nauki, regularnych przerw, przyjmowania leków, gotowania i stopniowego budzenia się.

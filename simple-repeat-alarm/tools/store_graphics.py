@@ -12,6 +12,7 @@ Usage:
                                                   # (list.png, edit.png, ring.png, list-dark.png)
 """
 import argparse
+import json
 import base64
 import os
 import shutil
@@ -51,12 +52,12 @@ def data_uri(path):
 # Building blocks. 1u = 1/1080 of the canvas width.
 
 BASE_CSS = f"""
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=block');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=block');
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
 html, body {{ width: 100vw; height: 100vh; overflow: hidden; }}
 body {{
   --u: calc(100vw / 1080);
-  font-family: 'Inter', 'Noto Sans JP', 'Noto Sans Devanagari', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--script-font, 'Inter'), 'Inter', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Thai', 'Noto Sans Arabic', 'Segoe UI', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   position: relative;
 }}
@@ -84,6 +85,7 @@ h1 {{ font-size: calc(96 * var(--u)); line-height: 1.02; font-weight: 800; lette
 /* Tight tracking suits Latin display type, not Japanese or Devanagari. */
 body.wide h1, body.wide .sub, body.wide .kicker {{ letter-spacing: 0; }}
 body.wide h1 {{ line-height: 1.2; }}
+:lang(ko) {{ word-break: keep-all; }}
 .status {{
   position: absolute; left: 0; right: 0; top: 0; height: 5%;
   display: flex; align-items: center; justify-content: space-between;
@@ -127,12 +129,22 @@ def card(inner):
 
 
 LANG = "en-US"
+# Scripts whose own font should lead (Latin, Cyrillic and Vietnamese use Inter).
+SCRIPT_FONT = {"ja-JP": "Noto Sans JP", "ko-KR": "Noto Sans KR", "zh-CN": "Noto Sans SC", "zh-TW": "Noto Sans TC",
+               "ar": "Noto Sans Arabic", "ur": "Noto Nastaliq Urdu", "bn-BD": "Noto Sans Bengali", "th": "Noto Sans Thai",
+               "hi-IN": "Noto Sans Devanagari"}
+# Loose tracking and taller lines for scripts that don't suit tight Latin display type.
+WIDE = set(SCRIPT_FONT)
+CROPS = {"days": [36, 876, 1008, 290], "interval": [42, 1226, 996, 378], "summary": [60, 590, 960, 120]}
 
 
 def page(body_style, inner):
-    cls = "wide" if LANG in ("ja-JP", "hi-IN") else ""
-    return (f"<!doctype html><html lang='{LANG}'><head><meta charset='utf-8'><style>{BASE_CSS}</style></head>"
-            f"<body class='{cls}' style='{body_style}'>{inner}</body></html>")
+    script = SCRIPT_FONT.get(LANG)
+    cls = "wide" if LANG in WIDE else ""
+    rtl = LANG in ("ar", "ur")
+    font = f"--script-font:'{script}';" if script else ""
+    return (f"<!doctype html><html lang='{LANG}' dir='{'rtl' if rtl else 'ltr'}'><head><meta charset='utf-8'><style>{BASE_CSS}</style></head>"
+            f"<body class='{cls}' style=\"{font}{body_style}\">{inner}</body></html>")
 
 
 # --------------------------------------------------------------------------------------------
@@ -173,9 +185,9 @@ def frames(shots):
             </div>
             <div style="position:absolute;left:calc(70*var(--u));right:calc(70*var(--u));top:calc(600*var(--u));
                         display:flex;flex-direction:column;gap:calc(52*var(--u))">
-              {card(crop(shots['edit'], 36, 876, 1008, 290, 884))}
-              {card(crop(shots['edit'], 42, 1226, 996, 378, 884))}
-              {card(crop(shots['edit'], 60, 590, 960, 120, 884))}
+              {card(crop(shots['edit'], *shots['crops']['days'], 884))}
+              {card(crop(shots['edit'], *shots['crops']['interval'], 884))}
+              {card(crop(shots['edit'], *shots['crops']['summary'], 884))}
             </div>
             {brand()}""")),
 
@@ -262,11 +274,19 @@ def build(lang, args):
             global DRAW_STATUS_BAR
             DRAW_STATUS_BAR = False
             shots = {k: os.path.join(args.ios, f"{k}.png") for k in ["list", "edit", "ring", "list-dark"]}
+            # Crop boxes are in Android capture coordinates; put iOS ones in DIR/crops.json.
+            crops_file = os.path.join(args.ios, "crops.json")
+            shots["crops"] = json.load(open(crops_file)) if os.path.isfile(crops_file) else CROPS
             out_dir = os.path.join(ROOT, "store", "ios", "screenshots-6.9in" + suffix)
             size = (1320, 2868)
         else:
-            raw = os.path.join(ROOT, "store", "android", "raw")
+            # Phone captures in this language when tools/capture_android.py has made them.
+            raw = os.path.join(ROOT, "store", "android", "raw" + suffix)
+            if not os.path.isdir(raw):
+                raw = os.path.join(ROOT, "store", "android", "raw")
             shots = {k: os.path.join(raw, f"raw-{k}.png") for k in ["list", "edit", "ring", "list-dark"]}
+            crops_file = os.path.join(raw, "crops.json")
+            shots["crops"] = json.load(open(crops_file)) if os.path.isfile(crops_file) else CROPS
             out_dir = os.path.join(ROOT, "store", "android", "screenshots" + suffix)
             size = (1080, 1920)
         os.makedirs(out_dir, exist_ok=True)
