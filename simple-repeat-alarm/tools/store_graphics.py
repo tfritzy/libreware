@@ -129,11 +129,11 @@ def frames(shots):
         for n in included)
 
     return [
-        ("01-every-feature-free", page(f"background:{ACCENT};color:#fff", f"""
+        ("01-no-ads", page(f"background:{ACCENT};color:#fff", f"""
             <div class="copy">
               <div class="kicker">Simple Repeat Alarm</div>
-              <h1>Repeating alarms. Every feature&nbsp;free.</h1>
-              <div class="sub" style="opacity:.92">No ads. No Pro version. No subscription.</div>
+              <h1>No ads.<br>No Pro version.<br>No subscription.</h1>
+              <div class="sub" style="opacity:.92">Repeating alarms with every feature included.</div>
             </div>
             {phone(shots['list'], 780, 640)}""")),
 
@@ -179,8 +179,8 @@ def feature_graphic(shots):
           <img src="{data_uri(ICON)}" style="width:calc(64*var(--u));border-radius:calc(15*var(--u));box-shadow:0 0 0 calc(2*var(--u)) rgba(255,255,255,.35)">
           <span style="font-size:calc(28*var(--u));font-weight:700;letter-spacing:-.01em">Simple Repeat Alarm</span>
         </div>
-        <div style="font-size:calc(58*var(--u));line-height:1.05;font-weight:800;letter-spacing:-.035em;margin-top:calc(40*var(--u));white-space:nowrap">Repeating alarms.<br>Every feature free.</div>
-        <div style="font-size:calc(25*var(--u));font-weight:600;margin-top:calc(26*var(--u));opacity:.92">No ads · No Pro version · No subscription</div>
+        <div style="font-size:calc(58*var(--u));line-height:1.05;font-weight:800;letter-spacing:-.035em;margin-top:calc(40*var(--u));white-space:nowrap">No ads.<br>No Pro version.<br>No subscription.</div>
+        <div style="font-size:calc(25*var(--u));font-weight:600;margin-top:calc(26*var(--u));opacity:.92">Repeating alarms with every feature included</div>
       </div>
       {phone(shots['list'], 330, 64, left="83%")}""")
 
