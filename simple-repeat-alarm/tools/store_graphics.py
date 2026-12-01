@@ -160,14 +160,7 @@ def frames(shots):
             </div>
             {phone(shots['ring'], 560, 640, bezel='#2a2a2d')}""")),
 
-        ("05-private", page(f"background:#1A1A1C;color:#fff", f"""
-            <div class="copy">
-              <h1>No account.<br>No tracking.<br>No internet.</h1>
-              <div class="sub" style="color:#B5B5B8">Your alarms stay on your phone. Nothing is collected.</div>
-            </div>
-            {phone(shots['list-dark'], 780, 680, dark=True, bezel='#2a2a2d')}""")),
-
-        ("06-open-source", page(f"background:{PAPER};color:{INK}", f"""
+        ("05-open-source", page(f"background:{PAPER};color:{INK}", f"""
             <div class="center">
               <img src="{data_uri(ICON)}" style="width:calc(200*var(--u));border-radius:calc(46*var(--u));display:block">
               <h1 style="font-size:calc(116*var(--u));margin-top:calc(90*var(--u))">Free and <span style="color:{ACCENT}">open&nbsp;source.</span></h1>

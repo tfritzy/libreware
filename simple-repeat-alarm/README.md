@@ -71,7 +71,7 @@ Bump `versionCode`/`versionName` in `android/app/build.gradle.kts` for every upl
 
 - Create the app in Play Console. Package: `com.libreware.simplerepeatalarm`. Enable Play App Signing.
 - Store listing: use the text in `store/listing.md`, `store/android/icon-512.png`,
-  `store/android/feature-graphic-1024x500.png`, and the six images in `store/android/screenshots/`.
+  `store/android/feature-graphic-1024x500.png`, and the five images in `store/android/screenshots/`.
 - App content:
   - **Privacy policy**: host `store/privacy-policy.md` somewhere public (e.g. GitHub Pages) and paste the URL.
   - **Data safety**: no data collected, no data shared.
