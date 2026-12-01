@@ -139,7 +139,7 @@ def frames(shots):
 
         ("02-interval", page(f"background:{PAPER};color:{INK}", f"""
             <div class="copy">
-              <h1>Ring every few minutes, <span style="color:{ACCENT}">between any two&nbsp;times.</span></h1>
+              <h1>Ring every few minutes, between any two&nbsp;times.</h1>
               <div class="sub" style="color:#5F5E5A">Pick the days, the interval and when to stop. It shows exactly when it will ring.</div>
             </div>
             {phone(shots['edit'], 780, 680)}""")),
