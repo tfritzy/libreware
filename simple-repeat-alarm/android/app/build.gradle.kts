@@ -17,12 +17,17 @@ android {
     namespace = "io.libreware.simplerepeatalarm"
     compileSdk = 36
 
+    androidResources {
+        // Lets Android 13+ offer a per-app language choice in Settings.
+        generateLocaleConfig = true
+    }
+
     defaultConfig {
         applicationId = "com.libreware.simplerepeatalarm"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.1.0"
     }
 
     signingConfigs {
@@ -43,6 +48,10 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (keystoreProps.isNotEmpty()) signingConfig = signingConfigs.getByName("release")
         }
+    }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
     }
 
     compileOptions {
@@ -71,4 +80,7 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
 
     testImplementation("junit:junit:4.13.2")
+    // Renders strings in every language on the JVM (no device needed).
+    testImplementation("org.robolectric:robolectric:4.16")
+    testImplementation("androidx.test:core:1.7.0")
 }

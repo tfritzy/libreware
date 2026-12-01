@@ -1,0 +1,27 @@
+Simple Repeat Alarm
+Alarmes por intervalo. Sem anúncios, sem versão Pro, sem assinatura.
+
+Alarmes repetitivos e por intervalo, com todos os recursos grátis.
+
+Sem anúncios, sem versão Pro, sem assinatura e sem conta. Nada é bloqueado, e nada atrapalha quando um alarme toca.
+
+O QUE ELE FAZ
+• Toca a cada poucos minutos ou horas entre dois horários quaisquer, de a cada 1 minuto até a cada 12 horas
+• Repete nos dias da semana que você escolher, ou toca só uma vez
+• Alarmes ilimitados, cada um com seu próprio nome, som, vibração, soneca e duração do toque
+• Funciona com períodos que passam da meia-noite
+• Descreve cada alarme em linguagem simples, por exemplo "Toca às 9:00, depois a cada 45 min até as 17:00, em dias úteis"
+• Mostra o alarme em tela cheia na tela de bloqueio. Soneca ou dispensar com um toque
+• Toca na hora certa com o celular em repouso, e também depois de reiniciar
+
+O QUE ELE NÃO FAZ
+• Mostrar anúncios
+• Bloquear recursos atrás de uma versão paga ou assinatura
+• Pedir cadastro
+• Coletar ou compartilhar dados
+• Usar a internet. Nem pede essa permissão
+
+POR QUE É GRÁTIS
+O Simple Repeat Alarm é feito pela Libreware, um pequeno projeto que cria apps úteis sem monetização. O código-fonte é público sob a licença GPL-3.0 em github.com/tfritzy/libreware.
+
+Bom para treino intervalado, sessões de estudo, pausas regulares, remédios, cozinhar e acordar aos poucos.

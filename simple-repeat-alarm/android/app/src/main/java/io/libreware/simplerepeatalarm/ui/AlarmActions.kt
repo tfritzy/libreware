@@ -14,7 +14,7 @@ object AlarmActions {
         Notifications.cancelSnoozed(context, saved.id)
         AlarmStore.upsert(context, saved)
         AlarmScheduler.schedule(context, saved)
-        return alarmSetMessage(saved)
+        return alarmSetMessage(context, saved)
     }
 
     fun setEnabled(context: Context, alarm: Alarm, enabled: Boolean): String? {
@@ -22,7 +22,7 @@ object AlarmActions {
         Notifications.cancelSnoozed(context, alarm.id)
         AlarmStore.upsert(context, updated)
         AlarmScheduler.schedule(context, updated)
-        return if (enabled) alarmSetMessage(updated) else null
+        return if (enabled) alarmSetMessage(context, updated) else null
     }
 
     fun cancelSnooze(context: Context, alarm: Alarm) {

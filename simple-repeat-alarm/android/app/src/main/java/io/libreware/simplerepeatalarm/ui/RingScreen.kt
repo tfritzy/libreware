@@ -1,5 +1,7 @@
 package io.libreware.simplerepeatalarm.ui
 
+import io.libreware.simplerepeatalarm.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -53,7 +55,7 @@ fun RingScreen(ringing: Ringing, onSnooze: () -> Unit, onDismiss: () -> Unit) {
     ) {
         Spacer(Modifier.weight(1f))
         Text(
-            ringing.label.ifBlank { "Alarm" },
+            ringing.label.ifBlank { stringResource(R.string.alarm) },
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -67,7 +69,7 @@ fun RingScreen(ringing: Ringing, onSnooze: () -> Unit, onDismiss: () -> Unit) {
             }
         }
         Text(
-            now.format(DateTimeFormatter.ofPattern("EEEE, MMMM d", Locale.getDefault())),
+            formatDate(now, "EEEEMMMMd"),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -83,13 +85,13 @@ fun RingScreen(ringing: Ringing, onSnooze: () -> Unit, onDismiss: () -> Unit) {
                         containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                         contentColor = MaterialTheme.colorScheme.onSurface,
                     ),
-                ) { Text("Snooze · ${ringing.snoozeMinutes} min", fontSize = 18.sp, fontWeight = FontWeight.Medium) }
+                ) { Text(stringResource(R.string.snooze_for, ringing.snoozeMinutes), fontSize = 18.sp, fontWeight = FontWeight.Medium) }
             }
             Button(
                 onClick = onDismiss,
                 modifier = Modifier.fillMaxWidth().height(64.dp),
                 shape = RoundedCornerShape(20.dp),
-            ) { Text("Dismiss", fontSize = 18.sp, fontWeight = FontWeight.SemiBold) }
+            ) { Text(stringResource(R.string.dismiss), fontSize = 18.sp, fontWeight = FontWeight.SemiBold) }
         }
         Spacer(Modifier.height(8.dp))
     }

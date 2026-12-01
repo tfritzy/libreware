@@ -1,5 +1,7 @@
 package io.libreware.simplerepeatalarm.ui
 
+import io.libreware.simplerepeatalarm.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -79,10 +81,10 @@ fun AlarmListScreen(
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
         topBar = {
             TopAppBar(
-                title = { Text("Alarms", style = MaterialTheme.typography.headlineMedium) },
+                title = { Text(stringResource(R.string.alarms), style = MaterialTheme.typography.headlineMedium) },
                 actions = {
                     IconButton(onClick = onOpenSetup) {
-                        Icon(Icons.Outlined.Settings, contentDescription = "Permissions and setup")
+                        Icon(Icons.Outlined.Settings, contentDescription = stringResource(R.string.permissions_and_setup))
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -98,7 +100,7 @@ fun AlarmListScreen(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
                 shape = RoundedCornerShape(20.dp),
-            ) { Icon(Icons.Filled.Add, contentDescription = "Add alarm") }
+            ) { Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.add_alarm)) }
         },
         snackbarHost = { SnackbarHost(snackbar) },
         containerColor = MaterialTheme.colorScheme.background,
@@ -110,19 +112,19 @@ fun AlarmListScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 if (!status.requiredOk) {
-                    Banner("Alarms may not ring until setup is finished.", "Fix", onOpenSetup)
+                    Banner(stringResource(R.string.banner_setup_unfinished), stringResource(R.string.fix), onOpenSetup)
                     Spacer(Modifier.height(32.dp))
                 }
-                Text("No alarms", style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.no_alarms), style = MaterialTheme.typography.titleLarge)
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "Add an alarm that rings once, on certain days, or repeatedly every few minutes.",
+                    stringResource(R.string.empty_body),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                 )
                 Spacer(Modifier.height(20.dp))
-                TextButton(onClick = onAdd) { Text("Add alarm", fontWeight = FontWeight.SemiBold) }
+                TextButton(onClick = onAdd) { Text(stringResource(R.string.add_alarm), fontWeight = FontWeight.SemiBold) }
             }
             return@Scaffold
         }
@@ -135,14 +137,14 @@ fun AlarmListScreen(
             item(key = "header") {
                 Column(Modifier.padding(horizontal = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text(
-                        if (next != null) "Next alarm in ${shortDuration(Duration.between(now, next))}" else "All alarms are off",
+                        if (next != null) stringResource(R.string.next_alarm_in, shortDuration(context, Duration.between(now, next))) else stringResource(R.string.all_off),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     if (!status.requiredOk) {
-                        Banner("Alarms may not ring reliably.", "Fix", onOpenSetup)
+                        Banner(stringResource(R.string.banner_unreliable), stringResource(R.string.fix), onOpenSetup)
                     } else if (status.alarmVolumeMuted) {
-                        Banner("Alarm volume is off.", "Turn up", onRaiseVolume)
+                        Banner(stringResource(R.string.banner_volume_off), stringResource(R.string.turn_up), onRaiseVolume)
                     }
                     Spacer(Modifier.height(2.dp))
                 }
@@ -220,12 +222,12 @@ private fun AlarmCard(
                     val t = Instant.ofEpochMilli(snoozedUntil).atZone(now.zone)
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            "Snoozed until ${formatTime(context, t.hour, t.minute)}",
+                            stringResource(R.string.snoozed_until, formatTime(context, t.hour, t.minute)),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.primary,
                         )
                         Box(Modifier.weight(1f, fill = false)) {
-                            TextButton(onClick = onCancelSnooze) { Text("Cancel") }
+                            TextButton(onClick = onCancelSnooze) { Text(stringResource(R.string.cancel)) }
                         }
                     }
                 }

@@ -65,7 +65,7 @@ struct AlarmLiveActivity: Widget {
 
     private func title(_ attributes: AlarmAttributes<RepeatAlarmMetadata>) -> String {
         let label = attributes.metadata?.label ?? ""
-        return label.isEmpty ? "Alarm" : label
+        return label.isEmpty ? L.t("alarm") : label
     }
 }
 
@@ -88,9 +88,9 @@ private struct StatusText: View {
 
     var body: some View {
         switch mode {
-        case .countdown: Text("Snoozing")
-        case .paused: Text("Snooze paused")
-        default: Text("Ringing")
+        case .countdown: Text("snoozing")
+        case .paused: Text("snooze_paused")
+        default: Text("ringing")
         }
     }
 }

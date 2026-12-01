@@ -20,21 +20,21 @@ struct AlarmListView: View {
             TimelineView(.periodic(from: .now, by: 15)) { context in
                 content(now: context.date)
             }
-            .navigationTitle("Alarms")
+            .navigationTitle("alarms")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     if !store.isAuthorized {
                         Button { showSetup = true } label: {
                             Image(systemName: "exclamationmark.triangle")
                         }
-                        .accessibilityLabel("Alarm access is off")
+                        .accessibilityLabel("alarm_access_off")
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { editing = EditTarget(alarm: RepeatAlarm(), isNew: true) } label: {
                         Image(systemName: "plus")
                     }
-                    .accessibilityLabel("Add alarm")
+                    .accessibilityLabel("add_alarm")
                 }
             }
         }
@@ -47,7 +47,7 @@ struct AlarmListView: View {
                 case .delete(let alarm):
                     store.delete(alarm)
                     deleted = alarm
-                    show("Alarm deleted")
+                    show(L.t("alarm_deleted"))
                 case .cancel:
                     break
                 }
@@ -58,9 +58,9 @@ struct AlarmListView: View {
                 .presentationDragIndicator(.visible)
         }
         .alert(
-            "Something went wrong",
+            "error_title",
             isPresented: Binding(get: { store.errorMessage != nil }, set: { if !$0 { store.errorMessage = nil } }),
-            actions: { Button("OK") { store.errorMessage = nil } },
+            actions: { Button("ok") { store.errorMessage = nil } },
             message: { Text(store.errorMessage ?? "") }
         )
         .overlay(alignment: .bottom) { toastView }
@@ -78,11 +78,11 @@ struct AlarmListView: View {
     private func content(now: Date) -> some View {
         if store.alarms.isEmpty {
             ContentUnavailableView {
-                Label("No alarms", systemImage: "alarm")
+                Label("no_alarms", systemImage: "alarm")
             } description: {
-                Text("Add an alarm that rings once, on certain days, or repeatedly every few minutes.")
+                Text("empty_body")
             } actions: {
-                Button("Add alarm") { editing = EditTarget(alarm: RepeatAlarm(), isNew: true) }
+                Button("add_alarm") { editing = EditTarget(alarm: RepeatAlarm(), isNew: true) }
                     .buttonStyle(.borderedProminent)
                     .buttonBorderShape(.capsule)
             }
@@ -99,8 +99,8 @@ struct AlarmListView: View {
                             Button(role: .destructive) {
                                 store.delete(alarm)
                                 deleted = alarm
-                                show("Alarm deleted")
-                            } label: { Label("Delete", systemImage: "trash") }
+                                show(L.t("alarm_deleted"))
+                            } label: { Label("delete", systemImage: "trash") }
                         }
                     }
                 } header: {
@@ -118,9 +118,9 @@ struct AlarmListView: View {
             if !store.isAuthorized {
                 Button { showSetup = true } label: {
                     HStack {
-                        Text("Alarm access is off. Alarms won't ring.")
+                        Text("alarm_access_off_banner")
                         Spacer()
-                        Text("Fix").fontWeight(.semibold)
+                        Text("fix").fontWeight(.semibold)
                     }
                     .font(.subheadline)
                     .padding(12)
@@ -128,7 +128,7 @@ struct AlarmListView: View {
                     .foregroundStyle(Brand.accent)
                 }
             }
-            Text(next.map { "Next alarm in \(Format.shortDuration(from: now, to: $0))" } ?? "All alarms are off")
+            Text(next.map { L.t("next_alarm_in", Format.shortDuration(from: now, to: $0)) } ?? L.t("all_off"))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
@@ -142,10 +142,10 @@ struct AlarmListView: View {
         toast = message
         let current = message
         Task {
-            try? await Task.sleep(for: .seconds(message == "Alarm deleted" ? 5 : 3))
+            try? await Task.sleep(for: .seconds(message == L.t("alarm_deleted") ? 5 : 3))
             if toast == current {
                 toast = nil
-                if current == "Alarm deleted" { deleted = nil }
+                if current == L.t("alarm_deleted") { deleted = nil }
             }
         }
     }
@@ -155,8 +155,8 @@ struct AlarmListView: View {
         if let toast {
             HStack(spacing: 16) {
                 Text(toast).font(.subheadline)
-                if toast == "Alarm deleted", let alarm = deleted {
-                    Button("Undo") {
+                if toast == L.t("alarm_deleted"), let alarm = deleted {
+                    Button("undo") {
                         deleted = nil
                         self.toast = nil
                         Task { await store.restore(alarm) }
@@ -201,7 +201,7 @@ private struct AlarmRow: View {
             }
             .foregroundStyle(alarm.enabled ? .primary : .secondary)
             Spacer(minLength: 12)
-            Toggle("Enabled", isOn: Binding(get: { alarm.enabled }, set: onToggle))
+            Toggle("enabled", isOn: Binding(get: { alarm.enabled }, set: onToggle))
                 .labelsHidden()
         }
         .padding(.vertical, 6)

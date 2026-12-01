@@ -65,9 +65,6 @@ data class Alarm(
         val RING_OPTIONS = listOf(5, 10, 15, 30, 60, 120, 300, 600, 900, 1800)
         const val DEFAULT_RING_SECONDS = 60
 
-        fun ringLabel(seconds: Int): String =
-            if (seconds < 60) "$seconds sec" else "${seconds / 60} min"
-
         fun fromJson(o: JSONObject): Alarm {
             val daysArr = o.optJSONArray("days") ?: JSONArray()
             val days = (0 until daysArr.length()).map { DayOfWeek.of(daysArr.getInt(it)) }.toSet()

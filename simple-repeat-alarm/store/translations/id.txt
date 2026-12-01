@@ -1,0 +1,27 @@
+Simple Repeat Alarm
+Alarm berulang dan interval. Tanpa iklan, tanpa versi Pro, tanpa langganan.
+
+Alarm berulang dan interval, dengan semua fitur gratis.
+
+Tanpa iklan, tanpa versi Pro, tanpa langganan, dan tanpa akun. Tidak ada yang dikunci, dan tidak ada yang mengganggu saat alarm berbunyi.
+
+YANG BISA DILAKUKAN
+• Berbunyi setiap beberapa menit atau jam di antara dua waktu mana pun, dari setiap 1 menit hingga setiap 12 jam
+• Berulang di hari apa pun dalam seminggu, atau berbunyi sekali saja
+• Alarm tanpa batas, masing-masing dengan label, suara, getar, tunda, dan durasi deringnya sendiri
+• Mendukung rentang waktu yang melewati tengah malam
+• Menjelaskan setiap alarm dengan bahasa sederhana, misalnya "Berbunyi pukul 9:00, lalu setiap 45 mnt hingga 17:00, pada hari kerja"
+• Menampilkan alarm layar penuh di layar kunci. Tunda atau matikan dengan sekali ketuk
+• Berbunyi tepat waktu saat ponsel dalam mode tidur, dan setelah dimulai ulang
+
+YANG TIDAK DILAKUKAN
+• Menampilkan iklan
+• Mengunci fitur di balik versi berbayar atau langganan
+• Meminta Anda mendaftar
+• Mengumpulkan atau membagikan data apa pun
+• Menggunakan internet. Bahkan tidak meminta izinnya
+
+KENAPA GRATIS
+Simple Repeat Alarm dibuat oleh Libreware, proyek kecil yang membuat aplikasi berguna tanpa monetisasi. Kode sumbernya terbuka di bawah lisensi GPL-3.0 di github.com/tfritzy/libreware.
+
+Cocok untuk latihan interval, sesi belajar, istirahat rutin, minum obat, memasak, dan bangun secara bertahap.

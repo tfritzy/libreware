@@ -1,0 +1,59 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSAlarmKitUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarm schedules the alarms you create so they ring on time, even in Silent mode or a Focus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarm programa las alarmas que creas para que suenen a tiempo, incluso en modo Silencio o Concentración."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Simple Repeat Alarm agenda os alarmes que você cria para que toquem na hora, mesmo no modo Silencioso ou Foco."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarm plant deine Wecker, damit sie pünktlich klingeln, auch im Lautlos- oder Fokus-Modus."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarm programme les alarmes que vous créez pour qu'elles sonnent à l'heure, même en mode silencieux ou Concentration."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarmは、作成したアラームが消音モードや集中モード中でも時間どおりに鳴るようにスケジュールします。"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarm आपके बनाए अलार्म शेड्यूल करता है ताकि वे साइलेंट मोड या फ़ोकस में भी समय पर बजें।"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple Repeat Alarm menjadwalkan alarm yang Anda buat agar berbunyi tepat waktu, bahkan dalam mode Senyap atau Fokus."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

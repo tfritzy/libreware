@@ -1,0 +1,27 @@
+Simple Repeat Alarm
+Intervall- und Wiederholungswecker. Keine Werbung, keine Pro-Version, kein Abo.
+
+Wiederholende Wecker und Intervallalarme, alle Funktionen kostenlos.
+
+Keine Werbung, keine Pro-Version, kein Abo und kein Konto. Nichts ist gesperrt, und nichts steht im Weg, wenn ein Wecker klingelt.
+
+WAS DIE APP KANN
+• Klingelt alle paar Minuten oder Stunden zwischen zwei beliebigen Uhrzeiten, von jeder Minute bis alle 12 Stunden
+• Wiederholt sich an beliebigen Wochentagen oder klingelt nur einmal
+• Unbegrenzt viele Wecker, jeder mit eigener Bezeichnung, eigenem Ton, Vibration, Schlummerzeit und Klingeldauer
+• Zeiträume über Mitternacht hinaus sind kein Problem
+• Beschreibt jeden Wecker in einfachen Worten, zum Beispiel „Klingelt um 9:00, dann alle 45 Min. bis 17:00, an Werktagen"
+• Zeigt den Wecker im Vollbild auf dem Sperrbildschirm. Schlummern oder Beenden mit einem Tippen
+• Klingelt pünktlich, auch im Ruhezustand und nach einem Neustart
+
+WAS DIE APP NICHT TUT
+• Werbung zeigen
+• Funktionen hinter einer Bezahlversion oder einem Abo sperren
+• Eine Anmeldung verlangen
+• Daten sammeln oder weitergeben
+• Das Internet nutzen. Sie fragt nicht einmal nach der Berechtigung
+
+WARUM KOSTENLOS
+Simple Repeat Alarm stammt von Libreware, einem kleinen Projekt, das nützliche Apps ohne Monetarisierung entwickelt. Der Quellcode ist unter der GPL-3.0-Lizenz öffentlich auf github.com/tfritzy/libreware.
+
+Praktisch für Intervalltraining, Lerneinheiten, regelmäßige Pausen, Medikamente, Kochen und schrittweises Aufwachen.

@@ -95,7 +95,7 @@ final class AlarmStore {
                 alarm.oneShotLastRing = last
             }
         } catch {
-            errorMessage = "Couldn't schedule this alarm. \(error.localizedDescription)"
+            errorMessage = L.t("error_schedule", error.localizedDescription)
         }
         upsert(alarm)
     }
@@ -165,7 +165,7 @@ final class AlarmStore {
             let data = try JSONEncoder().encode(alarms)
             try data.write(to: fileURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
         } catch {
-            errorMessage = "Couldn't save alarms. \(error.localizedDescription)"
+            errorMessage = L.t("error_save", error.localizedDescription)
         }
     }
 
@@ -184,6 +184,6 @@ final class AlarmStore {
 
     private func alarmSetMessage(for alarm: RepeatAlarm) -> String? {
         guard isAuthorized, let next = alarm.nextRing(after: Date())?.date else { return nil }
-        return "Alarm set for \(Format.longDuration(from: Date(), to: next)) from now."
+        return Format.alarmSetMessage(from: Date(), to: next)
     }
 }

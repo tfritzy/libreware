@@ -1,5 +1,8 @@
 package io.libreware.simplerepeatalarm.ui
 
+import io.libreware.simplerepeatalarm.R
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import android.app.Activity
 import android.content.Intent
 import android.media.RingtoneManager
@@ -90,11 +93,11 @@ fun EditAlarmScreen(
 
     val soundName = remember(draft.soundUri) {
         when (draft.soundUri) {
-            null -> "Default"
-            "" -> "Silent"
+            null -> context.getString(R.string.sound_default)
+            "" -> context.getString(R.string.sound_silent)
             else -> runCatching {
                 RingtoneManager.getRingtone(context, Uri.parse(draft.soundUri))?.getTitle(context)
-            }.getOrNull() ?: "Custom"
+            }.getOrNull() ?: context.getString(R.string.sound_custom)
         }
     }
 
@@ -102,12 +105,12 @@ fun EditAlarmScreen(
         topBar = {
             TopAppBar(
                 navigationIcon = {
-                    IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = "Cancel") }
+                    IconButton(onClick = onClose) { Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.cancel)) }
                 },
-                title = { Text(if (isNew) "New alarm" else "Edit alarm", style = MaterialTheme.typography.titleLarge) },
+                title = { Text(stringResource(if (isNew) R.string.new_alarm else R.string.edit_alarm), style = MaterialTheme.typography.titleLarge) },
                 actions = {
                     TextButton(onClick = { onSave(draft.copy(label = draft.label.trim())) }) {
-                        Text("Save", fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.save), fontWeight = FontWeight.SemiBold)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
@@ -153,7 +156,7 @@ fun EditAlarmScreen(
                 )
                 if (nextAt != null) {
                     Text(
-                        "Next in ${shortDuration(Duration.between(now, nextAt))}",
+                        stringResource(R.string.next_in, shortDuration(context, Duration.between(now, nextAt))),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -161,10 +164,10 @@ fun EditAlarmScreen(
             }
 
             // Days
-            SectionLabel("Days")
+            SectionLabel(stringResource(R.string.days))
             DayToggles(selected = draft.days, onChange = { draft = draft.copy(days = it) })
             Text(
-                if (draft.days.isEmpty()) "No days selected: rings once, then turns off." else daysSummary(draft.days),
+                if (draft.days.isEmpty()) stringResource(R.string.no_days) else daysSummary(context, draft.days),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(start = 4.dp),
@@ -174,20 +177,22 @@ fun EditAlarmScreen(
             // Interval
             Group {
                 ValueRow(
-                    "Ring every",
-                    if (draft.intervalEnabled) intervalLabel(draft.intervalMinutes) else "Off",
+                    stringResource(R.string.ring_every),
+                    if (draft.intervalEnabled) intervalLabel(context, draft.intervalMinutes) else stringResource(R.string.off),
                     { picker = Picker.Interval },
                 )
                 AnimatedVisibility(draft.intervalEnabled) {
                     Column {
                         GroupDivider()
-                        ValueRow("Until", formatTime(context, draft.endHour, draft.endMinute), { picker = Picker.End })
+                        ValueRow(stringResource(R.string.until), formatTime(context, draft.endHour, draft.endMinute), { picker = Picker.End })
                         val rings = draft.ringsPerSeries()
                         val last = remember(draft) { lastRingTime(draft) }
                         Text(
-                            "$rings ${if (rings == 1) "ring" else "rings"}, " +
-                                "${formatTime(context, draft.hour, draft.minute)} to ${formatTime(context, last.first, last.second)}" +
-                                if (endsNextDay(draft)) " (next day)" else "",
+                            pluralStringResource(
+                                R.plurals.rings_range, rings, rings,
+                                formatTime(context, draft.hour, draft.minute),
+                                formatTime(context, last.first, last.second),
+                            ) + if (endsNextDay(draft)) " " + stringResource(R.string.next_day) else "",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 14.dp),
@@ -201,7 +206,7 @@ fun EditAlarmScreen(
                 TextField(
                     value = draft.label,
                     onValueChange = { draft = draft.copy(label = it.take(60)) },
-                    placeholder = { Text("Label") },
+                    placeholder = { Text(stringResource(R.string.label)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
                     colors = TextFieldDefaults.colors(
@@ -213,7 +218,7 @@ fun EditAlarmScreen(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
                 )
                 GroupDivider()
-                ValueRow("Sound", soundName, {
+                ValueRow(stringResource(R.string.sound), soundName, {
                     val existing = when (draft.soundUri) {
                         null -> Settings.System.DEFAULT_ALARM_ALERT_URI
                         "" -> null
@@ -225,17 +230,17 @@ fun EditAlarmScreen(
                         .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, true)
                         .putExtra(RingtoneManager.EXTRA_RINGTONE_DEFAULT_URI, Settings.System.DEFAULT_ALARM_ALERT_URI)
                         .putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, existing)
-                        .putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, "Alarm sound")
+                        .putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, context.getString(R.string.alarm_sound))
                     runCatching { ringtoneLauncher.launch(intent) }
                 })
                 GroupDivider()
-                SwitchRow("Vibrate", draft.vibrate, { draft = draft.copy(vibrate = it) })
+                SwitchRow(stringResource(R.string.vibrate), draft.vibrate, { draft = draft.copy(vibrate = it) })
                 GroupDivider()
-                SwitchRow("Gradually increase volume", draft.gradualVolume, { draft = draft.copy(gradualVolume = it) })
+                SwitchRow(stringResource(R.string.gradual_volume), draft.gradualVolume, { draft = draft.copy(gradualVolume = it) })
                 GroupDivider()
-                ValueRow("Snooze", if (draft.snoozeMinutes == 0) "Off" else "${draft.snoozeMinutes} min", { picker = Picker.Snooze })
+                ValueRow(stringResource(R.string.snooze), if (draft.snoozeMinutes == 0) stringResource(R.string.off) else minutesLabel(context, draft.snoozeMinutes), { picker = Picker.Snooze })
                 GroupDivider()
-                ValueRow("Ring for", Alarm.ringLabel(draft.ringSeconds), { picker = Picker.Ring })
+                ValueRow(stringResource(R.string.ring_for), ringLabel(context, draft.ringSeconds), { picker = Picker.Ring })
             }
 
             if (!isNew) {
@@ -244,7 +249,7 @@ fun EditAlarmScreen(
                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
                     shape = RoundedCornerShape(16.dp),
                 ) {
-                    Text("Delete alarm", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Medium)
+                    Text(stringResource(R.string.delete_alarm), color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Medium)
                 }
             }
             Spacer(Modifier.height(24.dp))
@@ -252,30 +257,30 @@ fun EditAlarmScreen(
     }
 
     when (picker) {
-        Picker.Start -> TimeDialog("Alarm time", draft.hour, draft.minute, { picker = Picker.None }) { h, m ->
+        Picker.Start -> TimeDialog(stringResource(R.string.alarm_time), draft.hour, draft.minute, { picker = Picker.None }) { h, m ->
             draft = draft.copy(hour = h, minute = m)
             picker = Picker.None
         }
-        Picker.End -> TimeDialog("Ring until", draft.endHour, draft.endMinute, { picker = Picker.None }) { h, m ->
+        Picker.End -> TimeDialog(stringResource(R.string.ring_until), draft.endHour, draft.endMinute, { picker = Picker.None }) { h, m ->
             draft = draft.copy(endHour = h, endMinute = m)
             picker = Picker.None
         }
         Picker.Interval -> OptionDialog(
-            "Ring every",
+            stringResource(R.string.ring_every),
             listOf(0) + Alarm.INTERVAL_OPTIONS,
             if (draft.intervalEnabled) draft.intervalMinutes else 0,
-            { if (it == 0) "Off (ring once)" else intervalLabel(it) },
+            { if (it == 0) context.getString(R.string.off_ring_once) else intervalLabel(context, it) },
             { picker = Picker.None },
         ) {
             draft = if (it == 0) draft.copy(intervalEnabled = false) else draft.copy(intervalEnabled = true, intervalMinutes = it)
             picker = Picker.None
         }
         Picker.Snooze -> OptionDialog(
-            "Snooze length", Alarm.SNOOZE_OPTIONS, draft.snoozeMinutes,
-            { if (it == 0) "Off" else "$it min" }, { picker = Picker.None },
+            stringResource(R.string.snooze_length), Alarm.SNOOZE_OPTIONS, draft.snoozeMinutes,
+            { if (it == 0) context.getString(R.string.off) else minutesLabel(context, it) }, { picker = Picker.None },
         ) { draft = draft.copy(snoozeMinutes = it); picker = Picker.None }
         Picker.Ring -> OptionDialog(
-            "Ring for", Alarm.RING_OPTIONS, draft.ringSeconds, Alarm::ringLabel, { picker = Picker.None },
+            stringResource(R.string.ring_for), Alarm.RING_OPTIONS, draft.ringSeconds, { ringLabel(context, it) }, { picker = Picker.None },
         ) { draft = draft.copy(ringSeconds = it); picker = Picker.None }
         Picker.None -> Unit
     }

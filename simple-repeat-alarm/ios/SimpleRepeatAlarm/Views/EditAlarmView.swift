@@ -57,7 +57,7 @@ struct EditAlarmView: View {
         NavigationStack {
             Form {
                 Section {
-                    DatePicker("Time", selection: startTime, displayedComponents: .hourAndMinute)
+                    DatePicker("time", selection: startTime, displayedComponents: .hourAndMinute)
                         .datePickerStyle(.wheel)
                         .labelsHidden()
                         .frame(maxWidth: .infinity)
@@ -75,50 +75,50 @@ struct EditAlarmView: View {
                     DayPicker(selection: $draft.days)
                         .listRowInsets(EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12))
                 } header: {
-                    Text("Days")
+                    Text("days")
                 } footer: {
-                    Text(draft.days.isEmpty ? "No days selected: rings once, then turns off." : Format.days(draft.days))
+                    Text(draft.days.isEmpty ? L.t("no_days") : Format.days(draft.days))
                 }
 
                 Section {
-                    Picker("Ring every", selection: ringEvery.animation()) {
-                        Text("Off (ring once)").tag(0)
+                    Picker("ring_every", selection: ringEvery.animation()) {
+                        Text("off_ring_once").tag(0)
                         ForEach(RepeatAlarm.intervalOptions, id: \.self) { Text(Format.interval($0)).tag($0) }
                     }
                     if draft.intervalEnabled {
-                        DatePicker("Until", selection: endTime, displayedComponents: .hourAndMinute)
+                        DatePicker("until", selection: endTime, displayedComponents: .hourAndMinute)
                     }
                 } footer: {
                     if draft.intervalEnabled { Text(intervalFooter) }
                 }
 
                 Section {
-                    TextField("Label", text: $draft.label)
+                    TextField("label", text: $draft.label)
                         .submitLabel(.done)
-                    Picker("Snooze", selection: $draft.snoozeMinutes) {
+                    Picker("snooze", selection: $draft.snoozeMinutes) {
                         ForEach(RepeatAlarm.snoozeOptions, id: \.self) { m in
-                            Text(m == 0 ? "Off" : "\(m) min").tag(m)
+                            Text(m == 0 ? L.t("off") : Format.minutes(m)).tag(m)
                         }
                     }
                 } footer: {
-                    Text("Alarms use your iPhone's alarm sound and ring even in Silent mode.")
+                    Text("ios_sound_note")
                 }
 
                 if !isNew {
                     Section {
-                        Button("Delete Alarm", role: .destructive) { confirmDelete = true }
+                        Button("delete_alarm", role: .destructive) { confirmDelete = true }
                             .frame(maxWidth: .infinity)
                     }
                 }
             }
-            .navigationTitle(isNew ? "New Alarm" : "Edit Alarm")
+            .navigationTitle(LocalizedStringKey(isNew ? "new_alarm" : "edit_alarm"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { onFinish(.cancel) }
+                    Button("cancel") { onFinish(.cancel) }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
+                    Button("save") {
                         var a = draft
                         a.label = a.label.trimmingCharacters(in: .whitespacesAndNewlines)
                         onFinish(.save(a))
@@ -127,8 +127,8 @@ struct EditAlarmView: View {
                     .disabled(tooManyRings)
                 }
             }
-            .confirmationDialog("Delete this alarm?", isPresented: $confirmDelete, titleVisibility: .visible) {
-                Button("Delete Alarm", role: .destructive) { onFinish(.delete(original)) }
+            .confirmationDialog("delete_confirm", isPresented: $confirmDelete, titleVisibility: .visible) {
+                Button("delete_alarm", role: .destructive) { onFinish(.delete(original)) }
             }
         }
         .interactiveDismissDisabled(draft != original)
@@ -141,12 +141,12 @@ struct EditAlarmView: View {
     private var intervalFooter: String {
         let n = draft.ringsPerSeries
         if tooManyRings {
-            return "That's \(n) rings. Choose a longer interval or an earlier end time (up to \(RepeatAlarm.maxRingsPerSeries))."
+            return L.t("too_many_rings", n, RepeatAlarm.maxRingsPerSeries)
         }
         guard let last = draft.lastRingTime else { return "" }
         let start = Format.time(hour: draft.hour, minute: draft.minute)
-        let nextDay = last.dayOffset > 0 ? " (next day)" : ""
-        return "\(n) \(n == 1 ? "ring" : "rings"), \(start) to \(Format.time(last))\(nextDay)."
+        let nextDay = last.dayOffset > 0 ? " " + L.t("next_day") : ""
+        return L.plural("rings_range", n, start, Format.time(last)) + nextDay
     }
 }
 

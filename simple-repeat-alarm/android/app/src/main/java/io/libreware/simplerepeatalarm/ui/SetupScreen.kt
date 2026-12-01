@@ -1,5 +1,7 @@
 package io.libreware.simplerepeatalarm.ui
 
+import io.libreware.simplerepeatalarm.R
+import androidx.compose.ui.res.stringResource
 import android.Manifest
 import android.app.Activity
 import android.content.Context
@@ -107,71 +109,71 @@ fun SetupScreen(
         ) {
             Spacer(Modifier.height(32.dp))
             Text(
-                if (firstRun) "Let's make sure your alarms ring" else "Setup",
+                stringResource(if (firstRun) R.string.setup_title_first else R.string.setup_title),
                 style = MaterialTheme.typography.headlineMedium,
             )
             Text(
-                "Android needs your permission for a few things so alarms go off on time, even when your phone is locked or asleep.",
+                stringResource(R.string.setup_intro),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(8.dp))
 
             Step(
-                title = "Notifications",
-                body = "Shows the ringing alarm with Snooze and Dismiss.",
+                title = stringResource(R.string.step_notifications),
+                body = stringResource(R.string.step_notifications_body),
                 done = status.notifications,
-                action = "Allow",
+                action = stringResource(R.string.allow),
                 onAction = ::requestNotifications,
             )
             if (status.notifications && !status.alarmChannel) {
                 Step(
-                    title = "Alarm notifications",
-                    body = "The \"Ringing alarms\" category is turned off. Turn it back on.",
+                    title = stringResource(R.string.step_channel),
+                    body = stringResource(R.string.step_channel_body, stringResource(R.string.channel_ringing)),
                     done = false,
-                    action = "Open",
+                    action = stringResource(R.string.open),
                     onAction = { Permissions.openAlarmChannelSettings(context) },
                 )
             }
             if (Permissions.fullScreenApplies) {
                 Step(
-                    title = "Show on lock screen",
-                    body = "Lets alarms wake your screen when your phone is locked." +
-                        if (status.fullScreen) "" else " Turn on the switch on the next screen.",
+                    title = stringResource(R.string.step_lock),
+                    body = stringResource(R.string.step_lock_body) +
+                        if (status.fullScreen) "" else " " + stringResource(R.string.turn_on_switch),
                     done = status.fullScreen,
-                    action = "Open",
+                    action = stringResource(R.string.open),
                     onAction = { Permissions.openFullScreenSettings(context) },
                 )
             }
             if (Permissions.exactApplies && !status.exactAlarms) {
                 Step(
-                    title = "Alarms & reminders",
-                    body = "Lets alarms ring at the exact minute. Turn on the switch on the next screen.",
+                    title = stringResource(R.string.step_exact),
+                    body = stringResource(R.string.step_exact_body) + " " + stringResource(R.string.turn_on_switch),
                     done = false,
-                    action = "Open",
+                    action = stringResource(R.string.open),
                     onAction = { Permissions.openExactAlarmSettings(context) },
                 )
             }
             Step(
-                title = "Run in background (recommended)",
-                body = "Some phones pause apps to save battery, which can silence alarms. Tap Allow, then Allow again on the prompt.",
+                title = stringResource(R.string.step_battery),
+                body = stringResource(R.string.step_battery_body),
                 done = status.batteryUnrestricted,
-                action = "Allow",
+                action = stringResource(R.string.allow),
                 onAction = { Permissions.requestBatteryExemption(context) },
                 optional = true,
             )
             if (status.alarmVolumeMuted) {
                 Step(
-                    title = "Alarm volume",
-                    body = "Your alarm volume is set to zero.",
+                    title = stringResource(R.string.step_volume),
+                    body = stringResource(R.string.step_volume_body),
                     done = false,
-                    action = "Turn up",
+                    action = stringResource(R.string.turn_up),
                     onAction = { Permissions.raiseAlarmVolume(context); onRefresh() },
                     optional = true,
                 )
             }
             Text(
-                "Simple Repeat Alarm collects no data and never uses the internet. Privacy policy",
+                stringResource(R.string.privacy_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
@@ -196,8 +198,8 @@ fun SetupScreen(
         ) {
             Text(
                 when {
-                    status.requiredOk -> if (firstRun) "Get started" else "Done"
-                    else -> "Skip for now"
+                    status.requiredOk -> stringResource(if (firstRun) R.string.get_started else R.string.done)
+                    else -> stringResource(R.string.skip_for_now)
                 },
                 fontWeight = FontWeight.SemiBold,
             )

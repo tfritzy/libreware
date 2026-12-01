@@ -54,11 +54,11 @@ enum AlarmService {
     }
 
     private static func configuration(for alarm: RepeatAlarm, plan: Plan) -> Configuration {
-        let title = alarm.label.isEmpty ? "Alarm" : alarm.label
-        let stop = AlarmButton(text: "Stop", textColor: .white, systemImageName: "stop.fill")
+        let title = alarm.label.isEmpty ? L.t("alarm") : alarm.label
+        let stop = AlarmButton(text: LocalizedStringResource(stringLiteral: L.t("stop")), textColor: .white, systemImageName: "stop.fill")
         let alert: AlarmPresentation.Alert
         if alarm.snoozeMinutes > 0 {
-            let snooze = AlarmButton(text: "Snooze", textColor: .white, systemImageName: "zzz")
+            let snooze = AlarmButton(text: LocalizedStringResource(stringLiteral: L.t("snooze")), textColor: .white, systemImageName: "zzz")
             alert = AlarmPresentation.Alert(
                 title: LocalizedStringResource(stringLiteral: title),
                 stopButton: stop,
@@ -69,12 +69,12 @@ enum AlarmService {
             alert = AlarmPresentation.Alert(title: LocalizedStringResource(stringLiteral: title), stopButton: stop)
         }
         let countdown = AlarmPresentation.Countdown(
-            title: LocalizedStringResource(stringLiteral: "Snoozing · \(title)"),
-            pauseButton: AlarmButton(text: "Pause", textColor: .white, systemImageName: "pause.fill")
+            title: LocalizedStringResource(stringLiteral: L.t("snoozing_title", title)),
+            pauseButton: AlarmButton(text: LocalizedStringResource(stringLiteral: L.t("pause")), textColor: .white, systemImageName: "pause.fill")
         )
         let paused = AlarmPresentation.Paused(
-            title: "Snooze paused",
-            resumeButton: AlarmButton(text: "Resume", textColor: .white, systemImageName: "play.fill")
+            title: LocalizedStringResource(stringLiteral: L.t("snooze_paused")),
+            resumeButton: AlarmButton(text: LocalizedStringResource(stringLiteral: L.t("resume")), textColor: .white, systemImageName: "play.fill")
         )
         let attributes = AlarmAttributes<RepeatAlarmMetadata>(
             presentation: AlarmPresentation(alert: alert, countdown: countdown, paused: paused),

@@ -16,7 +16,7 @@ struct SetupView: View {
                 .foregroundStyle(Brand.accent)
                 .padding(.bottom, 28)
 
-            Text(store.authorization == .denied ? "Alarms are turned off" : "Let your alarms ring")
+            Text(LocalizedStringKey(store.authorization == .denied ? "setup_ios_title_denied" : "setup_ios_title"))
                 .font(.largeTitle.weight(.semibold))
                 .padding(.bottom, 12)
 
@@ -26,9 +26,9 @@ struct SetupView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             VStack(alignment: .leading, spacing: 16) {
-                Point(icon: "speaker.wave.2", text: "Rings even in Silent mode and Focus")
-                Point(icon: "lock", text: "Full-screen alert on the Lock Screen")
-                Point(icon: "zzz", text: "Snooze from the alert or Dynamic Island")
+                Point(icon: "speaker.wave.2", text: L.t("setup_ios_point_silent"))
+                Point(icon: "lock", text: L.t("setup_ios_point_lock"))
+                Point(icon: "zzz", text: L.t("setup_ios_point_snooze"))
             }
             .padding(.top, 32)
 
@@ -44,7 +44,7 @@ struct SetupView: View {
                     }
                 }
             } label: {
-                Text(store.authorization == .denied ? "Open Settings" : "Allow Alarms")
+                Text(LocalizedStringKey(store.authorization == .denied ? "open_settings" : "allow_alarms"))
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
@@ -54,7 +54,7 @@ struct SetupView: View {
             .controlSize(.large)
 
             if let onSkip {
-                Button("Not now", action: onSkip)
+                Button("not_now", action: onSkip)
                     .font(.subheadline)
                     .frame(maxWidth: .infinity)
                     .padding(.top, 14)
@@ -68,9 +68,9 @@ struct SetupView: View {
 
     private var bodyText: String {
         if store.authorization == .denied {
-            return "Simple Repeat Alarm can't ring without alarm access. Open Settings, then turn on Alarms for Repeat Alarm."
+            return L.t("setup_ios_body_denied")
         }
-        return "iOS asks once for permission to schedule alarms. Without it, nothing can ring."
+        return L.t("setup_ios_body")
     }
 }
 

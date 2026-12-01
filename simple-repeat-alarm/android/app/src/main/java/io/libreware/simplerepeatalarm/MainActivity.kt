@@ -153,7 +153,7 @@ private fun AppRoot() {
                         screen = Screen.List
                         scope.launch {
                             snackbar.currentSnackbarData?.dismiss()
-                            val r = snackbar.showSnackbar("Alarm deleted", actionLabel = "Undo", duration = SnackbarDuration.Long)
+                            val r = snackbar.showSnackbar(context.getString(R.string.alarm_deleted), actionLabel = context.getString(R.string.undo), duration = SnackbarDuration.Long)
                             if (r == SnackbarResult.ActionPerformed) AlarmActions.restore(context, alarm)
                         }
                     },
