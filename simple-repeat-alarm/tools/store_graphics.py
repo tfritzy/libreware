@@ -116,62 +116,63 @@ def brand(free_line="Free · Open source"):
 
 
 def frames(shots):
-    xmark = (f"<svg viewBox='0 0 24 24' style='width:calc(56*var(--u));height:calc(56*var(--u));flex:none'>"
+    check = (f"<svg viewBox='0 0 24 24' style='width:calc(56*var(--u));height:calc(56*var(--u));flex:none'>"
              f"<circle cx='12' cy='12' r='12' fill='{ACCENT}'/>"
-             "<path d='M8 8l8 8M16 8l-8 8' stroke='#fff' stroke-width='2.4' stroke-linecap='round'/></svg>")
-    nope = ["Ads", "Subscriptions or “Pro” upgrades", "Sign-ups or accounts",
-            "Trackers or analytics", "Internet access, at all"]
-    nope_rows = "".join(
-        f"<div style='display:flex;align-items:center;gap:calc(34*var(--u));font-size:calc(50*var(--u));"
-        f"font-weight:600;letter-spacing:-.015em;padding:calc(30*var(--u)) 0;"
-        f"border-bottom:calc(2*var(--u)) solid #E6E4DF'>{xmark}<span>No {n[0].lower() + n[1:]}</span></div>"
-        for n in nope)
+             "<path d='M7 12.5l3.2 3.2L17 9' stroke='#fff' stroke-width='2.4' fill='none' "
+             "stroke-linecap='round' stroke-linejoin='round'/></svg>")
+    included = ["Unlimited alarms", "Any interval, 1 minute to 12 hours", "Any days of the week",
+                "Your own alarm sounds", "Snooze, vibration and ring length", "Light and dark themes"]
+    included_rows = "".join(
+        f"<div style='display:flex;align-items:center;gap:calc(34*var(--u));font-size:calc(48*var(--u));"
+        f"font-weight:600;letter-spacing:-.015em;padding:calc(26*var(--u)) 0;"
+        f"border-bottom:calc(2*var(--u)) solid #E6E4DF'>{check}<span>{n}</span></div>"
+        for n in included)
 
     return [
-        ("01-no-catch", page(f"background:{ACCENT};color:#fff", f"""
+        ("01-every-feature-free", page(f"background:{ACCENT};color:#fff", f"""
             <div class="copy">
               <div class="kicker">Simple Repeat Alarm</div>
-              <h1>The alarm clock with no&nbsp;catch.</h1>
-              <div class="sub" style="opacity:.92">No ads, no subscription, no tracking.</div>
+              <h1>Repeating alarms. Every feature&nbsp;free.</h1>
+              <div class="sub" style="opacity:.92">No ads. No Pro version. No subscription.</div>
             </div>
             {phone(shots['list'], 780, 640)}""")),
 
-        ("02-ring-every", page(f"background:{PAPER};color:{INK}", f"""
+        ("02-interval", page(f"background:{PAPER};color:{INK}", f"""
             <div class="copy">
-              <h1>Ring every Tuesday. <span style="color:{ACCENT}">Or every 5&nbsp;minutes.</span></h1>
-              <div class="sub" style="color:#5F5E5A">Pick a start, an end and an interval. The app shows exactly when it will ring.</div>
+              <h1>Ring every few minutes, <span style="color:{ACCENT}">between any two&nbsp;times.</span></h1>
+              <div class="sub" style="color:#5F5E5A">Pick the days, the interval and when to stop. It shows exactly when it will ring.</div>
             </div>
             {phone(shots['edit'], 780, 680)}""")),
 
-        ("03-no-strings", page(f"background:{PAPER};color:{INK}", f"""
+        ("03-nothing-to-unlock", page(f"background:{PAPER};color:{INK}", f"""
             <div class="center">
-              <div class="kicker" style="color:{ACCENT};opacity:1">What you won't find here</div>
-              <h1 style="font-size:calc(120*var(--u))">No strings attached.</h1>
-              <div style="margin-top:calc(70*var(--u))">{nope_rows}</div>
-              <div class="sub" style="margin-top:calc(70*var(--u));color:#5F5E5A">Every feature is included, for everyone. There is nothing to unlock.</div>
+              <div class="kicker" style="color:{ACCENT};opacity:1">All included</div>
+              <h1 style="font-size:calc(120*var(--u))">Nothing to unlock.</h1>
+              <div style="margin-top:calc(60*var(--u))">{included_rows}</div>
+              <div class="sub" style="margin-top:calc(60*var(--u));color:#5F5E5A">Every feature works for everyone, from the first launch.</div>
             </div>
             {brand()}""")),
 
-        ("04-rings", page(f"background:{NIGHT};color:#fff", f"""
+        ("04-dismiss-and-done", page(f"background:{NIGHT};color:#fff", f"""
             <div class="copy">
-              <h1>Rings, even when your phone is&nbsp;asleep.</h1>
-              <div class="sub" style="color:#B5B5B8">Wakes the lock screen. Snooze or dismiss with one&nbsp;tap.</div>
+              <h1>Dismiss it, and you're&nbsp;done.</h1>
+              <div class="sub" style="color:#B5B5B8">No ad after your alarm. No upsell. Snooze or dismiss in one&nbsp;tap.</div>
             </div>
             {phone(shots['ring'], 560, 640, bezel='#2a2a2d')}""")),
 
-        ("05-stays-on-phone", page(f"background:#1A1A1C;color:#fff", f"""
+        ("05-private", page(f"background:#1A1A1C;color:#fff", f"""
             <div class="copy">
-              <h1>Your alarms never leave your&nbsp;phone.</h1>
-              <div class="sub" style="color:#B5B5B8">No account, no server. The app doesn't use the internet at all.</div>
+              <h1>No account.<br>No tracking.<br>No internet.</h1>
+              <div class="sub" style="color:#B5B5B8">Your alarms stay on your phone. Nothing is collected.</div>
             </div>
             {phone(shots['list-dark'], 780, 680, dark=True, bezel='#2a2a2d')}""")),
 
-        ("06-should-be-free", page(f"background:{PAPER};color:{INK}", f"""
+        ("06-open-source", page(f"background:{PAPER};color:{INK}", f"""
             <div class="center">
               <img src="{data_uri(ICON)}" style="width:calc(200*var(--u));border-radius:calc(46*var(--u));display:block">
               <h1 style="font-size:calc(116*var(--u));margin-top:calc(90*var(--u))">Free and <span style="color:{ACCENT}">open&nbsp;source.</span></h1>
-              <div class="sub" style="color:#5F5E5A;margin-top:calc(56*var(--u))">Simple Repeat Alarm is part of Libreware, a small collection of simple apps with no ads or in-app purchases.</div>
-              <div class="sub" style="color:#5F5E5A">The source code is public under the GPL-3.0 license:</div>
+              <div class="sub" style="color:#5F5E5A;margin-top:calc(56*var(--u))">Made by Libreware: small, useful apps with no ads and no in-app purchases.</div>
+              <div class="sub" style="color:#5F5E5A">Read the code:</div>
               <div class="sub" style="font-weight:700;color:{INK}">github.com/tfritzy/libreware</div>
             </div>
             {brand("GPL-3.0")}""")),
@@ -185,8 +186,8 @@ def feature_graphic(shots):
           <img src="{data_uri(ICON)}" style="width:calc(64*var(--u));border-radius:calc(15*var(--u));box-shadow:0 0 0 calc(2*var(--u)) rgba(255,255,255,.35)">
           <span style="font-size:calc(28*var(--u));font-weight:700;letter-spacing:-.01em">Simple Repeat Alarm</span>
         </div>
-        <div style="font-size:calc(66*var(--u));line-height:1.02;font-weight:800;letter-spacing:-.035em;margin-top:calc(40*var(--u))">The alarm clock with no&nbsp;catch.</div>
-        <div style="font-size:calc(25*var(--u));font-weight:600;margin-top:calc(26*var(--u));opacity:.92">No ads · No subscriptions · No tracking</div>
+        <div style="font-size:calc(58*var(--u));line-height:1.05;font-weight:800;letter-spacing:-.035em;margin-top:calc(40*var(--u));white-space:nowrap">Repeating alarms.<br>Every feature free.</div>
+        <div style="font-size:calc(25*var(--u));font-weight:600;margin-top:calc(26*var(--u));opacity:.92">No ads · No Pro version · No subscription</div>
       </div>
       {phone(shots['list'], 330, 64, left="83%")}""")
 
