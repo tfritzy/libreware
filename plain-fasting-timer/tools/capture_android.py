@@ -156,11 +156,15 @@ def demo_status_bar():
         sh(f"am broadcast -a com.android.systemui.demo -e command {cmd} {' '.join(rest)}")
 
 
-def open_app(play):
+def open_app(play, lang):
     adb("shell", "am", "start", "-n", ACTIVITY)
-    time.sleep(3.5)
-    if "MainActivity" not in focus():
-        sys.exit(f"{play}: app did not open ({focus()})")
+    label = text(lang, "tab_history")
+    for _ in range(30):
+        time.sleep(1)
+        if "MainActivity" in focus() and any(label in t for t, _ in ui_nodes()):
+            time.sleep(1)
+            return
+    sys.exit(f"{play}: app did not open ({focus()})")
 
 
 def capture(play, tmp):
@@ -173,7 +177,7 @@ def capture(play, tmp):
     sh(f"cmd locale set-app-locales {PKG} --locales {locale}")
     sh(f"settings put system time_12_24 {24 if h24 else 12}")
     sh("cmd uimode night no")
-    open_app(play)
+    open_app(play, lang)
     screencap(os.path.join(out_dir, "raw-timer.png"))
 
     tap_text(play, text(lang, "goal"))
@@ -189,7 +193,7 @@ def capture(play, tmp):
     sh(f"am force-stop {PKG}")
     sh("cmd uimode night yes")
     time.sleep(1)
-    open_app(play)
+    open_app(play, lang)
     screencap(os.path.join(out_dir, "raw-timer-dark.png"))
     sh(f"am force-stop {PKG}")
     sh("cmd uimode night no")
