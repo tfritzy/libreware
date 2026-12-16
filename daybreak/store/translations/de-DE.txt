@@ -1,0 +1,30 @@
+Daybreak: Fasting Timer
+Timer für Intervallfasten. Keine Werbung, kein Abo, alle Pläne kostenlos.
+
+Ein Timer für Intervallfasten, bei dem jeder Plan, jede Statistik und jede Einstellung kostenlos ist.
+
+Keine Werbung, kein Abo, keine Pro-Version und kein Konto. Starte ein Fasten, sieh, wie lange du schon fastest, und erhalte eine Benachrichtigung, wenn du dein Ziel erreichst.
+
+WAS DIE APP KANN
+• Misst dein Fasten auf die Sekunde, mit einem Ring, der sich bis zum Ziel füllt
+• Alle Pläne inklusive: 12:12, 14:10, 16:8, 18:6, 20:4, 23:1, 24, 36, 48 und 72 Stunden oder jede Dauer von 1 bis 120 Stunden
+• Benachrichtigt dich beim Erreichen deines Ziels und kann den Timer während des Fastens in den Benachrichtigungen zeigen
+• Beginn oder Ziel eines laufenden Fastens lassen sich ändern
+• Erinnert dich zur gewählten Uhrzeit und an den gewählten Tagen ans Fasten
+• Speichert deinen ganzen Verlauf: jedes Fasten, deine Serie, deinen Schnitt der letzten 7, dein längstes Fasten und wie viele Ziele du erreicht hast
+• Füge jedem Fasten eine Notiz hinzu, trage vergessene Fastenzeiten nach und bearbeite oder lösche jedes davon
+• Ein einfacher Gewichtsverlauf mit 90-Tage-Diagramm, in Kilogramm oder Pfund
+• Exportiere und importiere deine Fastenzeiten und deinen Gewichtsverlauf als CSV-Dateien
+• Helles und dunkles Design
+
+WAS DIE APP NICHT TUT
+• Werbung zeigen
+• Pläne, Verlauf oder Statistiken hinter einem Abo sperren
+• Eine Anmeldung verlangen
+• Daten sammeln oder weitergeben
+• Das Internet nutzen. Sie fragt nicht einmal nach der Berechtigung
+
+WARUM KOSTENLOS
+Daybreak stammt von Libreware, einem kleinen Projekt, das nützliche Apps ohne Monetarisierung entwickelt. Der Quellcode ist unter der GPL-3.0-Lizenz öffentlich auf github.com/tfritzy/libreware.
+
+Daybreak ist ein Timer, keine medizinische Beratung. Wenn du eine Erkrankung hast, schwanger bist oder eine Essstörung hattest, sprich vor dem Fasten mit deiner Ärztin oder deinem Arzt.

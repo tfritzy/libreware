@@ -1,0 +1,30 @@
+Daybreak: Fasting Timer
+Timer puasa intermiten. Tanpa iklan, tanpa langganan, semua rencana gratis.
+
+Timer puasa intermiten dengan semua rencana, statistik, dan setelan gratis.
+
+Tanpa iklan, tanpa langganan, tanpa versi Pro, dan tanpa akun. Mulai puasa, lihat sudah berapa lama, dan dapatkan notifikasi saat mencapai target.
+
+YANG DILAKUKAN
+• Menghitung puasa Anda sampai detik, dengan cincin yang terisi saat Anda mendekati target
+• Semua rencana tersedia: 12:12, 14:10, 16:8, 18:6, 20:4, 23:1, 24, 36, 48, dan 72 jam, atau durasi apa pun dari 1 sampai 120 jam
+• Memberi tahu saat Anda mencapai target, dan bisa menampilkan timer di notifikasi selama berpuasa
+• Ubah waktu mulai atau target puasa yang sedang berjalan
+• Mengingatkan Anda untuk mulai puasa pada waktu dan hari yang Anda pilih
+• Menyimpan seluruh riwayat: setiap puasa, hari beruntun, rata-rata 7 terakhir, puasa terlama, dan berapa target yang tercapai
+• Tambahkan catatan ke puasa mana pun, tambahkan puasa yang lupa dicatat, serta edit atau hapus puasa mana pun
+• Catatan berat badan sederhana dengan grafik 90 hari, dalam kilogram atau pon
+• Ekspor dan impor puasa dan catatan berat badan sebagai file CSV
+• Tema terang dan gelap
+
+YANG TIDAK DILAKUKAN
+• Menampilkan iklan
+• Mengunci rencana, riwayat, atau statistik di balik langganan
+• Meminta Anda mendaftar
+• Mengumpulkan atau membagikan data
+• Menggunakan internet. Bahkan tidak meminta izinnya
+
+MENGAPA GRATIS
+Daybreak dibuat oleh Libreware, proyek kecil yang membuat aplikasi berguna tanpa monetisasi. Kode sumbernya publik dengan lisensi GPL-3.0 di github.com/tfritzy/libreware.
+
+Daybreak adalah timer, bukan saran medis. Jika Anda punya kondisi kesehatan, sedang hamil, atau pernah mengalami gangguan makan, bicarakan dengan dokter sebelum berpuasa.
