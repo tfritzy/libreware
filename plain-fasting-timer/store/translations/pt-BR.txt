@@ -1,0 +1,28 @@
+Plain Fasting Timer
+Timer de jejum intermitente. Sem anúncios, sem assinatura, tudo grátis.
+
+Um timer de jejum intermitente com todos os planos, estatísticas e configurações grátis.
+
+Sem anúncios, sem assinatura, sem versão Pro e sem conta. Comece um jejum, veja há quanto tempo está jejuando e receba um aviso quando atingir sua meta.
+
+O QUE ELE FAZ
+• Cronometra seu jejum ao segundo, com um anel que se completa conforme você se aproxima da meta
+• Todos os planos incluídos: 12:12, 14:10, 16:8, 18:6, 20:4, 23:1, 24, 36, 48 e 72 horas, ou qualquer duração de 1 a 120 horas
+• Avisa quando você atinge a meta e pode mostrar o timer nas notificações enquanto você jejua
+• Mude o início ou a meta de um jejum em andamento
+• Guarda todo o seu histórico: cada jejum, sua média dos últimos 7, seu jejum mais longo e quantas metas você cumpriu
+• Adicione jejuns que esqueceu de registrar, e edite ou exclua qualquer um
+• Exporte e importe seu histórico em um arquivo CSV
+• Temas claro e escuro
+
+O QUE ELE NÃO FAZ
+• Mostrar anúncios
+• Bloquear planos, histórico ou estatísticas atrás de uma assinatura
+• Pedir cadastro
+• Coletar ou compartilhar dados
+• Usar a internet. Ele nem pede essa permissão
+
+POR QUE É GRÁTIS
+O Plain Fasting Timer é feito pela Libreware, um pequeno projeto que cria apps úteis sem monetização. O código-fonte é público, sob a licença GPL-3.0, em github.com/tfritzy/libreware.
+
+O Plain Fasting Timer é um timer, não um conselho médico. Se você tem alguma condição de saúde, está grávida ou já teve um transtorno alimentar, fale com seu médico antes de jejuar.

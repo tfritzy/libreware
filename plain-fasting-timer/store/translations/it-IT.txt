@@ -1,0 +1,28 @@
+Plain Fasting Timer
+Timer per il digiuno intermittente. Niente pubblicità, niente abbonamento.
+
+Un timer per il digiuno intermittente con ogni piano, statistica e impostazione gratis.
+
+Niente pubblicità, niente abbonamento, niente versione Pro e niente account. Inizia un digiuno, guarda da quanto stai digiunando e ricevi una notifica quando raggiungi l'obiettivo.
+
+COSA FA
+• Misura il digiuno al secondo, con un anello che si riempie man mano che ti avvicini all'obiettivo
+• Tutti i piani inclusi: 12:12, 14:10, 16:8, 18:6, 20:4, 23:1, 24, 36, 48 e 72 ore, o qualsiasi durata da 1 a 120 ore
+• Ti avvisa quando raggiungi l'obiettivo e può mostrare il timer nelle notifiche mentre digiuni
+• Modifica l'inizio o l'obiettivo di un digiuno in corso
+• Conserva tutta la cronologia: ogni digiuno, la media degli ultimi 7, il digiuno più lungo e quanti obiettivi hai raggiunto
+• Aggiungi i digiuni che hai dimenticato di registrare, e modifica o elimina qualsiasi digiuno
+• Esporta e importa la cronologia in un file CSV
+• Tema chiaro e scuro
+
+COSA NON FA
+• Mostrare pubblicità
+• Bloccare piani, cronologia o statistiche dietro un abbonamento
+• Chiederti di registrarti
+• Raccogliere o condividere dati
+• Usare internet. Non chiede nemmeno l'autorizzazione
+
+PERCHÉ È GRATIS
+Plain Fasting Timer è fatto da Libreware, un piccolo progetto che crea app utili senza monetizzazione. Il codice sorgente è pubblico con licenza GPL-3.0 su github.com/tfritzy/libreware.
+
+Plain Fasting Timer è un timer, non un consiglio medico. Se hai una condizione di salute, sei incinta o hai avuto un disturbo alimentare, parlane con il tuo medico prima di digiunare.
