@@ -219,6 +219,8 @@ def capture(play, tmp):
     if play == "en-US":
         tap_text(play, text(lang, "tab_weight"))
         time.sleep(1.5)
+        if not any("81.3" in t for t, _ in ui_nodes()):
+            sys.exit(f"{play}: the seeded weights did not load")
         screencap(os.path.join(out_dir, "raw-weight.png"))
 
     sh(f"am force-stop {PKG}")
