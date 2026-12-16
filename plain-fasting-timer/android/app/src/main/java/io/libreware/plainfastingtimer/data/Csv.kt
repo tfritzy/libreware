@@ -25,7 +25,7 @@ object Csv {
     data class Row(val start: Long, val end: Long?, val goalMinutes: Int)
 
     fun parse(text: String): List<Row>? {
-        val lines = text.lineSequence().map { it.trim().removePrefix("﻿") }.filter { it.isNotEmpty() }.toList()
+        val lines = text.lineSequence().map { it.trim().removePrefix("\uFEFF") }.filter { it.isNotEmpty() }.toList()
         if (lines.isEmpty() || lines.first().lowercase() != HEADER) return null
         return lines.drop(1).map { line ->
             val cells = line.split(',').map { it.trim() }

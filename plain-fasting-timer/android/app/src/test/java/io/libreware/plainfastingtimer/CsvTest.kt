@@ -51,6 +51,6 @@ class CsvTest {
         assertNull(Csv.parse("name,amount\nx,1\n"))
         assertNull(Csv.parse("start,end,goal_minutes\nnot a date,,960\n"))
         assertNull(Csv.parse("start,end,goal_minutes\n2026-12-14T20:30:00-06:00,,0\n"))
-        assertEquals(0, Csv.parse("﻿start,end,goal_minutes\n")!!.size)
+        assertEquals(0, Csv.parse("\uFEFFstart,end,goal_minutes\n")!!.size)
     }
 }
