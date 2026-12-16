@@ -1,0 +1,117 @@
+package io.libreware.plainfastingtimer
+
+import io.libreware.plainfastingtimer.data.Fast
+import io.libreware.plainfastingtimer.data.Fast.Companion.HOUR
+import io.libreware.plainfastingtimer.data.Fast.Companion.MINUTE
+import io.libreware.plainfastingtimer.data.FastError
+import io.libreware.plainfastingtimer.data.FastHistory
+import io.libreware.plainfastingtimer.data.FastRules
+import io.libreware.plainfastingtimer.data.Plans
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class FastTest {
+    private val now = 1_800_000_000_000L
+
+    private fun done(id: String, startHoursAgo: Double, hours: Double, goalHours: Int = 16) = Fast(
+        id = id,
+        start = now - (startHoursAgo * HOUR).toLong(),
+        end = now - (startHoursAgo * HOUR).toLong() + (hours * HOUR).toLong(),
+        goalMinutes = goalHours * 60,
+    )
+
+    @Test fun runningFastProgress() {
+        val f = Fast("a", now - 12 * HOUR, goalMinutes = 16 * 60)
+        assertTrue(f.isActive)
+        assertEquals(12 * HOUR, f.duration(now))
+        assertEquals(0.75f, f.progress(now), 0.0001f)
+        assertFalse(f.reachedGoal(now))
+        assertEquals(now + 4 * HOUR, f.goalAt)
+        assertTrue(f.reachedGoal(now + 4 * HOUR))
+    }
+
+    @Test fun finishedFastStopsCounting() {
+        val f = done("a", 30.0, 17.0)
+        assertEquals(17 * HOUR, f.duration(now))
+        assertEquals(17 * HOUR, f.duration(now + 100 * HOUR))
+        assertTrue(f.reachedGoal(now))
+    }
+
+    @Test fun startInFutureIsRejected() {
+        assertEquals(FastError.InFuture, FastRules.validate(Fast("a", now + MINUTE), emptyList(), now))
+        assertEquals(FastError.InFuture, FastRules.validate(Fast("a", now - HOUR, now + MINUTE), emptyList(), now))
+    }
+
+    @Test fun endMustFollowStart() {
+        assertEquals(FastError.EndBeforeStart, FastRules.validate(Fast("a", now - HOUR, now - HOUR), emptyList(), now))
+        assertEquals(FastError.EndBeforeStart, FastRules.validate(Fast("a", now - HOUR, now - 2 * HOUR), emptyList(), now))
+    }
+
+    @Test fun overlongFastIsRejected() {
+        val f = Fast("a", now - 8 * 24 * HOUR, now - HOUR)
+        assertEquals(FastError.TooLong, FastRules.validate(f, emptyList(), now))
+        assertNull(FastRules.validate(Fast("a", now - 72 * HOUR, now), emptyList(), now))
+    }
+
+    @Test fun overlapsAreRejected() {
+        val existing = listOf(done("x", 40.0, 16.0))
+        val inside = Fast("a", now - 35 * HOUR, now - 30 * HOUR)
+        assertEquals(FastError.Overlaps, FastRules.validate(inside, existing, now))
+        val touching = Fast("a", now - 24 * HOUR, now - 10 * HOUR)
+        assertNull(FastRules.validate(touching, existing, now))
+        val running = listOf(Fast("r", now - 5 * HOUR))
+        assertEquals(FastError.Overlaps, FastRules.validate(Fast("a", now - 3 * HOUR, now - 2 * HOUR), running, now))
+        assertNull(FastRules.validate(Fast("a", now - 9 * HOUR, now - 6 * HOUR), running, now))
+    }
+
+    @Test fun editingAFastDoesNotOverlapItself() {
+        val f = done("a", 30.0, 16.0)
+        assertNull(FastRules.validate(f.copy(end = f.end!! + HOUR), listOf(f), now))
+    }
+
+    @Test fun stats() {
+        val fasts = listOf(
+            done("1", 200.0, 14.0),
+            done("2", 150.0, 18.0),
+            done("3", 100.0, 16.0),
+            Fast("live", now - 2 * HOUR),
+        )
+        val s = FastHistory.stats(fasts)
+        assertEquals(3, s.completed)
+        assertEquals(16 * HOUR, s.averageRecent)
+        assertEquals(18 * HOUR, s.longest)
+        assertEquals(2, s.goalsMet)
+        assertEquals("live", FastHistory.active(fasts)?.id)
+        assertEquals(listOf("1", "2", "3"), FastHistory.recent(fasts).map { it.id })
+        assertEquals(fasts[2].end, FastHistory.lastEnd(fasts))
+    }
+
+    @Test fun averageUsesTheLastSeven() {
+        val fasts = (1..10).map { i -> done("$i", 300.0 - i * 24, if (i <= 3) 30.0 else 16.0) }
+        assertEquals(16 * HOUR, FastHistory.stats(fasts).averageRecent)
+        assertEquals(7, FastHistory.recent(fasts).size)
+        assertEquals("10", FastHistory.recent(fasts).last().id)
+    }
+
+    @Test fun emptyStats() {
+        val s = FastHistory.stats(emptyList())
+        assertEquals(0, s.completed)
+        assertNull(s.averageRecent)
+        assertNull(s.longest)
+    }
+
+    @Test fun planNames() {
+        assertEquals("16:8", Plans.ratio(16 * 60))
+        assertEquals("23:1", Plans.ratio(23 * 60))
+        assertNull(Plans.ratio(24 * 60))
+        assertNull(Plans.ratio(36 * 60))
+        assertNull(Plans.ratio(16 * 60 + 30))
+        assertTrue(Plans.isPreset(18 * 60))
+        assertFalse(Plans.isPreset(17 * 60))
+        assertEquals(Plans.MAX_HOURS, Plans.clampHours(500))
+        assertEquals(Plans.MIN_HOURS, Plans.clampHours(0))
+    }
+}
