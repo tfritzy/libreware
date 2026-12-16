@@ -5,12 +5,23 @@ struct Fast: Codable, Identifiable, Equatable, Hashable {
     var start: Date
     var end: Date?
     var goalMinutes: Int
+    var note: String
 
-    init(id: String = UUID().uuidString, start: Date, end: Date? = nil, goalMinutes: Int = Plans.defaultGoalMinutes) {
+    init(id: String = UUID().uuidString, start: Date, end: Date? = nil, goalMinutes: Int = Plans.defaultGoalMinutes, note: String = "") {
         self.id = id
         self.start = start
         self.end = end
         self.goalMinutes = goalMinutes
+        self.note = note
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        start = try c.decode(Date.self, forKey: .start)
+        end = try c.decodeIfPresent(Date.self, forKey: .end)
+        goalMinutes = try c.decode(Int.self, forKey: .goalMinutes)
+        note = try c.decodeIfPresent(String.self, forKey: .note) ?? ""
     }
 
     var isActive: Bool { end == nil }
@@ -53,6 +64,7 @@ enum FastRules {
 
 struct FastStats: Equatable {
     var completed: Int
+    var streak: Int
     var averageRecent: TimeInterval?
     var longest: TimeInterval?
     var goalsMet: Int
@@ -71,12 +83,13 @@ enum FastHistory {
         Array(completed(fasts).prefix(count).reversed())
     }
 
-    static func stats(_ fasts: [Fast]) -> FastStats {
+    static func stats(_ fasts: [Fast], now: Date = Date(), calendar: Calendar = .current) -> FastStats {
         let done = completed(fasts)
         let recent = done.prefix(recentCount)
         let epoch = Date(timeIntervalSince1970: 0)
         return FastStats(
             completed: done.count,
+            streak: streak(fasts, now: now, calendar: calendar),
             averageRecent: recent.isEmpty ? nil : recent.reduce(0) { $0 + $1.duration(now: epoch) } / Double(recent.count),
             longest: done.map { $0.duration(now: epoch) }.max(),
             goalsMet: done.filter { $0.reachedGoal(now: epoch) }.count
@@ -84,6 +97,30 @@ enum FastHistory {
     }
 
     static func lastEnd(_ fasts: [Fast]) -> Date? { completed(fasts).first?.end }
+
+    static func streak(_ fasts: [Fast], now: Date = Date(), calendar: Calendar = .current) -> Int {
+        let epoch = Date(timeIntervalSince1970: 0)
+        var days = Set<Date>()
+        for fast in completed(fasts) where fast.reachedGoal(now: epoch) {
+            guard let end = fast.end else { continue }
+            let last = calendar.startOfDay(for: end)
+            var day = calendar.startOfDay(for: fast.start)
+            while let next = calendar.date(byAdding: .day, value: 1, to: day), next < last {
+                days.insert(next)
+                day = next
+            }
+            days.insert(last)
+        }
+        var day = calendar.startOfDay(for: now)
+        if !days.contains(day), let yesterday = calendar.date(byAdding: .day, value: -1, to: day) { day = yesterday }
+        var count = 0
+        while days.contains(day) {
+            count += 1
+            guard let previous = calendar.date(byAdding: .day, value: -1, to: day) else { break }
+            day = previous
+        }
+        return count
+    }
 }
 
 enum Plans {

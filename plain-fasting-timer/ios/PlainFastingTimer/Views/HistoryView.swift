@@ -45,7 +45,7 @@ struct HistoryView: View {
         return List {
             Section {
                 LazyVGrid(columns: [GridItem(.flexible(), alignment: .leading), GridItem(.flexible(), alignment: .leading)], spacing: 16) {
-                    stat("stat_fasts", stats.completed.formatted())
+                    stat("stat_streak", L.plural("streak_days", stats.streak))
                     stat("stat_average", stats.averageRecent.map(Format.duration) ?? "–")
                     stat("stat_longest", stats.longest.map(Format.duration) ?? "–")
                     stat("stat_goals_met", L.t("goals_met_value", stats.goalsMet, stats.completed))
@@ -119,6 +119,12 @@ struct HistoryView: View {
                 Text(L.t("time_range", Format.time(fast.start), Format.time(fast.end ?? now)))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                if let line = fast.note.split(separator: "\n").first(where: { !$0.trimmingCharacters(in: .whitespaces).isEmpty }) {
+                    Text(String(line))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {

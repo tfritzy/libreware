@@ -58,4 +58,37 @@ enum Format {
         }
         return goalMinutes < 24 * 60 ? L.t("custom") : L.t("plan_extended")
     }
+
+    static func weightNumber(_ kg: Double, unit: WeightUnit) -> String {
+        WeightLog.round(unit.fromKg(kg)).formatted(.number.precision(.fractionLength(1)))
+    }
+
+    static func weight(_ kg: Double, unit: WeightUnit) -> String {
+        L.t("weight_value", weightNumber(kg, unit: unit), L.t(unit.labelKey))
+    }
+
+    static func weightChange(_ kg: Double, unit: WeightUnit) -> String {
+        let rounded = WeightLog.round(unit.fromKg(kg))
+        let text = L.t("weight_value", abs(rounded).formatted(.number.precision(.fractionLength(1))), L.t(unit.labelKey))
+        if rounded > 0 { return "+" + text }
+        if rounded < 0 { return "\u{2212}" + text }
+        return text
+    }
+
+    static func minuteOfDay(_ minute: Int, calendar: Calendar = .current) -> String {
+        let date = calendar.date(bySettingHour: minute / 60, minute: minute % 60, second: 0, of: Date()) ?? Date()
+        return time(date)
+    }
+
+    static func days(_ days: Int, calendar: Calendar = .current) -> String {
+        switch days & Reminder.allDays {
+        case Reminder.allDays: return L.t("every_day")
+        case 0: return L.t("no_days")
+        default:
+            return Reminder.orderedWeekdays(calendar)
+                .filter { Reminder.includes(days, weekday: $0) }
+                .map { calendar.shortStandaloneWeekdaySymbols[$0 - 1] }
+                .joined(separator: ", ")
+        }
+    }
 }

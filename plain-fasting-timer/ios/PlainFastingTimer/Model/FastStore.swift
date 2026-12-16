@@ -6,7 +6,10 @@ import Observation
 final class FastStore {
     private(set) var fasts: [Fast] = []
     var goalMinutes: Int {
-        didSet { UserDefaults.standard.set(goalMinutes, forKey: Keys.goalMinutes) }
+        didSet {
+            UserDefaults.standard.set(goalMinutes, forKey: Keys.goalMinutes)
+            syncNotifications()
+        }
     }
     var notifyGoal: Bool {
         didSet {
@@ -15,9 +18,31 @@ final class FastStore {
         }
     }
 
+    var reminderOn: Bool {
+        didSet {
+            UserDefaults.standard.set(reminderOn, forKey: Keys.reminderOn)
+            syncNotifications()
+        }
+    }
+    var reminderMinute: Int {
+        didSet {
+            UserDefaults.standard.set(reminderMinute, forKey: Keys.reminderMinute)
+            syncNotifications()
+        }
+    }
+    var reminderDays: Int {
+        didSet {
+            UserDefaults.standard.set(reminderDays, forKey: Keys.reminderDays)
+            syncNotifications()
+        }
+    }
+
     private enum Keys {
         static let goalMinutes = "goalMinutes"
         static let notifyGoal = "notifyGoal"
+        static let reminderOn = "reminderOn"
+        static let reminderMinute = "reminderMinute"
+        static let reminderDays = "reminderDays"
     }
 
     private let fileURL: URL
@@ -26,6 +51,9 @@ final class FastStore {
         let d = UserDefaults.standard
         goalMinutes = d.object(forKey: Keys.goalMinutes) as? Int ?? Plans.defaultGoalMinutes
         notifyGoal = d.object(forKey: Keys.notifyGoal) as? Bool ?? true
+        reminderOn = d.object(forKey: Keys.reminderOn) as? Bool ?? false
+        reminderMinute = d.object(forKey: Keys.reminderMinute) as? Int ?? Reminder.defaultMinute
+        reminderDays = d.object(forKey: Keys.reminderDays) as? Int ?? Reminder.allDays
         self.fileURL = fileURL ?? {
             let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
@@ -62,6 +90,12 @@ final class FastStore {
         return nil
     }
 
+    func setNote(_ note: String) {
+        guard var fast = active else { return }
+        fast.note = String(note.trimmingCharacters(in: .whitespacesAndNewlines).prefix(Csv.maxNote))
+        replace(fast)
+    }
+
     func delete(_ fast: Fast) {
         fasts.removeAll { $0.id == fast.id }
         persist()
@@ -78,7 +112,12 @@ final class FastStore {
     }
 
     func syncNotifications() {
-        Notifications.sync(active: active, notify: notifyGoal)
+        Notifications.sync(
+            active: active,
+            notify: notifyGoal,
+            reminder: reminderOn ? (minute: reminderMinute, days: reminderDays) : nil,
+            goalMinutes: goalMinutes
+        )
     }
 
     private func replace(_ fast: Fast) {

@@ -3,10 +3,13 @@ import UniformTypeIdentifiers
 
 struct SettingsView: View {
     @Environment(FastStore.self) private var store
+    @Environment(WeightStore.self) private var weights
     @Environment(\.dismiss) private var dismiss
     @State private var exporting = false
     @State private var importing = false
     @State private var exportDocument = CsvDocument(text: "")
+    @State private var exportName = "fasts.csv"
+    @State private var importTarget = ImportTarget.fasts
     @State private var message: String?
 
     private let sourceURL = URL(string: "https://github.com/tfritzy/libreware/tree/master/plain-fasting-timer")!
@@ -14,6 +17,7 @@ struct SettingsView: View {
 
     var body: some View {
         @Bindable var store = store
+        @Bindable var weights = weights
         Form {
             Section {
                 NavigationLink {
@@ -27,15 +31,54 @@ struct SettingsView: View {
                 Toggle("notify_goal", isOn: $store.notifyGoal)
             }
 
+            Section("reminder") {
+                Toggle(isOn: Binding(get: { store.reminderOn }, set: setReminder)) {
+                    subtitled("remind_start", "remind_start_sub")
+                }
+                if store.reminderOn {
+                    DatePicker("remind_time", selection: reminderTime, displayedComponents: .hourAndMinute)
+                    NavigationLink {
+                        ReminderDays(days: $store.reminderDays)
+                    } label: {
+                        LabeledContent("remind_days", value: Format.days(store.reminderDays))
+                    }
+                }
+            }
+
+            Section("weight") {
+                Picker("weight_unit", selection: $weights.unit) {
+                    ForEach(WeightUnit.allCases) { unit in
+                        Text(LocalizedStringKey(unit.nameKey)).tag(unit)
+                    }
+                }
+            }
+
             Section("your_data") {
                 Button {
                     exportDocument = CsvDocument(text: store.exportCsv())
+                    exportName = "fasts.csv"
                     exporting = true
                 } label: {
                     subtitled("export_history", "export_history_sub")
                 }
-                Button { importing = true } label: {
+                Button {
+                    importTarget = .fasts
+                    importing = true
+                } label: {
                     subtitled("import_history", "import_history_sub")
+                }
+                Button {
+                    exportDocument = CsvDocument(text: weights.exportCsv())
+                    exportName = "weight.csv"
+                    exporting = true
+                } label: {
+                    subtitled("export_weight", "export_weight_sub")
+                }
+                Button {
+                    importTarget = .weights
+                    importing = true
+                } label: {
+                    subtitled("import_weight", "import_weight_sub")
                 }
             }
 
@@ -53,8 +96,9 @@ struct SettingsView: View {
                 Button("done") { dismiss() }
             }
         }
-        .fileExporter(isPresented: $exporting, document: exportDocument, contentType: .commaSeparatedText, defaultFilename: "fasts.csv") { result in
-            message = (try? result.get()) != nil ? L.t("exported") : L.t("export_failed")
+        .fileExporter(isPresented: $exporting, document: exportDocument, contentType: .commaSeparatedText, defaultFilename: exportName) { result in
+            let ok = (try? result.get()) != nil
+            message = ok ? L.t(exportName == "weight.csv" ? "weight_exported" : "exported") : L.t("export_failed")
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.commaSeparatedText, .plainText]) { result in
             message = importFile(result)
@@ -71,15 +115,71 @@ struct SettingsView: View {
         }
     }
 
+    private var reminderTime: Binding<Date> {
+        Binding(
+            get: { Calendar.current.date(bySettingHour: store.reminderMinute / 60, minute: store.reminderMinute % 60, second: 0, of: Date()) ?? Date() },
+            set: {
+                let c = Calendar.current.dateComponents([.hour, .minute], from: $0)
+                store.reminderMinute = (c.hour ?? 0) * 60 + (c.minute ?? 0)
+            }
+        )
+    }
+
+    private func setReminder(_ on: Bool) {
+        store.reminderOn = on
+        guard on else { return }
+        Task {
+            _ = await Notifications.requestPermission()
+            store.syncNotifications()
+        }
+    }
+
     private func importFile(_ result: Result<URL, Error>) -> String {
-        guard let url = try? result.get() else { return L.t("import_failed") }
+        let failed = L.t(importTarget == .fasts ? "import_failed" : "import_weight_failed")
+        guard let url = try? result.get() else { return failed }
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        guard let text = try? String(contentsOf: url, encoding: .utf8), let merge = store.importCsv(text) else {
-            return L.t("import_failed")
+        guard let text = try? String(contentsOf: url, encoding: .utf8) else { return failed }
+        switch importTarget {
+        case .fasts:
+            guard let merge = store.importCsv(text) else { return failed }
+            let imported = L.plural("imported", merge.added)
+            return merge.skipped == 0 ? imported : L.t("imported_with_skipped", imported, L.plural("skipped", merge.skipped))
+        case .weights:
+            guard let merge = weights.importCsv(text) else { return failed }
+            let imported = L.plural("imported_entries", merge.added)
+            return merge.skipped == 0 ? imported : L.t("imported_with_skipped", imported, L.plural("skipped_entries", merge.skipped))
         }
-        let imported = L.plural("imported", merge.added)
-        return merge.skipped == 0 ? imported : L.t("imported_with_skipped", imported, L.plural("skipped", merge.skipped))
+    }
+}
+
+enum ImportTarget {
+    case fasts, weights
+}
+
+struct ReminderDays: View {
+    @Binding var days: Int
+
+    var body: some View {
+        let calendar = Calendar.current
+        List {
+            ForEach(Reminder.orderedWeekdays(calendar), id: \.self) { weekday in
+                Button {
+                    let next = Reminder.toggle(days, weekday: weekday)
+                    if next & Reminder.allDays != 0 { days = next }
+                } label: {
+                    HStack {
+                        Text(calendar.standaloneWeekdaySymbols[weekday - 1].localizedCapitalized).foregroundStyle(.primary)
+                        Spacer()
+                        if Reminder.includes(days, weekday: weekday) {
+                            Image(systemName: "checkmark").foregroundStyle(Color.accentColor)
+                        }
+                    }
+                }
+            }
+        }
+        .navigationTitle("remind_days")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

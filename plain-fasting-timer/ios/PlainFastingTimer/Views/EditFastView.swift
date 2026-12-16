@@ -38,6 +38,11 @@ struct EditFastView: View {
                 }
             }
 
+            Section("note") {
+                TextField("note_hint", text: $draft.note, axis: .vertical)
+                    .lineLimit(2...6)
+            }
+
             if !isNew {
                 Section {
                     Button("delete_fast", role: .destructive) { confirmDelete = true }
@@ -52,7 +57,9 @@ struct EditFastView: View {
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button("save") {
-                    error = store.save(draft)
+                    var fast = draft
+                    fast.note = String(fast.note.trimmingCharacters(in: .whitespacesAndNewlines).prefix(Csv.maxNote))
+                    error = store.save(fast)
                     if error == nil { dismiss() }
                 }
             }

@@ -10,6 +10,7 @@ struct TimerView: View {
     @State private var editingPlan = false
     @State private var editingStart = false
     @State private var editingFast: Fast?
+    @State private var editingNote = false
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in
@@ -46,6 +47,11 @@ struct TimerView: View {
         .sheet(item: $editingFast) { fast in
             NavigationStack { EditFastView(fast: fast, isNew: false) }
         }
+        .sheet(isPresented: $editingNote) {
+            NavigationStack {
+                NoteEditor(note: store.active?.note ?? "") { store.setNote($0) }
+            }
+        }
     }
 
     private func content(now: Date) -> some View {
@@ -74,6 +80,9 @@ struct TimerView: View {
                     }
                     Button { editingPlan = true } label: {
                         row("goal", value: Format.goalHours(fast.goalMinutes), detail: Format.dayAndTime(fast.goalAt, now: now))
+                    }
+                    Button { editingNote = true } label: {
+                        noteRow(fast.note)
                     }
                 } else {
                     Button { editingPlan = true } label: {
@@ -158,6 +167,22 @@ struct TimerView: View {
                     Text(detail).font(.footnote).foregroundStyle(.secondary)
                 }
             }
+            Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+    }
+
+    private func noteRow(_ note: String) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("note").foregroundStyle(.primary)
+                if !note.isEmpty {
+                    Text(note).font(.footnote).foregroundStyle(.secondary).lineLimit(2)
+                }
+            }
+            Spacer()
+            Text(note.isEmpty ? "add" : "edit").foregroundStyle(.secondary)
             Image(systemName: "chevron.right")
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.tertiary)

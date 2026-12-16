@@ -117,20 +117,23 @@ final class CsvTests: XCTestCase {
 
     func testExportFormat() {
         let csv = Csv.export([
-            Fast(id: "a", start: t0, end: t0.addingTimeInterval(16 * hour + 12 * 60), goalMinutes: 960),
+            Fast(id: "a", start: t0, end: t0.addingTimeInterval(16 * hour + 12 * 60), goalMinutes: 960, note: "Felt good"),
             Fast(id: "b", start: t0.addingTimeInterval(40 * hour)),
         ], zone: zone)
-        XCTAssertEqual(csv, "start,end,goal_minutes\n2026-12-14T20:30:00-06:00,2026-12-15T12:42:00-06:00,960\n2026-12-16T12:30:00-06:00,,960\n")
+        XCTAssertEqual(csv, "start,end,goal_minutes,note\n2026-12-14T20:30:00-06:00,2026-12-15T12:42:00-06:00,960,Felt good\n2026-12-16T12:30:00-06:00,,960,\n")
     }
 
     func testRoundTrip() {
         let fasts = [
             Fast(id: "a", start: t0, end: t0.addingTimeInterval(16 * hour), goalMinutes: 960),
-            Fast(id: "b", start: t0.addingTimeInterval(30 * hour), end: t0.addingTimeInterval(48 * hour), goalMinutes: 18 * 60),
+            Fast(id: "b", start: t0.addingTimeInterval(30 * hour), end: t0.addingTimeInterval(48 * hour), goalMinutes: 18 * 60,
+                 note: "Hungry at 10, \"fine\" after\nSecond line"),
+            Fast(id: "c", start: t0.addingTimeInterval(50 * hour), end: t0.addingTimeInterval(66 * hour), goalMinutes: 960, note: " spaces "),
         ]
         let rows = Csv.parse(Csv.export(fasts, zone: zone))!
         let merged = Csv.merge(existing: [], rows: rows, now: t0.addingTimeInterval(100 * hour))
-        XCTAssertEqual(merged.added, 2)
+        XCTAssertEqual(merged.added, 3)
+        XCTAssertEqual(merged.fasts.map(\.note), fasts.map(\.note))
         XCTAssertEqual(merged.fasts.map(\.start), fasts.map(\.start))
         XCTAssertEqual(merged.fasts.map(\.end), fasts.map(\.end))
         XCTAssertEqual(merged.fasts.map(\.goalMinutes), fasts.map(\.goalMinutes))
@@ -153,6 +156,149 @@ final class CsvTests: XCTestCase {
         XCTAssertNil(Csv.parse("name,amount\nx,1\n"))
         XCTAssertNil(Csv.parse("start,end,goal_minutes\nnot a date,,960\n"))
         XCTAssertNil(Csv.parse("start,end,goal_minutes\n2026-12-14T20:30:00-06:00,,0\n"))
+        XCTAssertNil(Csv.parse("start,end,goal_minutes,note\n2026-12-14T20:30:00-06:00,,960\n"))
+        XCTAssertNil(Csv.parse("start,end,goal_minutes,note\n2026-12-14T20:30:00-06:00,,960,\"open\n"))
         XCTAssertEqual(Csv.parse("\u{FEFF}start,end,goal_minutes\n")?.count, 0)
+        XCTAssertEqual(Csv.parse("\u{FEFF}start,end,goal_minutes,note\n")?.count, 0)
+    }
+
+    func testImportsTheOlderFormatWithoutNotes() {
+        let rows = Csv.parse("start,end,goal_minutes\n2026-12-14T20:30:00-06:00,2026-12-15T12:30:00-06:00,960\n")
+        XCTAssertEqual(rows, [Csv.Row(start: t0, end: t0.addingTimeInterval(16 * hour), goalMinutes: 960, note: "")])
+    }
+
+    func testQuotedFields() {
+        XCTAssertEqual(CsvFormat.records("a,\"b,c\",\"d\"\"e\",\n")!, [["a", "b,c", "d\"e", ""]])
+        XCTAssertEqual(CsvFormat.escape("x,y"), "\"x,y\"")
+        XCTAssertEqual(CsvFormat.escape("plain"), "plain")
+    }
+
+    func testOldSavedFastsStillDecode() throws {
+        let json = #"[{"id":"a","start":0,"end":3600,"goalMinutes":960}]"#
+        let fasts = try JSONDecoder().decode([Fast].self, from: Data(json.utf8))
+        XCTAssertEqual(fasts.first?.note, "")
+    }
+}
+
+final class StreakTests: XCTestCase {
+    private var calendar: Calendar = {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "America/Chicago")!
+        return c
+    }()
+
+    private func at(_ day: Int, _ hour: Int) -> Date {
+        calendar.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour))!
+    }
+
+    private func fast(_ id: String, _ day: Int, _ hour: Int, _ hours: Int, goal: Int = 16) -> Fast {
+        let start = at(day, hour)
+        return Fast(id: id, start: start, end: start.addingTimeInterval(TimeInterval(hours * 3600)), goalMinutes: goal * 60)
+    }
+
+    func testCountsDaysEndingWithAMetGoal() {
+        let fasts = [fast("a", 10, 20, 16), fast("b", 11, 20, 16), fast("c", 12, 20, 17), fast("d", 13, 20, 16)]
+        XCTAssertEqual(FastHistory.streak(fasts, now: at(14, 18), calendar: calendar), 4)
+        XCTAssertEqual(FastHistory.streak(fasts, now: at(15, 9), calendar: calendar), 4)
+        XCTAssertEqual(FastHistory.streak(fasts, now: at(16, 9), calendar: calendar), 0)
+    }
+
+    func testMissedGoalBreaksTheStreak() {
+        let fasts = [fast("a", 10, 20, 16), fast("b", 11, 20, 12), fast("c", 12, 20, 16)]
+        XCTAssertEqual(FastHistory.streak(fasts, now: at(13, 18), calendar: calendar), 1)
+    }
+
+    func testLongFastCountsTheDaysInside() {
+        let fasts = [fast("a", 9, 20, 16), fast("b", 10, 20, 72, goal: 72)]
+        XCTAssertEqual(FastHistory.streak(fasts, now: at(13, 21), calendar: calendar), 4)
+    }
+
+    func testEveryOtherDayIsNotAStreak() {
+        let fasts = [fast("a", 10, 20, 16), fast("b", 12, 20, 16)]
+        XCTAssertEqual(FastHistory.streak(fasts, now: at(13, 18), calendar: calendar), 1)
+    }
+}
+
+final class WeightTests: XCTestCase {
+    private let zone = TimeZone(identifier: "America/Chicago")!
+    private var t0: Date {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = zone
+        return c.date(from: DateComponents(year: 2026, month: 12, day: 1, hour: 7))!
+    }
+    private let day: TimeInterval = 86400
+
+    func testParsesNumbersInEitherUnit() {
+        XCTAssertEqual(WeightLog.parse("72.5", unit: .kg)!, 72.5, accuracy: 1e-9)
+        XCTAssertEqual(WeightLog.parse(" 72,5 ", unit: .kg)!, 72.5, accuracy: 1e-9)
+        XCTAssertEqual(WeightLog.parse("٧٢٫٥", unit: .kg)!, 72.5, accuracy: 1e-9)
+        XCTAssertEqual(WeightLog.parse("200", unit: .lb)!, 90.7184, accuracy: 1e-4)
+    }
+
+    func testRejectsBadWeights() {
+        for text in ["", "abc", "72.555", "-70", "5", "900"] {
+            XCTAssertNil(WeightLog.parse(text, unit: .kg), text)
+        }
+        XCTAssertNil(WeightLog.parse("1000", unit: .lb))
+    }
+
+    func testChangeOverTheLastThirtyDays() {
+        let entries = [
+            WeightEntry(id: "a", time: t0.addingTimeInterval(-40 * day), kg: 90),
+            WeightEntry(id: "b", time: t0.addingTimeInterval(-25 * day), kg: 85),
+            WeightEntry(id: "c", time: t0.addingTimeInterval(-10 * day), kg: 83),
+            WeightEntry(id: "d", time: t0, kg: 82.4),
+        ]
+        let change = WeightLog.change(entries)!
+        XCTAssertEqual(change.kg, -2.6, accuracy: 1e-9)
+        XCTAssertEqual(change.since, t0.addingTimeInterval(-25 * day))
+        XCTAssertEqual(WeightLog.sorted(entries).map(\.id), ["d", "c", "b", "a"])
+        XCTAssertNil(WeightLog.change([WeightEntry(id: "a", time: t0, kg: 80)]))
+    }
+
+    func testCsvRoundTrip() {
+        let entries = [WeightEntry(id: "a", time: t0, kg: 82.4), WeightEntry(id: "b", time: t0.addingTimeInterval(day), kg: 90.718474)]
+        let text = WeightCsv.export(entries, zone: zone)
+        XCTAssertEqual(text, "time,weight_kg\n2026-12-01T07:00:00-06:00,82.4\n2026-12-02T07:00:00-06:00,90.72\n")
+        let merged = WeightCsv.merge(existing: [], rows: WeightCsv.parse(text)!, now: t0.addingTimeInterval(2 * day))
+        XCTAssertEqual(merged.added, 2)
+        XCTAssertEqual(merged.entries.map(\.kg), [82.4, 90.72])
+    }
+
+    func testCsvSkipsDuplicatesAndFutureEntries() {
+        let existing = [WeightEntry(id: "a", time: t0, kg: 82.4)]
+        let text = "time,weight_kg\n2026-12-01T07:00:00-06:00,82.4\n2026-12-03T07:00:00-06:00,82.0\n2026-12-30T07:00:00-06:00,81\n"
+        let merged = WeightCsv.merge(existing: existing, rows: WeightCsv.parse(text)!, now: t0.addingTimeInterval(5 * day))
+        XCTAssertEqual(merged.added, 1)
+        XCTAssertEqual(merged.skipped, 2)
+        XCTAssertNil(WeightCsv.parse("start,end,goal_minutes,note\n"))
+        XCTAssertNil(WeightCsv.parse("time,weight_kg\n2026-12-01T07:00:00-06:00,5\n"))
+    }
+}
+
+final class ReminderTests: XCTestCase {
+    private var calendar: Calendar = {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "America/Chicago")!
+        return c
+    }()
+
+    private func at(_ day: Int, _ hour: Int, _ minute: Int = 0) -> Date {
+        calendar.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour, minute: minute))!
+    }
+
+    func testNextReminder() {
+        XCTAssertEqual(Reminder.next(after: at(16, 9), minuteOfDay: 20 * 60, days: Reminder.allDays, calendar: calendar), at(16, 20))
+        XCTAssertEqual(Reminder.next(after: at(16, 20), minuteOfDay: 20 * 60, days: Reminder.allDays, calendar: calendar), at(17, 20))
+        let wednesday = Reminder.toggle(0, weekday: 4)
+        XCTAssertEqual(Reminder.next(after: at(16, 21), minuteOfDay: 20 * 60, days: wednesday, calendar: calendar), at(23, 20))
+        XCTAssertNil(Reminder.next(after: at(16, 9), minuteOfDay: 20 * 60, days: 0, calendar: calendar))
+    }
+
+    func testDayBitsMatchAndroid() {
+        XCTAssertEqual(Reminder.bit(2), 1)
+        XCTAssertEqual(Reminder.bit(1), 1 << 6)
+        XCTAssertEqual(Reminder.bit(7), 1 << 5)
+        XCTAssertTrue(Reminder.includes(Reminder.allDays, weekday: 1))
     }
 }
