@@ -103,13 +103,7 @@ enum FastHistory {
         var days = Set<Date>()
         for fast in completed(fasts) where fast.reachedGoal(now: epoch) {
             guard let end = fast.end else { continue }
-            let last = calendar.startOfDay(for: end)
-            var day = calendar.startOfDay(for: fast.start)
-            while let next = calendar.date(byAdding: .day, value: 1, to: day), next < last {
-                days.insert(next)
-                day = next
-            }
-            days.insert(last)
+            days.formUnion(fastDays(start: fast.start, end: end, calendar: calendar))
         }
         var day = calendar.startOfDay(for: now)
         if !days.contains(day), let yesterday = calendar.date(byAdding: .day, value: -1, to: day) { day = yesterday }
@@ -120,6 +114,19 @@ enum FastHistory {
             day = previous
         }
         return count
+    }
+
+    private static func fastDays(start: Date, end: Date, calendar: Calendar) -> [Date] {
+        var covered: [(day: Date, seconds: TimeInterval)] = []
+        var day = calendar.startOfDay(for: start)
+        while let next = calendar.date(byAdding: .day, value: 1, to: day) {
+            let from = max(start, day)
+            if from >= end { break }
+            covered.append((day, min(end, next).timeIntervalSince(from)))
+            day = next
+        }
+        guard let most = covered.map(\.seconds).max(), let main = covered.last(where: { $0.seconds == most }) else { return [] }
+        return covered.filter { $0.seconds >= 12 * 3600 }.map(\.day) + [main.day]
     }
 }
 

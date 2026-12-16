@@ -77,15 +77,7 @@ object FastHistory {
 
     fun streak(fasts: List<Fast>, now: Long, zone: ZoneId): Int {
         val days = HashSet<LocalDate>()
-        completed(fasts).filter { it.reachedGoal(0) }.forEach { f ->
-            val last = day(f.end!!, zone)
-            var d = day(f.start, zone).plusDays(1)
-            while (d < last) {
-                days += d
-                d = d.plusDays(1)
-            }
-            days += last
-        }
+        completed(fasts).filter { it.reachedGoal(0) }.forEach { f -> days += fastDays(f.start, f.end!!, zone) }
         var day = day(now, zone)
         if (day !in days) day = day.minusDays(1)
         var count = 0
@@ -94,6 +86,21 @@ object FastHistory {
             day = day.minusDays(1)
         }
         return count
+    }
+
+    private fun fastDays(start: Long, end: Long, zone: ZoneId): List<LocalDate> {
+        val covered = ArrayList<Pair<LocalDate, Long>>()
+        var d = day(start, zone)
+        while (true) {
+            val from = maxOf(start, d.atStartOfDay(zone).toInstant().toEpochMilli())
+            if (from >= end) break
+            val next = d.plusDays(1)
+            covered += d to minOf(end, next.atStartOfDay(zone).toInstant().toEpochMilli()) - from
+            d = next
+        }
+        if (covered.isEmpty()) return emptyList()
+        val main = covered.last { it.second == covered.maxOf { c -> c.second } }.first
+        return covered.filter { it.second >= Fast.HOUR * 12 }.map { it.first } + main
     }
 
     private fun day(millis: Long, zone: ZoneId): LocalDate = Instant.ofEpochMilli(millis).atZone(zone).toLocalDate()

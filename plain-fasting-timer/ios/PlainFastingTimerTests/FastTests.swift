@@ -213,6 +213,11 @@ final class StreakTests: XCTestCase {
         XCTAssertEqual(FastHistory.streak(fasts, now: at(13, 21), calendar: calendar), 4)
     }
 
+    func testMorningFastsCountOnTheDayTheyMostlyCover() {
+        let fasts = [fast("a", 10, 7, 18), fast("b", 11, 7, 16), fast("c", 12, 7, 18), fast("d", 13, 7, 16)]
+        XCTAssertEqual(FastHistory.streak(fasts, now: at(14, 10), calendar: calendar), 4)
+    }
+
     func testEveryOtherDayIsNotAStreak() {
         let fasts = [fast("a", 10, 20, 16), fast("b", 12, 20, 16)]
         XCTAssertEqual(FastHistory.streak(fasts, now: at(13, 18), calendar: calendar), 1)

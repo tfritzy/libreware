@@ -144,6 +144,16 @@ class FastTest {
         assertEquals(4, FastHistory.streak(fasts, at(13, 21), zone))
     }
 
+    @Test fun morningFastsCountOnTheDayTheyMostlyCover() {
+        val fasts = listOf(
+            fast("a", 10, 7, 18),
+            fast("b", 11, 7, 16),
+            fast("c", 12, 7, 18),
+            fast("d", 13, 7, 16),
+        )
+        assertEquals(4, FastHistory.streak(fasts, at(14, 10), zone))
+    }
+
     @Test fun everyOtherDayIsNotAStreak() {
         val fasts = listOf(fast("a", 10, 20, 16), fast("b", 12, 20, 16))
         assertEquals(1, FastHistory.streak(fasts, at(13, 18), zone))
