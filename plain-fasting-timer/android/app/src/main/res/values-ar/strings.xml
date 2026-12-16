@@ -39,7 +39,6 @@
     <string name="edit_fast">تعديل الصيام</string>
     <string name="delete_fast">حذف الصيام</string>
     <string name="all_fasts">كل الصيام</string>
-    <string name="stat_fasts">مرات الصيام</string>
     <string name="stat_average">المتوسط (آخر 7)</string>
     <string name="stat_longest">الأطول</string>
     <string name="stat_goals_met">الأهداف المحققة</string>
@@ -90,6 +89,49 @@
     <string name="source_code">الشيفرة المصدرية</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
     <string name="version">الإصدار</string>
+    <string name="tab_weight">الوزن</string>
+    <string name="stat_streak">أيام متتالية</string>
+    <string name="note">ملاحظة</string>
+    <string name="note_hint">كيف كان؟</string>
+    <string name="add">إضافة</string>
+    <string name="edit">تعديل</string>
+    <string name="delete">حذف</string>
+    <string name="weight">الوزن</string>
+    <string name="log_weight">تسجيل الوزن</string>
+    <string name="edit_weight">تعديل الوزن</string>
+    <string name="weight_deleted">تم حذف الإدخال</string>
+    <string name="no_weights">لا توجد أوزان بعد</string>
+    <string name="no_weights_body">سجّل وزنك من حين لآخر لترى كيف يتغير.</string>
+    <string name="weight_current">الحالي</string>
+    <string name="weight_change">آخر 30 يومًا</string>
+    <string name="weight_trend">آخر 90 يومًا</string>
+    <string name="all_entries">كل الإدخالات</string>
+    <string name="weight_value">%1$s %2$s</string>
+    <string name="unit_kg">كغ</string>
+    <string name="unit_lb">رطل</string>
+    <string name="weight_unit">وحدة الوزن</string>
+    <string name="kilograms">كيلوغرام</string>
+    <string name="pounds">رطل</string>
+    <string name="err_weight">أدخل وزنًا بين %1$s و%2$s.</string>
+    <string name="weight_range">الوزن من %1$s إلى %2$s</string>
+    <string name="date_and_time">التاريخ والوقت</string>
+    <string name="reminder">تذكير</string>
+    <string name="remind_start">ذكّرني ببدء الصيام</string>
+    <string name="remind_start_sub">إشعار في الوقت الذي تختاره</string>
+    <string name="remind_time">الوقت</string>
+    <string name="remind_days">الأيام</string>
+    <string name="every_day">كل يوم</string>
+    <string name="no_days">لا أيام</string>
+    <string name="channel_reminder">تذكير الصيام</string>
+    <string name="channel_reminder_desc">يذكّرك عندما يحين وقت بدء صيامك</string>
+    <string name="notif_reminder_title">حان وقت بدء صيامك</string>
+    <string name="notif_reminder_body">هدفك %1$s. اضغط بدء الصيام عندما تكون مستعدًا.</string>
+    <string name="export_weight">تصدير سجل الوزن</string>
+    <string name="export_weight_sub">احفظ إدخالات وزنك في ملف CSV</string>
+    <string name="import_weight">استيراد سجل الوزن</string>
+    <string name="import_weight_sub">أضف إدخالات من ملف CSV صدّره هذا التطبيق</string>
+    <string name="weight_exported">تم تصدير سجل الوزن</string>
+    <string name="import_weight_failed">هذا الملف ليس سجل وزن من هذا التطبيق.</string>
     <plurals name="imported">
         <item quantity="zero">تم استيراد %d صيام.</item>
         <item quantity="one">تم استيراد %d صيام.</item>
@@ -105,5 +147,29 @@
         <item quantity="few">تم تخطي %d بسبب التداخل أو التكرار.</item>
         <item quantity="many">تم تخطي %d بسبب التداخل أو التكرار.</item>
         <item quantity="other">تم تخطي %d بسبب التداخل أو التكرار.</item>
+    </plurals>
+    <plurals name="streak_days">
+        <item quantity="zero">%d يوم</item>
+        <item quantity="one">%d يوم</item>
+        <item quantity="two">%d يوم</item>
+        <item quantity="few">%d أيام</item>
+        <item quantity="many">%d يومًا</item>
+        <item quantity="other">%d يوم</item>
+    </plurals>
+    <plurals name="imported_entries">
+        <item quantity="zero">تم استيراد %d إدخال.</item>
+        <item quantity="one">تم استيراد %d إدخال.</item>
+        <item quantity="two">تم استيراد %d إدخال.</item>
+        <item quantity="few">تم استيراد %d إدخالات.</item>
+        <item quantity="many">تم استيراد %d إدخالًا.</item>
+        <item quantity="other">تم استيراد %d إدخال.</item>
+    </plurals>
+    <plurals name="skipped_entries">
+        <item quantity="zero">تم تخطي %d موجود مسبقًا.</item>
+        <item quantity="one">تم تخطي %d موجود مسبقًا.</item>
+        <item quantity="two">تم تخطي %d موجود مسبقًا.</item>
+        <item quantity="few">تم تخطي %d موجودة مسبقًا.</item>
+        <item quantity="many">تم تخطي %d موجودًا مسبقًا.</item>
+        <item quantity="other">تم تخطي %d موجود مسبقًا.</item>
     </plurals>
 </resources>

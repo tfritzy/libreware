@@ -58,6 +58,7 @@ fun TimerScreen(
     onEnd: () -> Unit,
     onChangeStart: (Long) -> FastError?,
     onChangeGoal: (Int) -> Unit,
+    onChangeNote: (String) -> Unit,
     onChangeDefaultGoal: (Int) -> Unit,
     onOpenFast: (Fast) -> Unit,
     onEnableNotifications: () -> Unit,
@@ -66,6 +67,7 @@ fun TimerScreen(
     val context = LocalContext.current
     var editingStart by remember { mutableStateOf(false) }
     var editingGoal by remember { mutableStateOf(false) }
+    var editingNote by remember { mutableStateOf(false) }
     var confirmEnd by remember { mutableStateOf(false) }
 
     Column(
@@ -144,6 +146,13 @@ fun TimerScreen(
                     value = goalHours(context, active.goalMinutes),
                     onClick = { editingGoal = true },
                 )
+                GroupDivider()
+                ValueRow(
+                    title = stringResource(R.string.note),
+                    subtitle = active.note.takeIf { it.isNotBlank() },
+                    value = stringResource(if (active.note.isBlank()) R.string.add else R.string.edit),
+                    onClick = { editingNote = true },
+                )
             } else {
                 ValueRow(
                     title = stringResource(R.string.plan),
@@ -203,6 +212,12 @@ fun TimerScreen(
                 editingStart = false
             },
         )
+    }
+    if (editingNote && active != null) {
+        NoteDialog(active.note, { editingNote = false }) {
+            onChangeNote(it)
+            editingNote = false
+        }
     }
     if (editingGoal) {
         PlanDialog(

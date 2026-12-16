@@ -7,7 +7,7 @@ when they hit their goal, and keeps a record. The popular apps wrap that in a su
 fasts, custom windows, history and stats sit behind a weekly or yearly paywall, with upsells on
 every screen.
 
-So the whole listing makes one point: **a fasting timer with every plan and stat free.** The
+So the whole listing makes one point: **a fasting timer with every feature free.** The
 icon, title, short description and first screenshot must say that on their own; everything after
 backs it up with specifics. State facts plainly. No slogans, no jokes, no lecturing, no health
 claims, no naming competitors. Every claim must stay true of the shipped app.
@@ -42,9 +42,11 @@ WHAT IT DOES
 • Every plan included: 12:12, 14:10, 16:8, 18:6, 20:4, 23:1, 24, 36, 48 and 72 hours, or any length from 1 to 120 hours
 • Notifies you when you reach your goal, and can show the timer in your notifications while you fast
 • Change when a fast started, or its goal, while it's running
-• Keeps your full history: every fast, your average over the last 7, your longest fast and how many goals you met
-• Add fasts you forgot to log, and edit or delete any of them
-• Export and import your history as a CSV file
+• Reminds you to start fasting at the time and on the days you choose
+• Keeps your full history: every fast, your streak, your average over the last 7, your longest fast and how many goals you met
+• Add a note to any fast, add fasts you forgot to log, and edit or delete any of them
+• A simple weight log with a 90-day chart, in kilograms or pounds
+• Export and import your fasts and weight log as CSV files
 • Light and dark themes
 
 WHAT IT DOESN'T DO
@@ -86,9 +88,11 @@ WHAT IT DOES
 • Every plan included: 12:12, 14:10, 16:8, 18:6, 20:4, 23:1, 24, 36, 48 and 72 hours, or any length from 1 to 120 hours
 • Notifies you when you reach your goal
 • Change when a fast started, or its goal, while it's running
-• Keeps your full history: every fast, your average over the last 7, your longest fast and how many goals you met
-• Add fasts you forgot to log, and edit or delete any of them
-• Export and import your history as a CSV file
+• Reminds you to start fasting at the time and on the days you choose
+• Keeps your full history: every fast, your streak, your average over the last 7, your longest fast and how many goals you met
+• Add a note to any fast, add fasts you forgot to log, and edit or delete any of them
+• A simple weight log with a 90-day chart, in kilograms or pounds
+• Export and import your fasts and weight log as CSV files
 • Light and dark themes
 
 WHAT IT DOESN'T DO

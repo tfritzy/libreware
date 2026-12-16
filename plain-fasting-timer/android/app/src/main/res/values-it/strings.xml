@@ -39,7 +39,6 @@
     <string name="edit_fast">Modifica digiuno</string>
     <string name="delete_fast">Elimina digiuno</string>
     <string name="all_fasts">Tutti i digiuni</string>
-    <string name="stat_fasts">Digiuni</string>
     <string name="stat_average">Media (ultimi 7)</string>
     <string name="stat_longest">Il più lungo</string>
     <string name="stat_goals_met">Obiettivi raggiunti</string>
@@ -90,6 +89,49 @@
     <string name="source_code">Codice sorgente</string>
     <string name="privacy_policy">Informativa sulla privacy</string>
     <string name="version">Versione</string>
+    <string name="tab_weight">Peso</string>
+    <string name="stat_streak">Serie</string>
+    <string name="note">Nota</string>
+    <string name="note_hint">Com\'è andata?</string>
+    <string name="add">Aggiungi</string>
+    <string name="edit">Modifica</string>
+    <string name="delete">Elimina</string>
+    <string name="weight">Peso</string>
+    <string name="log_weight">Registra peso</string>
+    <string name="edit_weight">Modifica peso</string>
+    <string name="weight_deleted">Voce eliminata</string>
+    <string name="no_weights">Nessun peso registrato</string>
+    <string name="no_weights_body">Registra il tuo peso ogni tanto per vedere come cambia nel tempo.</string>
+    <string name="weight_current">Attuale</string>
+    <string name="weight_change">Ultimi 30 giorni</string>
+    <string name="weight_trend">Ultimi 90 giorni</string>
+    <string name="all_entries">Tutte le voci</string>
+    <string name="weight_value">%1$s %2$s</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_lb">lb</string>
+    <string name="weight_unit">Unità di peso</string>
+    <string name="kilograms">Chilogrammi</string>
+    <string name="pounds">Libbre</string>
+    <string name="err_weight">Inserisci un peso tra %1$s e %2$s.</string>
+    <string name="weight_range">Peso da %1$s a %2$s</string>
+    <string name="date_and_time">Data e ora</string>
+    <string name="reminder">Promemoria</string>
+    <string name="remind_start">Ricordami di iniziare il digiuno</string>
+    <string name="remind_start_sub">Una notifica all\'ora che scegli</string>
+    <string name="remind_time">Ora</string>
+    <string name="remind_days">Giorni</string>
+    <string name="every_day">Ogni giorno</string>
+    <string name="no_days">Nessun giorno</string>
+    <string name="channel_reminder">Promemoria digiuno</string>
+    <string name="channel_reminder_desc">Ti avvisa quando è ora di iniziare il digiuno</string>
+    <string name="notif_reminder_title">È ora di iniziare il digiuno</string>
+    <string name="notif_reminder_body">Il tuo obiettivo è %1$s. Tocca Inizia il digiuno quando vuoi.</string>
+    <string name="export_weight">Esporta registro del peso</string>
+    <string name="export_weight_sub">Salva le voci del peso in un file CSV</string>
+    <string name="import_weight">Importa registro del peso</string>
+    <string name="import_weight_sub">Aggiungi voci da un CSV esportato da questa app</string>
+    <string name="weight_exported">Registro del peso esportato</string>
+    <string name="import_weight_failed">Questo file non è un registro del peso di questa app.</string>
     <plurals name="imported">
         <item quantity="one">%d digiuno importato.</item>
         <item quantity="other">%d digiuni importati.</item>
@@ -99,5 +141,20 @@
         <item quantity="one">%d saltato perché sovrapposto o già presente.</item>
         <item quantity="other">%d saltati perché sovrapposti o già presenti.</item>
         <item quantity="many">%d saltati perché sovrapposti o già presenti.</item>
+    </plurals>
+    <plurals name="streak_days">
+        <item quantity="one">%d giorno</item>
+        <item quantity="other">%d giorni</item>
+        <item quantity="many">%d giorni</item>
+    </plurals>
+    <plurals name="imported_entries">
+        <item quantity="one">%d voce importata.</item>
+        <item quantity="other">%d voci importate.</item>
+        <item quantity="many">%d voci importate.</item>
+    </plurals>
+    <plurals name="skipped_entries">
+        <item quantity="one">%d saltata perché già presente.</item>
+        <item quantity="other">%d saltate perché già presenti.</item>
+        <item quantity="many">%d saltate perché già presenti.</item>
     </plurals>
 </resources>

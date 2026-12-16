@@ -9,21 +9,21 @@ import pathlib
 COPY = {
     "en-US": dict(
         no_ads="No ads.<br>No Pro version.<br>No subscription.",
-        list_sub="An intermittent fasting timer with every plan included.",
+        list_sub="An intermittent fasting timer with every feature included.",
         plan_h1="16:8, 20:4, 36&nbsp;hours.<br>All free.",
         plan_sub="Pick a plan, or set any length from 1 to 120 hours.",
         history_h1="Your history, unlocked.",
         history_sub="Every fast, your average, your longest fast and goals met.",
         kicker_all="All included",
         unlock_h1="Nothing to unlock.",
-        included=["Every plan, 12:12 to 72 hours", "Any goal from 1 to 120 hours", "A notification at your goal",
-                  "Full history and stats", "Add, edit and delete past fasts", "CSV export and import"],
+        included=["Every plan, 12:12 to 72 hours", "Reminders to start and at your goal", "Full history, streaks and stats",
+                  "Add and edit past fasts, with notes", "Weight log with a chart", "CSV export and import"],
         unlock_sub="Every feature works for everyone, from the first launch.",
         oss=("Free and ", "open&nbsp;source."),
         oss_sub="Made by Libreware: small, useful apps with no ads and no in-app purchases.",
         see_repo="See the repository:",
         brand_free="Free · Open source",
-        fg_sub="An intermittent fasting timer with every plan included",
+        fg_sub="An intermittent fasting timer with every feature included",
     ),
 }
 

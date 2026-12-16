@@ -39,7 +39,6 @@
     <string name="edit_fast">روزے میں تبدیلی</string>
     <string name="delete_fast">روزہ حذف کریں</string>
     <string name="all_fasts">تمام روزے</string>
-    <string name="stat_fasts">روزے</string>
     <string name="stat_average">اوسط (آخری 7)</string>
     <string name="stat_longest">سب سے لمبا</string>
     <string name="stat_goals_met">پورے ہدف</string>
@@ -90,6 +89,49 @@
     <string name="source_code">سورس کوڈ</string>
     <string name="privacy_policy">رازداری کی پالیسی</string>
     <string name="version">ورژن</string>
+    <string name="tab_weight">وزن</string>
+    <string name="stat_streak">مسلسل دن</string>
+    <string name="note">نوٹ</string>
+    <string name="note_hint">کیسا رہا؟</string>
+    <string name="add">شامل کریں</string>
+    <string name="edit">تبدیل کریں</string>
+    <string name="delete">حذف کریں</string>
+    <string name="weight">وزن</string>
+    <string name="log_weight">وزن درج کریں</string>
+    <string name="edit_weight">وزن تبدیل کریں</string>
+    <string name="weight_deleted">اندراج حذف ہو گیا</string>
+    <string name="no_weights">ابھی کوئی وزن نہیں</string>
+    <string name="no_weights_body">وقتاً فوقتاً اپنا وزن درج کریں تاکہ دیکھ سکیں یہ کیسے بدلتا ہے۔</string>
+    <string name="weight_current">موجودہ</string>
+    <string name="weight_change">پچھلے 30 دن</string>
+    <string name="weight_trend">پچھلے 90 دن</string>
+    <string name="all_entries">تمام اندراجات</string>
+    <string name="weight_value">%1$s %2$s</string>
+    <string name="unit_kg">کلو</string>
+    <string name="unit_lb">پاؤنڈ</string>
+    <string name="weight_unit">وزن کی اکائی</string>
+    <string name="kilograms">کلوگرام</string>
+    <string name="pounds">پاؤنڈ</string>
+    <string name="err_weight">%1$s اور %2$s کے درمیان وزن درج کریں۔</string>
+    <string name="weight_range">وزن %1$s سے %2$s تک</string>
+    <string name="date_and_time">تاریخ اور وقت</string>
+    <string name="reminder">یاد دہانی</string>
+    <string name="remind_start">روزہ شروع کرنے کی یاد دلائیں</string>
+    <string name="remind_start_sub">آپ کے چنے ہوئے وقت پر ایک اطلاع</string>
+    <string name="remind_time">وقت</string>
+    <string name="remind_days">دن</string>
+    <string name="every_day">ہر دن</string>
+    <string name="no_days">کوئی دن نہیں</string>
+    <string name="channel_reminder">روزے کی یاد دہانی</string>
+    <string name="channel_reminder_desc">روزہ شروع کرنے کا وقت ہونے پر یاد دلاتی ہے</string>
+    <string name="notif_reminder_title">روزہ شروع کرنے کا وقت</string>
+    <string name="notif_reminder_body">آپ کا ہدف %1$s ہے۔ تیار ہوں تو روزہ شروع کریں پر ٹیپ کریں۔</string>
+    <string name="export_weight">وزن کا ریکارڈ ایکسپورٹ کریں</string>
+    <string name="export_weight_sub">اپنے وزن کے اندراجات CSV فائل میں محفوظ کریں</string>
+    <string name="import_weight">وزن کا ریکارڈ امپورٹ کریں</string>
+    <string name="import_weight_sub">اس ایپ کی ایکسپورٹ کردہ CSV سے اندراجات شامل کریں</string>
+    <string name="weight_exported">وزن کا ریکارڈ ایکسپورٹ ہو گیا</string>
+    <string name="import_weight_failed">یہ فائل اس ایپ کا وزن کا ریکارڈ نہیں ہے۔</string>
     <plurals name="imported">
         <item quantity="one">%d روزہ امپورٹ ہوا۔</item>
         <item quantity="other">%d روزے امپورٹ ہوئے۔</item>
@@ -97,5 +139,17 @@
     <plurals name="skipped">
         <item quantity="one">%d چھوڑا گیا جو ٹکراتا تھا یا پہلے سے موجود تھا۔</item>
         <item quantity="other">%d چھوڑے گئے جو ٹکراتے تھے یا پہلے سے موجود تھے۔</item>
+    </plurals>
+    <plurals name="streak_days">
+        <item quantity="one">%d دن</item>
+        <item quantity="other">%d دن</item>
+    </plurals>
+    <plurals name="imported_entries">
+        <item quantity="one">%d اندراج امپورٹ ہوا۔</item>
+        <item quantity="other">%d اندراجات امپورٹ ہوئے۔</item>
+    </plurals>
+    <plurals name="skipped_entries">
+        <item quantity="one">پہلے سے موجود %d چھوڑ دیا گیا۔</item>
+        <item quantity="other">پہلے سے موجود %d چھوڑ دیے گئے۔</item>
     </plurals>
 </resources>

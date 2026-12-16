@@ -7,6 +7,13 @@ import androidx.compose.ui.unit.TextUnitType
 import io.libreware.plainfastingtimer.R
 import io.libreware.plainfastingtimer.data.Fast
 import io.libreware.plainfastingtimer.data.Plans
+import io.libreware.plainfastingtimer.data.Reminder
+import io.libreware.plainfastingtimer.data.WeightLog
+import io.libreware.plainfastingtimer.data.WeightUnit
+import java.text.NumberFormat
+import java.time.DayOfWeek
+import java.time.LocalTime
+import java.time.format.TextStyle
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -15,6 +22,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.DecimalStyle
 import java.time.temporal.TemporalAccessor
 import java.util.Locale
+import kotlin.math.abs
 
 fun is24Hour(context: Context): Boolean = DateFormat.is24HourFormat(context)
 
@@ -96,3 +104,41 @@ fun localizeDigits(text: String): String {
 
 fun tightSpacing(text: String, amount: TextUnit): TextUnit =
     if (text.all { it.code < 128 }) amount else TextUnit(0f, TextUnitType.Sp)
+
+fun weekdayName(day: DayOfWeek): String =
+    day.getDisplayName(TextStyle.FULL_STANDALONE, Locale.getDefault()).replaceFirstChar { it.titlecase(Locale.getDefault()) }
+
+fun formatMinuteOfDay(context: Context, minuteOfDay: Int): String {
+    val pattern = if (is24Hour(context)) "H:mm" else DateFormat.getBestDateTimePattern(Locale.getDefault(), "hmma")
+    return formatter(pattern).format(LocalTime.of(minuteOfDay / 60, minuteOfDay % 60))
+}
+
+fun daysSummary(context: Context, days: Int): String = when (days and Reminder.ALL_DAYS) {
+    Reminder.ALL_DAYS -> context.getString(R.string.every_day)
+    0 -> context.getString(R.string.no_days)
+    else -> orderedWeekdays().filter { Reminder.includes(days, it) }
+        .joinToString(", ") { it.getDisplayName(TextStyle.SHORT_STANDALONE, Locale.getDefault()) }
+}
+
+fun weightNumber(kg: Double, unit: WeightUnit): String {
+    val format = NumberFormat.getNumberInstance()
+    format.minimumFractionDigits = 1
+    format.maximumFractionDigits = 1
+    return format.format(WeightLog.round(unit.fromKg(kg)))
+}
+
+fun unitLabel(context: Context, unit: WeightUnit): String =
+    context.getString(if (unit == WeightUnit.Kg) R.string.unit_kg else R.string.unit_lb)
+
+fun weight(context: Context, kg: Double, unit: WeightUnit): String =
+    context.getString(R.string.weight_value, weightNumber(kg, unit), unitLabel(context, unit))
+
+fun weightChange(context: Context, kg: Double, unit: WeightUnit): String {
+    val rounded = WeightLog.round(unit.fromKg(kg))
+    val text = context.getString(R.string.weight_value, weightNumber(abs(rounded), WeightUnit.Kg), unitLabel(context, unit))
+    return when {
+        rounded > 0 -> "+$text"
+        rounded < 0 -> "\u2212$text"
+        else -> text
+    }
+}

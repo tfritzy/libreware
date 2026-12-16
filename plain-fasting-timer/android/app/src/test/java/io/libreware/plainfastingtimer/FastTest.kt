@@ -12,9 +12,12 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.ZoneId
+import java.time.ZonedDateTime
 
 class FastTest {
     private val now = 1_800_000_000_000L
+    private val zone = ZoneId.of("America/Chicago")
 
     private fun done(id: String, startHoursAgo: Double, hours: Double, goalHours: Int = 16) = Fast(
         id = id,
@@ -79,7 +82,7 @@ class FastTest {
             done("3", 100.0, 16.0),
             Fast("live", now - 2 * HOUR),
         )
-        val s = FastHistory.stats(fasts)
+        val s = FastHistory.stats(fasts, now, zone)
         assertEquals(3, s.completed)
         assertEquals(16 * HOUR, s.averageRecent)
         assertEquals(18 * HOUR, s.longest)
@@ -91,16 +94,64 @@ class FastTest {
 
     @Test fun averageUsesTheLastSeven() {
         val fasts = (1..10).map { i -> done("$i", 300.0 - i * 24, if (i <= 3) 30.0 else 16.0) }
-        assertEquals(16 * HOUR, FastHistory.stats(fasts).averageRecent)
+        assertEquals(16 * HOUR, FastHistory.stats(fasts, now, zone).averageRecent)
         assertEquals(7, FastHistory.recent(fasts).size)
         assertEquals("10", FastHistory.recent(fasts).last().id)
     }
 
     @Test fun emptyStats() {
-        val s = FastHistory.stats(emptyList())
+        val s = FastHistory.stats(emptyList(), now, zone)
         assertEquals(0, s.completed)
         assertNull(s.averageRecent)
         assertNull(s.longest)
+        assertEquals(0, s.streak)
+    }
+
+
+    private fun at(day: Int, hour: Int) = ZonedDateTime.of(2026, 12, day, hour, 0, 0, 0, zone).toInstant().toEpochMilli()
+
+    private fun fast(id: String, startDay: Int, startHour: Int, hours: Int, goalHours: Int = 16): Fast {
+        val start = at(startDay, startHour)
+        return Fast(id, start, start + hours * HOUR, goalHours * 60)
+    }
+
+    @Test fun streakCountsDaysEndingWithAMetGoal() {
+        val fasts = listOf(
+            fast("a", 10, 20, 16),
+            fast("b", 11, 20, 16),
+            fast("c", 12, 20, 17),
+            fast("d", 13, 20, 16),
+        )
+        assertEquals(4, FastHistory.streak(fasts, at(14, 18), zone))
+        assertEquals(4, FastHistory.streak(fasts, at(15, 9), zone))
+        assertEquals(0, FastHistory.streak(fasts, at(16, 9), zone))
+    }
+
+    @Test fun missedGoalBreaksTheStreak() {
+        val fasts = listOf(
+            fast("a", 10, 20, 16),
+            fast("b", 11, 20, 12),
+            fast("c", 12, 20, 16),
+        )
+        assertEquals(1, FastHistory.streak(fasts, at(13, 18), zone))
+    }
+
+    @Test fun longFastCountsTheDaysInside() {
+        val fasts = listOf(
+            fast("a", 9, 20, 16),
+            fast("b", 10, 20, 72, goalHours = 72),
+        )
+        assertEquals(4, FastHistory.streak(fasts, at(13, 21), zone))
+    }
+
+    @Test fun everyOtherDayIsNotAStreak() {
+        val fasts = listOf(fast("a", 10, 20, 16), fast("b", 12, 20, 16))
+        assertEquals(1, FastHistory.streak(fasts, at(13, 18), zone))
+    }
+
+    @Test fun runningFastDoesNotCount() {
+        val fasts = listOf(fast("a", 12, 20, 16), Fast("live", at(13, 20)))
+        assertEquals(1, FastHistory.streak(fasts, at(14, 15), zone))
     }
 
     @Test fun planNames() {

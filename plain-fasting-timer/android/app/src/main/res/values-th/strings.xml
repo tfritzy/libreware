@@ -39,7 +39,6 @@
     <string name="edit_fast">แก้ไขการอดอาหาร</string>
     <string name="delete_fast">ลบการอดอาหาร</string>
     <string name="all_fasts">ทั้งหมด</string>
-    <string name="stat_fasts">จำนวนครั้ง</string>
     <string name="stat_average">เฉลี่ย (7 ครั้งล่าสุด)</string>
     <string name="stat_longest">นานที่สุด</string>
     <string name="stat_goals_met">ถึงเป้าหมาย</string>
@@ -90,10 +89,62 @@
     <string name="source_code">ซอร์สโค้ด</string>
     <string name="privacy_policy">นโยบายความเป็นส่วนตัว</string>
     <string name="version">เวอร์ชัน</string>
+    <string name="tab_weight">น้ำหนัก</string>
+    <string name="stat_streak">ต่อเนื่อง</string>
+    <string name="note">บันทึก</string>
+    <string name="note_hint">เป็นอย่างไรบ้าง</string>
+    <string name="add">เพิ่ม</string>
+    <string name="edit">แก้ไข</string>
+    <string name="delete">ลบ</string>
+    <string name="weight">น้ำหนัก</string>
+    <string name="log_weight">บันทึกน้ำหนัก</string>
+    <string name="edit_weight">แก้ไขน้ำหนัก</string>
+    <string name="weight_deleted">ลบรายการแล้ว</string>
+    <string name="no_weights">ยังไม่มีน้ำหนัก</string>
+    <string name="no_weights_body">บันทึกน้ำหนักเป็นครั้งคราวเพื่อดูว่าเปลี่ยนไปอย่างไร</string>
+    <string name="weight_current">ปัจจุบัน</string>
+    <string name="weight_change">30 วันล่าสุด</string>
+    <string name="weight_trend">90 วันล่าสุด</string>
+    <string name="all_entries">รายการทั้งหมด</string>
+    <string name="weight_value">%1$s %2$s</string>
+    <string name="unit_kg">กก.</string>
+    <string name="unit_lb">ปอนด์</string>
+    <string name="weight_unit">หน่วยน้ำหนัก</string>
+    <string name="kilograms">กิโลกรัม</string>
+    <string name="pounds">ปอนด์</string>
+    <string name="err_weight">ใส่น้ำหนักระหว่าง %1$s ถึง %2$s</string>
+    <string name="weight_range">น้ำหนัก %1$s ถึง %2$s</string>
+    <string name="date_and_time">วันที่และเวลา</string>
+    <string name="reminder">การเตือน</string>
+    <string name="remind_start">เตือนให้เริ่มอดอาหาร</string>
+    <string name="remind_start_sub">แจ้งเตือนตามเวลาที่คุณเลือก</string>
+    <string name="remind_time">เวลา</string>
+    <string name="remind_days">วัน</string>
+    <string name="every_day">ทุกวัน</string>
+    <string name="no_days">ไม่มีวัน</string>
+    <string name="channel_reminder">เตือนการอดอาหาร</string>
+    <string name="channel_reminder_desc">เตือนเมื่อถึงเวลาเริ่มอดอาหาร</string>
+    <string name="notif_reminder_title">ถึงเวลาเริ่มอดอาหารแล้ว</string>
+    <string name="notif_reminder_body">เป้าหมายของคุณคือ %1$s แตะเริ่มอดอาหารเมื่อพร้อม</string>
+    <string name="export_weight">ส่งออกบันทึกน้ำหนัก</string>
+    <string name="export_weight_sub">บันทึกรายการน้ำหนักเป็นไฟล์ CSV</string>
+    <string name="import_weight">นำเข้าบันทึกน้ำหนัก</string>
+    <string name="import_weight_sub">เพิ่มรายการจากไฟล์ CSV ที่แอปนี้ส่งออก</string>
+    <string name="weight_exported">ส่งออกบันทึกน้ำหนักแล้ว</string>
+    <string name="import_weight_failed">ไฟล์นี้ไม่ใช่บันทึกน้ำหนักจากแอปนี้</string>
     <plurals name="imported">
         <item quantity="other">นำเข้าแล้ว %d ครั้ง</item>
     </plurals>
     <plurals name="skipped">
         <item quantity="other">ข้าม %d ครั้งที่ซ้อนกันหรือมีอยู่แล้ว</item>
+    </plurals>
+    <plurals name="streak_days">
+        <item quantity="other">%d วัน</item>
+    </plurals>
+    <plurals name="imported_entries">
+        <item quantity="other">นำเข้าแล้ว %d รายการ</item>
+    </plurals>
+    <plurals name="skipped_entries">
+        <item quantity="other">ข้าม %d รายการที่มีอยู่แล้ว</item>
     </plurals>
 </resources>

@@ -5,14 +5,18 @@ A free, open-source intermittent fasting timer for Android and iOS. It:
 - times a fast to the second, with a ring that fills toward the goal
 - has every plan built in (12:12, 14:10, 16:8, 18:6, 20:4, 23:1, 24, 36, 48 and 72 hours) and any custom
   goal from 1 to 120 hours
-- notifies you when you reach your goal (on Android it can also keep a quiet timer notification while you fast)
-- lets you change the start time or goal of a running fast
-- keeps the full history with stats: number of fasts, average of the last 7, longest fast, goals met, and a
+- notifies you when you reach your goal, with an End fast action (on Android it can also keep a quiet timer
+  notification while you fast)
+- can remind you to start fasting at a set time on the days you choose, with a Start fast action
+- lets you change the start time, goal or note of a running fast
+- keeps the full history with stats: current streak, average of the last 7, longest fast, goals met, and a
   chart of the last 7
-- lets you add, edit and delete past fasts
-- exports and imports the history as CSV (`start,end,goal_minutes`, ISO 8601 with offset)
+- lets you add, edit and delete past fasts, each with an optional note
+- keeps a simple weight log (kg or lb) with the current weight, the change over 30 days and a 90-day chart
+- exports and imports fasts as CSV (`start,end,goal_minutes,note`, ISO 8601 with offset; files without the
+  note column still import) and the weight log as CSV (`time,weight_kg`)
 
-No accounts, ads, analytics or network access. Fasts are stored only on the device.
+No accounts, ads, analytics or network access. Fasts and weights are stored only on the device.
 
 ```
 android/   Kotlin + Jetpack Compose (minSdk 26, targetSdk 36)

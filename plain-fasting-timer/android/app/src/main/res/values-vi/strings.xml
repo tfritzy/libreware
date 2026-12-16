@@ -39,7 +39,6 @@
     <string name="edit_fast">Sửa lần nhịn ăn</string>
     <string name="delete_fast">Xóa lần nhịn ăn</string>
     <string name="all_fasts">Tất cả các lần</string>
-    <string name="stat_fasts">Số lần</string>
     <string name="stat_average">Trung bình (7 lần cuối)</string>
     <string name="stat_longest">Dài nhất</string>
     <string name="stat_goals_met">Đạt mục tiêu</string>
@@ -90,10 +89,62 @@
     <string name="source_code">Mã nguồn</string>
     <string name="privacy_policy">Chính sách quyền riêng tư</string>
     <string name="version">Phiên bản</string>
+    <string name="tab_weight">Cân nặng</string>
+    <string name="stat_streak">Chuỗi ngày</string>
+    <string name="note">Ghi chú</string>
+    <string name="note_hint">Lần này thế nào?</string>
+    <string name="add">Thêm</string>
+    <string name="edit">Sửa</string>
+    <string name="delete">Xóa</string>
+    <string name="weight">Cân nặng</string>
+    <string name="log_weight">Ghi cân nặng</string>
+    <string name="edit_weight">Sửa cân nặng</string>
+    <string name="weight_deleted">Đã xóa mục</string>
+    <string name="no_weights">Chưa có cân nặng nào</string>
+    <string name="no_weights_body">Thỉnh thoảng ghi lại cân nặng để xem nó thay đổi thế nào.</string>
+    <string name="weight_current">Hiện tại</string>
+    <string name="weight_change">30 ngày qua</string>
+    <string name="weight_trend">90 ngày qua</string>
+    <string name="all_entries">Tất cả các mục</string>
+    <string name="weight_value">%1$s %2$s</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_lb">lb</string>
+    <string name="weight_unit">Đơn vị cân nặng</string>
+    <string name="kilograms">Kilôgam</string>
+    <string name="pounds">Pound</string>
+    <string name="err_weight">Nhập cân nặng từ %1$s đến %2$s.</string>
+    <string name="weight_range">Cân nặng từ %1$s đến %2$s</string>
+    <string name="date_and_time">Ngày và giờ</string>
+    <string name="reminder">Lời nhắc</string>
+    <string name="remind_start">Nhắc tôi bắt đầu nhịn ăn</string>
+    <string name="remind_start_sub">Một thông báo vào giờ bạn chọn</string>
+    <string name="remind_time">Giờ</string>
+    <string name="remind_days">Ngày</string>
+    <string name="every_day">Mỗi ngày</string>
+    <string name="no_days">Không ngày nào</string>
+    <string name="channel_reminder">Lời nhắc nhịn ăn</string>
+    <string name="channel_reminder_desc">Nhắc bạn khi đến giờ bắt đầu nhịn ăn</string>
+    <string name="notif_reminder_title">Đến giờ bắt đầu nhịn ăn</string>
+    <string name="notif_reminder_body">Mục tiêu của bạn là %1$s. Chạm Bắt đầu nhịn ăn khi bạn sẵn sàng.</string>
+    <string name="export_weight">Xuất nhật ký cân nặng</string>
+    <string name="export_weight_sub">Lưu các mục cân nặng thành tệp CSV</string>
+    <string name="import_weight">Nhập nhật ký cân nặng</string>
+    <string name="import_weight_sub">Thêm các mục từ tệp CSV do ứng dụng này xuất</string>
+    <string name="weight_exported">Đã xuất nhật ký cân nặng</string>
+    <string name="import_weight_failed">Tệp này không phải nhật ký cân nặng của ứng dụng này.</string>
     <plurals name="imported">
         <item quantity="other">Đã nhập %d lần nhịn ăn.</item>
     </plurals>
     <plurals name="skipped">
         <item quantity="other">Bỏ qua %d lần bị trùng hoặc đã có.</item>
+    </plurals>
+    <plurals name="streak_days">
+        <item quantity="other">%d ngày</item>
+    </plurals>
+    <plurals name="imported_entries">
+        <item quantity="other">Đã nhập %d mục.</item>
+    </plurals>
+    <plurals name="skipped_entries">
+        <item quantity="other">Đã bỏ qua %d mục đã có.</item>
     </plurals>
 </resources>

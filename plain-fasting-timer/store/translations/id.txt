@@ -10,9 +10,11 @@ YANG DILAKUKAN
 • Semua rencana tersedia: 12:12, 14:10, 16:8, 18:6, 20:4, 23:1, 24, 36, 48, dan 72 jam, atau durasi apa pun dari 1 sampai 120 jam
 • Memberi tahu saat Anda mencapai target, dan bisa menampilkan timer di notifikasi selama berpuasa
 • Ubah waktu mulai atau target puasa yang sedang berjalan
-• Menyimpan seluruh riwayat: setiap puasa, rata-rata 7 terakhir, puasa terlama, dan jumlah target yang tercapai
-• Tambahkan puasa yang lupa dicatat, lalu edit atau hapus yang mana pun
-• Ekspor dan impor riwayat sebagai file CSV
+• Mengingatkan Anda untuk mulai puasa pada waktu dan hari yang Anda pilih
+• Menyimpan seluruh riwayat: setiap puasa, hari beruntun, rata-rata 7 terakhir, puasa terlama, dan berapa target yang tercapai
+• Tambahkan catatan ke puasa mana pun, tambahkan puasa yang lupa dicatat, serta edit atau hapus puasa mana pun
+• Catatan berat badan sederhana dengan grafik 90 hari, dalam kilogram atau pon
+• Ekspor dan impor puasa dan catatan berat badan sebagai file CSV
 • Tema terang dan gelap
 
 YANG TIDAK DILAKUKAN

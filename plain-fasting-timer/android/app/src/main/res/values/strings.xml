@@ -40,7 +40,6 @@
     <string name="edit_fast">Edit fast</string>
     <string name="delete_fast">Delete fast</string>
     <string name="all_fasts">All fasts</string>
-    <string name="stat_fasts">Fasts</string>
     <string name="stat_average">Average (last 7)</string>
     <string name="stat_longest">Longest</string>
     <string name="stat_goals_met">Goals met</string>
@@ -91,6 +90,49 @@
     <string name="source_code">Source code</string>
     <string name="privacy_policy">Privacy policy</string>
     <string name="version">Version</string>
+    <string name="tab_weight">Weight</string>
+    <string name="stat_streak">Streak</string>
+    <string name="note">Note</string>
+    <string name="note_hint">How did it go?</string>
+    <string name="add">Add</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="weight">Weight</string>
+    <string name="log_weight">Log weight</string>
+    <string name="edit_weight">Edit weight</string>
+    <string name="weight_deleted">Entry deleted</string>
+    <string name="no_weights">No weights yet</string>
+    <string name="no_weights_body">Log your weight now and then to see how it changes over time.</string>
+    <string name="weight_current">Current</string>
+    <string name="weight_change">Last 30 days</string>
+    <string name="weight_trend">Last 90 days</string>
+    <string name="all_entries">All entries</string>
+    <string name="weight_value">%1$s %2$s</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_lb">lb</string>
+    <string name="weight_unit">Weight unit</string>
+    <string name="kilograms">Kilograms</string>
+    <string name="pounds">Pounds</string>
+    <string name="err_weight">Enter a weight between %1$s and %2$s.</string>
+    <string name="weight_range">Weight from %1$s to %2$s</string>
+    <string name="date_and_time">Date and time</string>
+    <string name="reminder">Reminder</string>
+    <string name="remind_start">Remind me to start fasting</string>
+    <string name="remind_start_sub">A notification at the time you choose</string>
+    <string name="remind_time">Time</string>
+    <string name="remind_days">Days</string>
+    <string name="every_day">Every day</string>
+    <string name="no_days">No days</string>
+    <string name="channel_reminder">Fasting reminder</string>
+    <string name="channel_reminder_desc">Reminds you when it\'s time to start your fast</string>
+    <string name="notif_reminder_title">Time to start your fast</string>
+    <string name="notif_reminder_body">Your goal is %1$s. Tap Start fast when you\'re ready.</string>
+    <string name="export_weight">Export weight log</string>
+    <string name="export_weight_sub">Save your weight entries as a CSV file</string>
+    <string name="import_weight">Import weight log</string>
+    <string name="import_weight_sub">Add entries from a CSV file this app exported</string>
+    <string name="weight_exported">Weight log exported</string>
+    <string name="import_weight_failed">That file isn\'t a weight log from this app.</string>
     <plurals name="imported">
         <item quantity="one">Imported %d fast.</item>
         <item quantity="other">Imported %d fasts.</item>
@@ -98,5 +140,17 @@
     <plurals name="skipped">
         <item quantity="one">Skipped %d that overlapped or was already there.</item>
         <item quantity="other">Skipped %d that overlapped or were already there.</item>
+    </plurals>
+    <plurals name="streak_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="imported_entries">
+        <item quantity="one">Imported %d entry.</item>
+        <item quantity="other">Imported %d entries.</item>
+    </plurals>
+    <plurals name="skipped_entries">
+        <item quantity="one">Skipped %d that was already there.</item>
+        <item quantity="other">Skipped %d that were already there.</item>
     </plurals>
 </resources>

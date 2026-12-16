@@ -16,16 +16,22 @@ import io.libreware.plainfastingtimer.MainActivity
 import io.libreware.plainfastingtimer.R
 import io.libreware.plainfastingtimer.data.Fast
 import io.libreware.plainfastingtimer.data.FastStore
+import io.libreware.plainfastingtimer.data.Reminder
 import io.libreware.plainfastingtimer.data.Settings
+import java.time.ZoneId
 import io.libreware.plainfastingtimer.ui.formatTime
 import io.libreware.plainfastingtimer.ui.goalHours
 
 object Notifier {
     const val CHANNEL_GOAL = "goal"
     const val CHANNEL_ONGOING = "ongoing"
+    const val CHANNEL_REMINDER = "reminder"
     private const val ID_ONGOING = 1
     private const val ID_GOAL = 2
+    private const val ID_REMINDER = 3
     const val EXTRA_FAST_ID = "fast_id"
+    const val ACTION_START = "io.libreware.plainfastingtimer.START_FAST"
+    const val ACTION_END = "io.libreware.plainfastingtimer.END_FAST"
 
     fun createChannels(context: Context) {
         val nm = context.getSystemService(NotificationManager::class.java)
@@ -40,6 +46,11 @@ object Notifier {
                 setShowBadge(false)
                 setSound(null, null)
                 enableVibration(false)
+            },
+        )
+        nm.createNotificationChannel(
+            NotificationChannel(CHANNEL_REMINDER, context.getString(R.string.channel_reminder), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                description = context.getString(R.string.channel_reminder_desc)
             },
         )
     }
@@ -67,7 +78,27 @@ object Notifier {
 
         if (fast == null || fast.goalAt > now) nm.cancel(ID_GOAL)
         if (fast != null && prefs.showOngoing) postOngoing(app, fast, now) else nm.cancel(ID_ONGOING)
+        if (fast != null) nm.cancel(ID_REMINDER)
+
+        val reminder = reminderIntent(app)
+        am.cancel(reminder)
+        if (prefs.reminderOn) {
+            Reminder.next(now, ZoneId.systemDefault(), prefs.reminderMinute, prefs.reminderDays)?.let {
+                am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, it, reminder)
+            }
+        }
     }
+
+    private fun reminderIntent(context: Context): PendingIntent = PendingIntent.getBroadcast(
+        context, 1, Intent(context, ReminderReceiver::class.java),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+    )
+
+    private fun actionIntent(context: Context, action: String): PendingIntent = PendingIntent.getBroadcast(
+        context, if (action == ACTION_START) 2 else 3,
+        Intent(context, ActionReceiver::class.java).setAction(action),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+    )
 
     private fun goalIntent(context: Context, fastId: String?): PendingIntent {
         val intent = Intent(context, GoalReceiver::class.java)
@@ -104,6 +135,11 @@ object Notifier {
             .setCategory(NotificationCompat.CATEGORY_STOPWATCH)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setContentIntent(openApp(context))
+            .apply {
+                if (fast.goalAt <= now) {
+                    addAction(0, context.getString(R.string.end_fast), actionIntent(context, ACTION_END))
+                }
+            }
             .build()
         try {
             NotificationManagerCompat.from(context).notify(ID_ONGOING, notification)
@@ -120,10 +156,33 @@ object Notifier {
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setContentIntent(openApp(context))
+            .addAction(0, context.getString(R.string.end_fast), actionIntent(context, ACTION_END))
             .build()
         try {
             NotificationManagerCompat.from(context).notify(ID_GOAL, notification)
         } catch (_: SecurityException) {
         }
+    }
+
+    fun showReminder(context: Context) {
+        if (!canPost(context)) return
+        val goal = Settings.get(context).goalMinutes
+        val notification = NotificationCompat.Builder(context, CHANNEL_REMINDER)
+            .setSmallIcon(R.drawable.ic_stat_fast)
+            .setContentTitle(context.getString(R.string.notif_reminder_title))
+            .setContentText(context.getString(R.string.notif_reminder_body, goalHours(context, goal)))
+            .setAutoCancel(true)
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setContentIntent(openApp(context))
+            .addAction(0, context.getString(R.string.start_fast), actionIntent(context, ACTION_START))
+            .build()
+        try {
+            NotificationManagerCompat.from(context).notify(ID_REMINDER, notification)
+        } catch (_: SecurityException) {
+        }
+    }
+
+    fun cancelReminder(context: Context) {
+        NotificationManagerCompat.from(context).cancel(ID_REMINDER)
     }
 }

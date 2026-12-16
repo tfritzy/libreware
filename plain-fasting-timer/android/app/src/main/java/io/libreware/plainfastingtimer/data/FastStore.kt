@@ -89,6 +89,7 @@ object FastStore {
         put("start", f.start)
         if (f.end != null) put("end", f.end)
         put("goalMinutes", f.goalMinutes)
+        if (f.note.isNotEmpty()) put("note", f.note)
     }
 
     fun fromJson(o: JSONObject): Fast = Fast(
@@ -96,5 +97,6 @@ object FastStore {
         start = o.getLong("start"),
         end = if (o.has("end") && !o.isNull("end")) o.getLong("end") else null,
         goalMinutes = o.optInt("goalMinutes", Plans.DEFAULT_GOAL_MINUTES),
+        note = o.optString("note", ""),
     )
 }

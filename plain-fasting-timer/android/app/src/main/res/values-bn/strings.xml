@@ -39,7 +39,6 @@
     <string name="edit_fast">উপবাস সম্পাদনা</string>
     <string name="delete_fast">উপবাস মুছুন</string>
     <string name="all_fasts">সব উপবাস</string>
-    <string name="stat_fasts">উপবাস</string>
     <string name="stat_average">গড় (শেষ ৭টি)</string>
     <string name="stat_longest">সবচেয়ে লম্বা</string>
     <string name="stat_goals_met">পূরণ হওয়া লক্ষ্য</string>
@@ -90,6 +89,49 @@
     <string name="source_code">সোর্স কোড</string>
     <string name="privacy_policy">গোপনীয়তা নীতি</string>
     <string name="version">ভার্সন</string>
+    <string name="tab_weight">ওজন</string>
+    <string name="stat_streak">টানা দিন</string>
+    <string name="note">নোট</string>
+    <string name="note_hint">কেমন গেল?</string>
+    <string name="add">যোগ করুন</string>
+    <string name="edit">সম্পাদনা</string>
+    <string name="delete">মুছুন</string>
+    <string name="weight">ওজন</string>
+    <string name="log_weight">ওজন লিখুন</string>
+    <string name="edit_weight">ওজন সম্পাদনা</string>
+    <string name="weight_deleted">এন্ট্রি মুছে ফেলা হয়েছে</string>
+    <string name="no_weights">এখনো কোনো ওজন নেই</string>
+    <string name="no_weights_body">মাঝে মাঝে ওজন লিখে রাখুন, তাহলে দেখতে পাবেন কীভাবে বদলাচ্ছে।</string>
+    <string name="weight_current">এখন</string>
+    <string name="weight_change">গত ৩০ দিন</string>
+    <string name="weight_trend">গত ৯০ দিন</string>
+    <string name="all_entries">সব এন্ট্রি</string>
+    <string name="weight_value">%1$s %2$s</string>
+    <string name="unit_kg">কেজি</string>
+    <string name="unit_lb">পাউন্ড</string>
+    <string name="weight_unit">ওজনের একক</string>
+    <string name="kilograms">কিলোগ্রাম</string>
+    <string name="pounds">পাউন্ড</string>
+    <string name="err_weight">%1$s থেকে %2$s এর মধ্যে ওজন দিন।</string>
+    <string name="weight_range">ওজন %1$s থেকে %2$s</string>
+    <string name="date_and_time">তারিখ ও সময়</string>
+    <string name="reminder">রিমাইন্ডার</string>
+    <string name="remind_start">উপবাস শুরু করার কথা মনে করিয়ে দিন</string>
+    <string name="remind_start_sub">আপনার বেছে নেওয়া সময়ে একটি বিজ্ঞপ্তি</string>
+    <string name="remind_time">সময়</string>
+    <string name="remind_days">দিন</string>
+    <string name="every_day">প্রতিদিন</string>
+    <string name="no_days">কোনো দিন নয়</string>
+    <string name="channel_reminder">উপবাসের রিমাইন্ডার</string>
+    <string name="channel_reminder_desc">উপবাস শুরুর সময় হলে মনে করিয়ে দেয়</string>
+    <string name="notif_reminder_title">উপবাস শুরু করার সময়</string>
+    <string name="notif_reminder_body">আপনার লক্ষ্য %1$s। প্রস্তুত হলে উপবাস শুরু করুন চাপুন।</string>
+    <string name="export_weight">ওজনের লগ এক্সপোর্ট</string>
+    <string name="export_weight_sub">আপনার ওজনের এন্ট্রি CSV ফাইলে সেভ করুন</string>
+    <string name="import_weight">ওজনের লগ ইমপোর্ট</string>
+    <string name="import_weight_sub">এই অ্যাপের এক্সপোর্ট করা CSV থেকে এন্ট্রি যোগ করুন</string>
+    <string name="weight_exported">ওজনের লগ এক্সপোর্ট হয়েছে</string>
+    <string name="import_weight_failed">এই ফাইলটি এই অ্যাপের ওজনের লগ নয়।</string>
     <plurals name="imported">
         <item quantity="one">%dটি উপবাস ইমপোর্ট হয়েছে।</item>
         <item quantity="other">%dটি উপবাস ইমপোর্ট হয়েছে।</item>
@@ -97,5 +139,17 @@
     <plurals name="skipped">
         <item quantity="one">মিলে যাওয়া বা আগে থেকে থাকা %dটি বাদ দেওয়া হয়েছে।</item>
         <item quantity="other">মিলে যাওয়া বা আগে থেকে থাকা %dটি বাদ দেওয়া হয়েছে।</item>
+    </plurals>
+    <plurals name="streak_days">
+        <item quantity="one">%d দিন</item>
+        <item quantity="other">%d দিন</item>
+    </plurals>
+    <plurals name="imported_entries">
+        <item quantity="one">%dটি এন্ট্রি ইমপোর্ট হয়েছে।</item>
+        <item quantity="other">%dটি এন্ট্রি ইমপোর্ট হয়েছে।</item>
+    </plurals>
+    <plurals name="skipped_entries">
+        <item quantity="one">আগে থেকে থাকা %dটি বাদ দেওয়া হয়েছে।</item>
+        <item quantity="other">আগে থেকে থাকা %dটি বাদ দেওয়া হয়েছে।</item>
     </plurals>
 </resources>

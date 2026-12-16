@@ -39,7 +39,6 @@
     <string name="edit_fast">Modifier le jeûne</string>
     <string name="delete_fast">Supprimer le jeûne</string>
     <string name="all_fasts">Tous les jeûnes</string>
-    <string name="stat_fasts">Jeûnes</string>
     <string name="stat_average">Moyenne (7 derniers)</string>
     <string name="stat_longest">Le plus long</string>
     <string name="stat_goals_met">Objectifs atteints</string>
@@ -90,6 +89,49 @@
     <string name="source_code">Code source</string>
     <string name="privacy_policy">Politique de confidentialité</string>
     <string name="version">Version</string>
+    <string name="tab_weight">Poids</string>
+    <string name="stat_streak">Série</string>
+    <string name="note">Note</string>
+    <string name="note_hint">Comment ça s\'est passé ?</string>
+    <string name="add">Ajouter</string>
+    <string name="edit">Modifier</string>
+    <string name="delete">Supprimer</string>
+    <string name="weight">Poids</string>
+    <string name="log_weight">Noter mon poids</string>
+    <string name="edit_weight">Modifier le poids</string>
+    <string name="weight_deleted">Entrée supprimée</string>
+    <string name="no_weights">Aucun poids pour l\'instant</string>
+    <string name="no_weights_body">Notez votre poids de temps en temps pour voir comment il évolue.</string>
+    <string name="weight_current">Actuel</string>
+    <string name="weight_change">30 derniers jours</string>
+    <string name="weight_trend">90 derniers jours</string>
+    <string name="all_entries">Toutes les entrées</string>
+    <string name="weight_value">%1$s %2$s</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_lb">lb</string>
+    <string name="weight_unit">Unité de poids</string>
+    <string name="kilograms">Kilogrammes</string>
+    <string name="pounds">Livres</string>
+    <string name="err_weight">Saisissez un poids entre %1$s et %2$s.</string>
+    <string name="weight_range">Poids de %1$s à %2$s</string>
+    <string name="date_and_time">Date et heure</string>
+    <string name="reminder">Rappel</string>
+    <string name="remind_start">Me rappeler de commencer le jeûne</string>
+    <string name="remind_start_sub">Une notification à l\'heure de votre choix</string>
+    <string name="remind_time">Heure</string>
+    <string name="remind_days">Jours</string>
+    <string name="every_day">Tous les jours</string>
+    <string name="no_days">Aucun jour</string>
+    <string name="channel_reminder">Rappel de jeûne</string>
+    <string name="channel_reminder_desc">Vous prévient quand il est temps de commencer votre jeûne</string>
+    <string name="notif_reminder_title">C\'est l\'heure de commencer votre jeûne</string>
+    <string name="notif_reminder_body">Votre objectif est de %1$s. Touchez Commencer le jeûne quand vous voulez.</string>
+    <string name="export_weight">Exporter le suivi du poids</string>
+    <string name="export_weight_sub">Enregistrez vos entrées de poids dans un fichier CSV</string>
+    <string name="import_weight">Importer le suivi du poids</string>
+    <string name="import_weight_sub">Ajoutez des entrées depuis un CSV exporté par cette appli</string>
+    <string name="weight_exported">Suivi du poids exporté</string>
+    <string name="import_weight_failed">Ce fichier n\'est pas un suivi du poids de cette appli.</string>
     <plurals name="imported">
         <item quantity="one">%d jeûne importé.</item>
         <item quantity="other">%d jeûnes importés.</item>
@@ -99,5 +141,20 @@
         <item quantity="one">%d ignoré, car il en chevauchait un autre ou existait déjà.</item>
         <item quantity="other">%d ignorés, car ils en chevauchaient d\'autres ou existaient déjà.</item>
         <item quantity="many">%d ignorés, car ils en chevauchaient d\'autres ou existaient déjà.</item>
+    </plurals>
+    <plurals name="streak_days">
+        <item quantity="one">%d jour</item>
+        <item quantity="other">%d jours</item>
+        <item quantity="many">%d jours</item>
+    </plurals>
+    <plurals name="imported_entries">
+        <item quantity="one">%d entrée importée.</item>
+        <item quantity="other">%d entrées importées.</item>
+        <item quantity="many">%d entrées importées.</item>
+    </plurals>
+    <plurals name="skipped_entries">
+        <item quantity="one">%d ignorée car déjà présente.</item>
+        <item quantity="other">%d ignorées car déjà présentes.</item>
+        <item quantity="many">%d ignorées car déjà présentes.</item>
     </plurals>
 </resources>

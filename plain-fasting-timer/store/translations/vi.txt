@@ -10,9 +10,11 @@ Không quảng cáo, không thuê bao, không bản Pro và không cần tài kh
 • Có sẵn mọi chế độ: 12:12, 14:10, 16:8, 18:6, 20:4, 23:1, 24, 36, 48 và 72 giờ, hoặc bất kỳ thời lượng nào từ 1 đến 120 giờ
 • Báo khi bạn đạt mục tiêu, và có thể hiện đồng hồ trong thông báo khi bạn đang nhịn ăn
 • Đổi giờ bắt đầu hoặc mục tiêu của lần nhịn ăn đang diễn ra
-• Lưu toàn bộ lịch sử: từng lần nhịn ăn, mức trung bình 7 lần gần nhất, lần dài nhất và số lần đạt mục tiêu
-• Thêm những lần nhịn ăn bạn quên ghi, và sửa hoặc xóa bất kỳ lần nào
-• Xuất và nhập lịch sử dưới dạng tệp CSV
+• Nhắc bạn bắt đầu nhịn ăn vào giờ và những ngày bạn chọn
+• Lưu toàn bộ lịch sử: mọi lần nhịn ăn, chuỗi ngày, mức trung bình 7 lần gần nhất, lần dài nhất và số lần đạt mục tiêu
+• Thêm ghi chú cho bất kỳ lần nhịn ăn nào, thêm những lần quên ghi, và sửa hoặc xóa bất kỳ lần nào
+• Nhật ký cân nặng đơn giản với biểu đồ 90 ngày, theo kilôgam hoặc pound
+• Xuất và nhập các lần nhịn ăn và nhật ký cân nặng dưới dạng tệp CSV
 • Giao diện sáng và tối
 
 ỨNG DỤNG KHÔNG LÀM GÌ

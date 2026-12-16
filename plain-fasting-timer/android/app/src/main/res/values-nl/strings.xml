@@ -39,7 +39,6 @@
     <string name="edit_fast">Vasten bewerken</string>
     <string name="delete_fast">Vasten verwijderen</string>
     <string name="all_fasts">Alle vastenperiodes</string>
-    <string name="stat_fasts">Vastenperiodes</string>
     <string name="stat_average">Gemiddeld (laatste 7)</string>
     <string name="stat_longest">Langste</string>
     <string name="stat_goals_met">Doelen gehaald</string>
@@ -90,6 +89,49 @@
     <string name="source_code">Broncode</string>
     <string name="privacy_policy">Privacybeleid</string>
     <string name="version">Versie</string>
+    <string name="tab_weight">Gewicht</string>
+    <string name="stat_streak">Reeks</string>
+    <string name="note">Notitie</string>
+    <string name="note_hint">Hoe ging het?</string>
+    <string name="add">Toevoegen</string>
+    <string name="edit">Bewerken</string>
+    <string name="delete">Verwijderen</string>
+    <string name="weight">Gewicht</string>
+    <string name="log_weight">Gewicht noteren</string>
+    <string name="edit_weight">Gewicht bewerken</string>
+    <string name="weight_deleted">Meting verwijderd</string>
+    <string name="no_weights">Nog geen gewicht</string>
+    <string name="no_weights_body">Noteer af en toe je gewicht om te zien hoe het verandert.</string>
+    <string name="weight_current">Nu</string>
+    <string name="weight_change">Laatste 30 dagen</string>
+    <string name="weight_trend">Laatste 90 dagen</string>
+    <string name="all_entries">Alle metingen</string>
+    <string name="weight_value">%1$s %2$s</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_lb">lb</string>
+    <string name="weight_unit">Gewichtseenheid</string>
+    <string name="kilograms">Kilogram</string>
+    <string name="pounds">Pond</string>
+    <string name="err_weight">Vul een gewicht in tussen %1$s en %2$s.</string>
+    <string name="weight_range">Gewicht van %1$s tot %2$s</string>
+    <string name="date_and_time">Datum en tijd</string>
+    <string name="reminder">Herinnering</string>
+    <string name="remind_start">Herinner me om te beginnen met vasten</string>
+    <string name="remind_start_sub">Een melding op het tijdstip dat je kiest</string>
+    <string name="remind_time">Tijd</string>
+    <string name="remind_days">Dagen</string>
+    <string name="every_day">Elke dag</string>
+    <string name="no_days">Geen dagen</string>
+    <string name="channel_reminder">Vastenherinnering</string>
+    <string name="channel_reminder_desc">Herinnert je eraan wanneer je met vasten begint</string>
+    <string name="notif_reminder_title">Tijd om te beginnen met vasten</string>
+    <string name="notif_reminder_body">Je doel is %1$s. Tik op Begin met vasten wanneer je wilt.</string>
+    <string name="export_weight">Gewichtslog exporteren</string>
+    <string name="export_weight_sub">Bewaar je metingen als CSV-bestand</string>
+    <string name="import_weight">Gewichtslog importeren</string>
+    <string name="import_weight_sub">Voeg metingen toe uit een CSV van deze app</string>
+    <string name="weight_exported">Gewichtslog geëxporteerd</string>
+    <string name="import_weight_failed">Dit bestand is geen gewichtslog uit deze app.</string>
     <plurals name="imported">
         <item quantity="one">%d vastenperiode geïmporteerd.</item>
         <item quantity="other">%d vastenperiodes geïmporteerd.</item>
@@ -97,5 +139,17 @@
     <plurals name="skipped">
         <item quantity="one">%d overgeslagen omdat die overlapte of al bestond.</item>
         <item quantity="other">%d overgeslagen omdat ze overlapten of al bestonden.</item>
+    </plurals>
+    <plurals name="streak_days">
+        <item quantity="one">%d dag</item>
+        <item quantity="other">%d dagen</item>
+    </plurals>
+    <plurals name="imported_entries">
+        <item quantity="one">%d meting geïmporteerd.</item>
+        <item quantity="other">%d metingen geïmporteerd.</item>
+    </plurals>
+    <plurals name="skipped_entries">
+        <item quantity="one">%d overgeslagen die er al was.</item>
+        <item quantity="other">%d overgeslagen die er al waren.</item>
     </plurals>
 </resources>

@@ -4,10 +4,16 @@ import android.content.Context
 import android.content.res.Configuration
 import androidx.test.core.app.ApplicationProvider
 import io.libreware.plainfastingtimer.data.Fast
+import io.libreware.plainfastingtimer.data.Reminder
+import io.libreware.plainfastingtimer.data.WeightUnit
 import io.libreware.plainfastingtimer.ui.dayAndTime
+import io.libreware.plainfastingtimer.ui.daysSummary
 import io.libreware.plainfastingtimer.ui.duration
+import io.libreware.plainfastingtimer.ui.formatMinuteOfDay
 import io.libreware.plainfastingtimer.ui.planSubtitle
 import io.libreware.plainfastingtimer.ui.planTitle
+import io.libreware.plainfastingtimer.ui.weight
+import io.libreware.plainfastingtimer.ui.weightChange
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -59,6 +65,25 @@ class LocalizationTest {
             add(c.getString(R.string.notif_fasting_title, duration(c, 16 * Fast.HOUR)))
             add(c.getString(R.string.notif_fasting_body, "12:30"))
             add(c.getString(R.string.notif_fasting_body_reached, "12:30"))
+            add(c.getString(R.string.notif_reminder_body, duration(c, 16 * Fast.HOUR)))
+            add(c.getString(R.string.err_weight, "20", "400"))
+            add(c.getString(R.string.weight_range, "70.1", "82.4"))
+            add(weight(c, 82.44, WeightUnit.Kg))
+            add(weight(c, 82.44, WeightUnit.Lb))
+            add(weightChange(c, -2.6, WeightUnit.Kg))
+            add(daysSummary(c, Reminder.ALL_DAYS))
+            add(daysSummary(c, 0b0011111))
+            add(formatMinuteOfDay(c, 20 * 60))
+            listOf(0, 1, 2, 3, 5, 11, 21, 100).forEach { n ->
+                add(res.getQuantityString(R.plurals.streak_days, n, n))
+                add(
+                    c.getString(
+                        R.string.imported_with_skipped,
+                        res.getQuantityString(R.plurals.imported_entries, n, n),
+                        res.getQuantityString(R.plurals.skipped_entries, n, n),
+                    ),
+                )
+            }
             listOf(1, 2, 5, 21).forEach { n ->
                 add(
                     c.getString(

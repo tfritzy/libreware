@@ -39,7 +39,6 @@
     <string name="edit_fast">Editar jejum</string>
     <string name="delete_fast">Excluir jejum</string>
     <string name="all_fasts">Todos os jejuns</string>
-    <string name="stat_fasts">Jejuns</string>
     <string name="stat_average">Média (últimos 7)</string>
     <string name="stat_longest">Mais longo</string>
     <string name="stat_goals_met">Metas cumpridas</string>
@@ -90,6 +89,49 @@
     <string name="source_code">Código-fonte</string>
     <string name="privacy_policy">Política de privacidade</string>
     <string name="version">Versão</string>
+    <string name="tab_weight">Peso</string>
+    <string name="stat_streak">Sequência</string>
+    <string name="note">Nota</string>
+    <string name="note_hint">Como foi?</string>
+    <string name="add">Adicionar</string>
+    <string name="edit">Editar</string>
+    <string name="delete">Excluir</string>
+    <string name="weight">Peso</string>
+    <string name="log_weight">Registrar peso</string>
+    <string name="edit_weight">Editar peso</string>
+    <string name="weight_deleted">Registro excluído</string>
+    <string name="no_weights">Nenhum peso ainda</string>
+    <string name="no_weights_body">Registre seu peso de vez em quando para ver como ele muda com o tempo.</string>
+    <string name="weight_current">Atual</string>
+    <string name="weight_change">Últimos 30 dias</string>
+    <string name="weight_trend">Últimos 90 dias</string>
+    <string name="all_entries">Todos os registros</string>
+    <string name="weight_value">%1$s %2$s</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_lb">lb</string>
+    <string name="weight_unit">Unidade de peso</string>
+    <string name="kilograms">Quilogramas</string>
+    <string name="pounds">Libras</string>
+    <string name="err_weight">Informe um peso entre %1$s e %2$s.</string>
+    <string name="weight_range">Peso de %1$s a %2$s</string>
+    <string name="date_and_time">Data e hora</string>
+    <string name="reminder">Lembrete</string>
+    <string name="remind_start">Lembrar de começar o jejum</string>
+    <string name="remind_start_sub">Uma notificação no horário que você escolher</string>
+    <string name="remind_time">Horário</string>
+    <string name="remind_days">Dias</string>
+    <string name="every_day">Todos os dias</string>
+    <string name="no_days">Nenhum dia</string>
+    <string name="channel_reminder">Lembrete de jejum</string>
+    <string name="channel_reminder_desc">Avisa quando é hora de começar o jejum</string>
+    <string name="notif_reminder_title">Hora de começar o jejum</string>
+    <string name="notif_reminder_body">Sua meta é %1$s. Toque em Iniciar jejum quando quiser.</string>
+    <string name="export_weight">Exportar registro de peso</string>
+    <string name="export_weight_sub">Salve seus registros de peso em um arquivo CSV</string>
+    <string name="import_weight">Importar registro de peso</string>
+    <string name="import_weight_sub">Adicione registros de um CSV exportado por este app</string>
+    <string name="weight_exported">Registro de peso exportado</string>
+    <string name="import_weight_failed">Esse arquivo não é um registro de peso deste app.</string>
     <plurals name="imported">
         <item quantity="one">%d jejum importado.</item>
         <item quantity="other">%d jejuns importados.</item>
@@ -99,5 +141,20 @@
         <item quantity="one">%d ignorado por sobreposição ou por já existir.</item>
         <item quantity="other">%d ignorados por sobreposição ou por já existirem.</item>
         <item quantity="many">%d ignorados por sobreposição ou por já existirem.</item>
+    </plurals>
+    <plurals name="streak_days">
+        <item quantity="one">%d dia</item>
+        <item quantity="other">%d dias</item>
+        <item quantity="many">%d dias</item>
+    </plurals>
+    <plurals name="imported_entries">
+        <item quantity="one">%d registro importado.</item>
+        <item quantity="other">%d registros importados.</item>
+        <item quantity="many">%d registros importados.</item>
+    </plurals>
+    <plurals name="skipped_entries">
+        <item quantity="one">%d ignorado porque já existia.</item>
+        <item quantity="other">%d ignorados porque já existiam.</item>
+        <item quantity="many">%d ignorados porque já existiam.</item>
     </plurals>
 </resources>

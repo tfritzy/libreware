@@ -3,6 +3,17 @@ package io.libreware.plainfastingtimer.ui
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.Role
+import io.libreware.plainfastingtimer.data.WeightUnit
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -46,9 +57,15 @@ fun SettingsScreen(
     onChange: ((Prefs) -> Prefs) -> Unit,
     onExport: () -> Unit,
     onImport: () -> Unit,
+    onExportWeight: () -> Unit,
+    onImportWeight: () -> Unit,
+    onReminderOn: () -> Unit,
 ) {
     val context = LocalContext.current
     var editingPlan by remember { mutableStateOf(false) }
+    var editingTime by remember { mutableStateOf(false) }
+    var editingDays by remember { mutableStateOf(false) }
+    var editingUnit by remember { mutableStateOf(false) }
 
     fun open(url: String) {
         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
@@ -87,6 +104,26 @@ fun SettingsScreen(
             }
 
             Spacer(Modifier.height(12.dp))
+            SectionLabel(stringResource(R.string.reminder))
+            Group {
+                SwitchRow(
+                    title = stringResource(R.string.remind_start),
+                    subtitle = stringResource(R.string.remind_start_sub),
+                    checked = prefs.reminderOn,
+                    onChange = { on ->
+                        onChange { it.copy(reminderOn = on) }
+                        if (on) onReminderOn()
+                    },
+                )
+                if (prefs.reminderOn) {
+                    GroupDivider()
+                    ValueRow(stringResource(R.string.remind_time), formatMinuteOfDay(context, prefs.reminderMinute), { editingTime = true })
+                    GroupDivider()
+                    ValueRow(stringResource(R.string.remind_days), daysSummary(context, prefs.reminderDays), { editingDays = true })
+                }
+            }
+
+            Spacer(Modifier.height(12.dp))
             SectionLabel(stringResource(R.string.notifications))
             Group {
                 SwitchRow(
@@ -104,6 +141,12 @@ fun SettingsScreen(
             }
 
             Spacer(Modifier.height(12.dp))
+            SectionLabel(stringResource(R.string.tab_weight))
+            Group {
+                ValueRow(stringResource(R.string.weight_unit), unitName(prefs.weightUnit), { editingUnit = true })
+            }
+
+            Spacer(Modifier.height(12.dp))
             SectionLabel(stringResource(R.string.your_data))
             Group {
                 ValueRow(
@@ -118,6 +161,20 @@ fun SettingsScreen(
                     subtitle = stringResource(R.string.import_history_sub),
                     value = "",
                     onClick = onImport,
+                )
+                GroupDivider()
+                ValueRow(
+                    title = stringResource(R.string.export_weight),
+                    subtitle = stringResource(R.string.export_weight_sub),
+                    value = "",
+                    onClick = onExportWeight,
+                )
+                GroupDivider()
+                ValueRow(
+                    title = stringResource(R.string.import_weight),
+                    subtitle = stringResource(R.string.import_weight_sub),
+                    value = "",
+                    onClick = onImportWeight,
                 )
             }
 
@@ -141,6 +198,46 @@ fun SettingsScreen(
         }
     }
 
+    if (editingTime) {
+        TimeDialog(stringResource(R.string.remind_time), prefs.reminderMinute, { editingTime = false }) { minute ->
+            onChange { it.copy(reminderMinute = minute) }
+            editingTime = false
+        }
+    }
+    if (editingDays) {
+        DaysDialog(stringResource(R.string.remind_days), prefs.reminderDays, { editingDays = false }) { days ->
+            onChange { it.copy(reminderDays = days) }
+            editingDays = false
+        }
+    }
+    if (editingUnit) {
+        AlertDialog(
+            onDismissRequest = { editingUnit = false },
+            title = { Text(stringResource(R.string.weight_unit)) },
+            text = {
+                Column {
+                    WeightUnit.entries.forEach { unit ->
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .selectable(selected = prefs.weightUnit == unit, role = Role.RadioButton) {
+                                    onChange { it.copy(weightUnit = unit) }
+                                    editingUnit = false
+                                }
+                                .heightIn(min = 48.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            RadioButton(selected = prefs.weightUnit == unit, onClick = null)
+                            Spacer(Modifier.width(16.dp))
+                            Text(unitName(unit), style = MaterialTheme.typography.bodyLarge)
+                        }
+                    }
+                }
+            },
+            confirmButton = {},
+            dismissButton = { TextButton(onClick = { editingUnit = false }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
     if (editingPlan) {
         PlanDialog(
             title = stringResource(R.string.default_plan),
@@ -153,3 +250,7 @@ fun SettingsScreen(
         )
     }
 }
+
+@Composable
+private fun unitName(unit: WeightUnit): String =
+    stringResource(if (unit == WeightUnit.Kg) R.string.kilograms else R.string.pounds)

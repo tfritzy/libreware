@@ -10,9 +10,11 @@ WAT HET DOET
 • Alle schema's inbegrepen: 12:12, 14:10, 16:8, 18:6, 20:4, 23:1, 24, 36, 48 en 72 uur, of elke duur van 1 tot 120 uur
 • Geeft een melding als je je doel bereikt en kan de timer in je meldingen tonen terwijl je vast
 • Pas de begintijd of het doel van een lopende vastenperiode aan
-• Bewaart je hele geschiedenis: elke vastenperiode, je gemiddelde over de laatste 7, je langste en hoeveel doelen je haalde
-• Voeg vastenperiodes toe die je vergat te registreren, en bewerk of verwijder ze
-• Exporteer en importeer je geschiedenis als CSV-bestand
+• Herinnert je eraan om te beginnen met vasten, op de tijd en dagen die je kiest
+• Bewaart je hele geschiedenis: elke vastenperiode, je reeks, je gemiddelde over de laatste 7, je langste en hoeveel doelen je haalde
+• Voeg een notitie toe aan elke vastenperiode, voeg vergeten periodes toe en bewerk of verwijder ze
+• Een eenvoudige gewichtslog met een grafiek van 90 dagen, in kilogram of pond
+• Exporteer en importeer je vastenperiodes en gewichtslog als CSV-bestanden
 • Licht en donker thema
 
 WAT HET NIET DOET

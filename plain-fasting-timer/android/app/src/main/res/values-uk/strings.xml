@@ -39,7 +39,6 @@
     <string name="edit_fast">Змінити голодування</string>
     <string name="delete_fast">Видалити голодування</string>
     <string name="all_fasts">Усі голодування</string>
-    <string name="stat_fasts">Голодувань</string>
     <string name="stat_average">Середнє (останні 7)</string>
     <string name="stat_longest">Найдовше</string>
     <string name="stat_goals_met">Досягнуті цілі</string>
@@ -90,6 +89,49 @@
     <string name="source_code">Вихідний код</string>
     <string name="privacy_policy">Політика конфіденційності</string>
     <string name="version">Версія</string>
+    <string name="tab_weight">Вага</string>
+    <string name="stat_streak">Серія</string>
+    <string name="note">Нотатка</string>
+    <string name="note_hint">Як усе пройшло?</string>
+    <string name="add">Додати</string>
+    <string name="edit">Змінити</string>
+    <string name="delete">Видалити</string>
+    <string name="weight">Вага</string>
+    <string name="log_weight">Записати вагу</string>
+    <string name="edit_weight">Змінити вагу</string>
+    <string name="weight_deleted">Запис видалено</string>
+    <string name="no_weights">Записів ваги ще немає</string>
+    <string name="no_weights_body">Записуйте вагу час від часу, щоб бачити, як вона змінюється.</string>
+    <string name="weight_current">Зараз</string>
+    <string name="weight_change">За 30 днів</string>
+    <string name="weight_trend">За 90 днів</string>
+    <string name="all_entries">Усі записи</string>
+    <string name="weight_value">%1$s %2$s</string>
+    <string name="unit_kg">кг</string>
+    <string name="unit_lb">фнт</string>
+    <string name="weight_unit">Одиниця ваги</string>
+    <string name="kilograms">Кілограми</string>
+    <string name="pounds">Фунти</string>
+    <string name="err_weight">Введіть вагу від %1$s до %2$s.</string>
+    <string name="weight_range">Вага від %1$s до %2$s</string>
+    <string name="date_and_time">Дата й час</string>
+    <string name="reminder">Нагадування</string>
+    <string name="remind_start">Нагадувати почати голодування</string>
+    <string name="remind_start_sub">Сповіщення у вибраний час</string>
+    <string name="remind_time">Час</string>
+    <string name="remind_days">Дні</string>
+    <string name="every_day">Щодня</string>
+    <string name="no_days">Жодного дня</string>
+    <string name="channel_reminder">Нагадування про голодування</string>
+    <string name="channel_reminder_desc">Нагадує, коли час почати голодування</string>
+    <string name="notif_reminder_title">Час почати голодування</string>
+    <string name="notif_reminder_body">Ваша мета: %1$s. Натисніть «Почати голодування», коли будете готові.</string>
+    <string name="export_weight">Експорт журналу ваги</string>
+    <string name="export_weight_sub">Зберегти записи ваги у файл CSV</string>
+    <string name="import_weight">Імпорт журналу ваги</string>
+    <string name="import_weight_sub">Додати записи з CSV, експортованого цим застосунком</string>
+    <string name="weight_exported">Журнал ваги експортовано</string>
+    <string name="import_weight_failed">Цей файл не є журналом ваги з цього застосунку.</string>
     <plurals name="imported">
         <item quantity="one">Імпортовано голодувань: %d.</item>
         <item quantity="few">Імпортовано голодувань: %d.</item>
@@ -101,5 +143,23 @@
         <item quantity="few">Пропущено (перетини або повтори): %d.</item>
         <item quantity="many">Пропущено (перетини або повтори): %d.</item>
         <item quantity="other">Пропущено (перетини або повтори): %d.</item>
+    </plurals>
+    <plurals name="streak_days">
+        <item quantity="one">%d день</item>
+        <item quantity="few">%d дні</item>
+        <item quantity="many">%d днів</item>
+        <item quantity="other">%d дня</item>
+    </plurals>
+    <plurals name="imported_entries">
+        <item quantity="one">Імпортовано записів: %d.</item>
+        <item quantity="few">Імпортовано записів: %d.</item>
+        <item quantity="many">Імпортовано записів: %d.</item>
+        <item quantity="other">Імпортовано записів: %d.</item>
+    </plurals>
+    <plurals name="skipped_entries">
+        <item quantity="one">Пропущено наявних: %d.</item>
+        <item quantity="few">Пропущено наявних: %d.</item>
+        <item quantity="many">Пропущено наявних: %d.</item>
+        <item quantity="other">Пропущено наявних: %d.</item>
     </plurals>
 </resources>

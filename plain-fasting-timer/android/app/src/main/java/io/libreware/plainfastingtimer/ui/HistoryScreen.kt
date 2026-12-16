@@ -32,6 +32,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -56,7 +57,7 @@ fun HistoryScreen(
 ) {
     val context = LocalContext.current
     val done = FastHistory.completed(fasts)
-    val stats = FastHistory.stats(fasts)
+    val stats = FastHistory.stats(fasts, now, java.time.ZoneId.systemDefault())
 
     if (done.isEmpty()) {
         Column(
@@ -90,7 +91,11 @@ fun HistoryScreen(
         item(key = "stats") {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    StatTile(stringResource(R.string.stat_fasts), localizeDigits(stats.completed.toString()), Modifier.weight(1f))
+                    StatTile(
+                        stringResource(R.string.stat_streak),
+                        pluralStringResource(R.plurals.streak_days, stats.streak, stats.streak),
+                        Modifier.weight(1f),
+                    )
                     StatTile(
                         stringResource(R.string.stat_goals_met),
                         stringResource(R.string.goals_met_value, stats.goalsMet, stats.completed),
@@ -146,7 +151,7 @@ fun HistoryScreen(
 }
 
 @Composable
-private fun StatTile(label: String, value: String, modifier: Modifier = Modifier) {
+fun StatTile(label: String, value: String, modifier: Modifier = Modifier) {
     Surface(modifier = modifier, shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceContainer) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
             Text(label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -174,6 +179,15 @@ private fun FastRow(context: Context, fast: Fast, now: Long, onClick: () -> Unit
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (fast.note.isNotBlank()) {
+                Text(
+                    fast.note.lineSequence().first { it.isNotBlank() }.trim(),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
         Spacer(Modifier.width(16.dp))
         Column(horizontalAlignment = Alignment.End) {

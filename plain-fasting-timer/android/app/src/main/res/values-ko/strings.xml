@@ -39,7 +39,6 @@
     <string name="edit_fast">단식 수정</string>
     <string name="delete_fast">단식 삭제</string>
     <string name="all_fasts">모든 단식</string>
-    <string name="stat_fasts">단식 횟수</string>
     <string name="stat_average">평균(최근 7회)</string>
     <string name="stat_longest">최장</string>
     <string name="stat_goals_met">목표 달성</string>
@@ -90,10 +89,62 @@
     <string name="source_code">소스 코드</string>
     <string name="privacy_policy">개인정보처리방침</string>
     <string name="version">버전</string>
+    <string name="tab_weight">체중</string>
+    <string name="stat_streak">연속 일수</string>
+    <string name="note">메모</string>
+    <string name="note_hint">어땠나요?</string>
+    <string name="add">추가</string>
+    <string name="edit">수정</string>
+    <string name="delete">삭제</string>
+    <string name="weight">체중</string>
+    <string name="log_weight">체중 기록</string>
+    <string name="edit_weight">체중 수정</string>
+    <string name="weight_deleted">기록 삭제됨</string>
+    <string name="no_weights">아직 체중 기록이 없습니다</string>
+    <string name="no_weights_body">가끔 체중을 기록하면 변화를 확인할 수 있습니다.</string>
+    <string name="weight_current">현재</string>
+    <string name="weight_change">최근 30일</string>
+    <string name="weight_trend">최근 90일</string>
+    <string name="all_entries">모든 기록</string>
+    <string name="weight_value">%1$s %2$s</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_lb">lb</string>
+    <string name="weight_unit">체중 단위</string>
+    <string name="kilograms">킬로그램</string>
+    <string name="pounds">파운드</string>
+    <string name="err_weight">%1$s~%2$s 사이의 체중을 입력하세요.</string>
+    <string name="weight_range">체중 %1$s~%2$s</string>
+    <string name="date_and_time">날짜 및 시간</string>
+    <string name="reminder">리마인더</string>
+    <string name="remind_start">단식 시작 알림</string>
+    <string name="remind_start_sub">선택한 시간에 알림을 보냅니다</string>
+    <string name="remind_time">시간</string>
+    <string name="remind_days">요일</string>
+    <string name="every_day">매일</string>
+    <string name="no_days">없음</string>
+    <string name="channel_reminder">단식 리마인더</string>
+    <string name="channel_reminder_desc">단식을 시작할 시간이 되면 알려 줍니다</string>
+    <string name="notif_reminder_title">단식을 시작할 시간입니다</string>
+    <string name="notif_reminder_body">목표는 %1$s입니다. 준비되면 단식 시작을 누르세요.</string>
+    <string name="export_weight">체중 기록 내보내기</string>
+    <string name="export_weight_sub">체중 기록을 CSV 파일로 저장</string>
+    <string name="import_weight">체중 기록 가져오기</string>
+    <string name="import_weight_sub">이 앱에서 내보낸 CSV에서 기록 추가</string>
+    <string name="weight_exported">체중 기록을 내보냈습니다</string>
+    <string name="import_weight_failed">이 앱의 체중 기록 파일이 아닙니다.</string>
     <plurals name="imported">
         <item quantity="other">단식 %d건을 가져왔습니다.</item>
     </plurals>
     <plurals name="skipped">
         <item quantity="other">겹치거나 이미 있는 %d건은 건너뛰었습니다.</item>
+    </plurals>
+    <plurals name="streak_days">
+        <item quantity="other">%d일</item>
+    </plurals>
+    <plurals name="imported_entries">
+        <item quantity="other">기록 %d건을 가져왔습니다.</item>
+    </plurals>
+    <plurals name="skipped_entries">
+        <item quantity="other">이미 있는 %d건은 건너뛰었습니다.</item>
     </plurals>
 </resources>

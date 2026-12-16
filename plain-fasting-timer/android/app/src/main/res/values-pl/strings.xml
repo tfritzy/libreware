@@ -39,7 +39,6 @@
     <string name="edit_fast">Edytuj post</string>
     <string name="delete_fast">Usuń post</string>
     <string name="all_fasts">Wszystkie posty</string>
-    <string name="stat_fasts">Posty</string>
     <string name="stat_average">Średnia (ostatnie 7)</string>
     <string name="stat_longest">Najdłuższy</string>
     <string name="stat_goals_met">Osiągnięte cele</string>
@@ -90,6 +89,49 @@
     <string name="source_code">Kod źródłowy</string>
     <string name="privacy_policy">Polityka prywatności</string>
     <string name="version">Wersja</string>
+    <string name="tab_weight">Waga</string>
+    <string name="stat_streak">Seria</string>
+    <string name="note">Notatka</string>
+    <string name="note_hint">Jak poszło?</string>
+    <string name="add">Dodaj</string>
+    <string name="edit">Edytuj</string>
+    <string name="delete">Usuń</string>
+    <string name="weight">Waga</string>
+    <string name="log_weight">Zapisz wagę</string>
+    <string name="edit_weight">Edytuj wagę</string>
+    <string name="weight_deleted">Usunięto wpis</string>
+    <string name="no_weights">Brak wpisów wagi</string>
+    <string name="no_weights_body">Zapisuj wagę od czasu do czasu, aby widzieć, jak się zmienia.</string>
+    <string name="weight_current">Obecnie</string>
+    <string name="weight_change">Ostatnie 30 dni</string>
+    <string name="weight_trend">Ostatnie 90 dni</string>
+    <string name="all_entries">Wszystkie wpisy</string>
+    <string name="weight_value">%1$s %2$s</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_lb">lb</string>
+    <string name="weight_unit">Jednostka wagi</string>
+    <string name="kilograms">Kilogramy</string>
+    <string name="pounds">Funty</string>
+    <string name="err_weight">Wpisz wagę od %1$s do %2$s.</string>
+    <string name="weight_range">Waga od %1$s do %2$s</string>
+    <string name="date_and_time">Data i godzina</string>
+    <string name="reminder">Przypomnienie</string>
+    <string name="remind_start">Przypominaj o rozpoczęciu postu</string>
+    <string name="remind_start_sub">Powiadomienie o wybranej godzinie</string>
+    <string name="remind_time">Godzina</string>
+    <string name="remind_days">Dni</string>
+    <string name="every_day">Codziennie</string>
+    <string name="no_days">Żadnego dnia</string>
+    <string name="channel_reminder">Przypomnienie o poście</string>
+    <string name="channel_reminder_desc">Przypomina, kiedy pora rozpocząć post</string>
+    <string name="notif_reminder_title">Pora rozpocząć post</string>
+    <string name="notif_reminder_body">Twój cel to %1$s. Kliknij Rozpocznij post, gdy zechcesz.</string>
+    <string name="export_weight">Eksportuj dziennik wagi</string>
+    <string name="export_weight_sub">Zapisz wpisy wagi w pliku CSV</string>
+    <string name="import_weight">Importuj dziennik wagi</string>
+    <string name="import_weight_sub">Dodaj wpisy z pliku CSV wyeksportowanego przez tę aplikację</string>
+    <string name="weight_exported">Wyeksportowano dziennik wagi</string>
+    <string name="import_weight_failed">Ten plik nie jest dziennikiem wagi z tej aplikacji.</string>
     <plurals name="imported">
         <item quantity="one">Zaimportowano posty: %d.</item>
         <item quantity="few">Zaimportowano posty: %d.</item>
@@ -101,5 +143,23 @@
         <item quantity="few">Pominięto (nakładające się lub istniejące): %d.</item>
         <item quantity="many">Pominięto (nakładające się lub istniejące): %d.</item>
         <item quantity="other">Pominięto (nakładające się lub istniejące): %d.</item>
+    </plurals>
+    <plurals name="streak_days">
+        <item quantity="one">%d dzień</item>
+        <item quantity="few">%d dni</item>
+        <item quantity="many">%d dni</item>
+        <item quantity="other">%d dnia</item>
+    </plurals>
+    <plurals name="imported_entries">
+        <item quantity="one">Zaimportowano wpisy: %d.</item>
+        <item quantity="few">Zaimportowano wpisy: %d.</item>
+        <item quantity="many">Zaimportowano wpisy: %d.</item>
+        <item quantity="other">Zaimportowano wpisy: %d.</item>
+    </plurals>
+    <plurals name="skipped_entries">
+        <item quantity="one">Pominięto istniejące: %d.</item>
+        <item quantity="few">Pominięto istniejące: %d.</item>
+        <item quantity="many">Pominięto istniejące: %d.</item>
+        <item quantity="other">Pominięto istniejące: %d.</item>
     </plurals>
 </resources>

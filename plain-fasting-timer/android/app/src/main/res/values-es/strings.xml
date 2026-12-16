@@ -39,7 +39,6 @@
     <string name="edit_fast">Editar ayuno</string>
     <string name="delete_fast">Eliminar ayuno</string>
     <string name="all_fasts">Todos los ayunos</string>
-    <string name="stat_fasts">Ayunos</string>
     <string name="stat_average">Promedio (últimos 7)</string>
     <string name="stat_longest">El más largo</string>
     <string name="stat_goals_met">Metas cumplidas</string>
@@ -90,6 +89,49 @@
     <string name="source_code">Código fuente</string>
     <string name="privacy_policy">Política de privacidad</string>
     <string name="version">Versión</string>
+    <string name="tab_weight">Peso</string>
+    <string name="stat_streak">Racha</string>
+    <string name="note">Nota</string>
+    <string name="note_hint">¿Cómo te fue?</string>
+    <string name="add">Agregar</string>
+    <string name="edit">Editar</string>
+    <string name="delete">Eliminar</string>
+    <string name="weight">Peso</string>
+    <string name="log_weight">Registrar peso</string>
+    <string name="edit_weight">Editar peso</string>
+    <string name="weight_deleted">Registro eliminado</string>
+    <string name="no_weights">Aún no hay pesos</string>
+    <string name="no_weights_body">Registra tu peso de vez en cuando para ver cómo cambia con el tiempo.</string>
+    <string name="weight_current">Actual</string>
+    <string name="weight_change">Últimos 30 días</string>
+    <string name="weight_trend">Últimos 90 días</string>
+    <string name="all_entries">Todos los registros</string>
+    <string name="weight_value">%1$s %2$s</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_lb">lb</string>
+    <string name="weight_unit">Unidad de peso</string>
+    <string name="kilograms">Kilogramos</string>
+    <string name="pounds">Libras</string>
+    <string name="err_weight">Ingresa un peso entre %1$s y %2$s.</string>
+    <string name="weight_range">Peso de %1$s a %2$s</string>
+    <string name="date_and_time">Fecha y hora</string>
+    <string name="reminder">Recordatorio</string>
+    <string name="remind_start">Recordarme empezar a ayunar</string>
+    <string name="remind_start_sub">Una notificación a la hora que elijas</string>
+    <string name="remind_time">Hora</string>
+    <string name="remind_days">Días</string>
+    <string name="every_day">Todos los días</string>
+    <string name="no_days">Ningún día</string>
+    <string name="channel_reminder">Recordatorio de ayuno</string>
+    <string name="channel_reminder_desc">Te avisa cuando es hora de empezar tu ayuno</string>
+    <string name="notif_reminder_title">Es hora de empezar tu ayuno</string>
+    <string name="notif_reminder_body">Tu meta es %1$s. Toca Empezar ayuno cuando quieras.</string>
+    <string name="export_weight">Exportar registro de peso</string>
+    <string name="export_weight_sub">Guarda tus registros de peso en un archivo CSV</string>
+    <string name="import_weight">Importar registro de peso</string>
+    <string name="import_weight_sub">Agrega registros desde un CSV exportado por esta app</string>
+    <string name="weight_exported">Registro de peso exportado</string>
+    <string name="import_weight_failed">Ese archivo no es un registro de peso de esta app.</string>
     <plurals name="imported">
         <item quantity="one">Se importó %d ayuno.</item>
         <item quantity="other">Se importaron %d ayunos.</item>
@@ -99,5 +141,20 @@
         <item quantity="one">Se omitió %d que se superponía o ya existía.</item>
         <item quantity="other">Se omitieron %d que se superponían o ya existían.</item>
         <item quantity="many">Se omitieron %d que se superponían o ya existían.</item>
+    </plurals>
+    <plurals name="streak_days">
+        <item quantity="one">%d día</item>
+        <item quantity="other">%d días</item>
+        <item quantity="many">%d días</item>
+    </plurals>
+    <plurals name="imported_entries">
+        <item quantity="one">Se importó %d registro.</item>
+        <item quantity="other">Se importaron %d registros.</item>
+        <item quantity="many">Se importaron %d registros.</item>
+    </plurals>
+    <plurals name="skipped_entries">
+        <item quantity="one">Se omitió %d que ya estaba.</item>
+        <item quantity="other">Se omitieron %d que ya estaban.</item>
+        <item quantity="many">Se omitieron %d que ya estaban.</item>
     </plurals>
 </resources>

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -18,6 +19,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -33,8 +35,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import io.libreware.plainfastingtimer.R
+import io.libreware.plainfastingtimer.data.Csv
 import io.libreware.plainfastingtimer.data.Fast
 import io.libreware.plainfastingtimer.data.FastError
 
@@ -54,9 +58,10 @@ fun EditFastScreen(
     var start by rememberSaveable { mutableStateOf(initial.start) }
     var end by rememberSaveable { mutableStateOf(initial.end ?: now) }
     var goal by rememberSaveable { mutableStateOf(initial.goalMinutes) }
+    var note by rememberSaveable { mutableStateOf(initial.note) }
     var error by rememberSaveable { mutableStateOf<FastError?>(null) }
     var picking by remember { mutableStateOf(Picking.None) }
-    val draft = initial.copy(start = start, end = end, goalMinutes = goal)
+    val draft = initial.copy(start = start, end = end, goalMinutes = goal, note = note.trim())
 
     Scaffold(
         topBar = {
@@ -95,6 +100,17 @@ fun EditFastScreen(
                     } else null,
                 )
             }
+            Spacer(Modifier.height(12.dp))
+            OutlinedTextField(
+                value = note,
+                onValueChange = { note = it.take(Csv.MAX_NOTE) },
+                label = { Text(stringResource(R.string.note)) },
+                placeholder = { Text(stringResource(R.string.note_hint)) },
+                minLines = 2,
+                maxLines = 6,
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                modifier = Modifier.fillMaxWidth(),
+            )
             val err = error
             if (err != null) {
                 Text(

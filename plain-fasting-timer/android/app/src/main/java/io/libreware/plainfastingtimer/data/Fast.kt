@@ -1,10 +1,15 @@
 package io.libreware.plainfastingtimer.data
 
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+
 data class Fast(
     val id: String,
     val start: Long,
     val end: Long? = null,
     val goalMinutes: Int = Plans.DEFAULT_GOAL_MINUTES,
+    val note: String = "",
 ) {
     val isActive: Boolean get() = end == null
     val goalMillis: Long get() = goalMinutes * MINUTE
@@ -41,6 +46,7 @@ object FastRules {
 
 data class FastStats(
     val completed: Int,
+    val streak: Int,
     val averageRecent: Long?,
     val longest: Long?,
     val goalsMet: Int,
@@ -55,11 +61,12 @@ object FastHistory {
 
     fun recent(fasts: List<Fast>, count: Int = RECENT): List<Fast> = completed(fasts).take(count).reversed()
 
-    fun stats(fasts: List<Fast>): FastStats {
+    fun stats(fasts: List<Fast>, now: Long, zone: ZoneId): FastStats {
         val done = completed(fasts)
         val recent = done.take(RECENT)
         return FastStats(
             completed = done.size,
+            streak = streak(fasts, now, zone),
             averageRecent = if (recent.isEmpty()) null else recent.sumOf { it.duration(0) } / recent.size,
             longest = done.maxOfOrNull { it.duration(0) },
             goalsMet = done.count { it.reachedGoal(0) },
@@ -67,4 +74,27 @@ object FastHistory {
     }
 
     fun lastEnd(fasts: List<Fast>): Long? = completed(fasts).firstOrNull()?.end
+
+    fun streak(fasts: List<Fast>, now: Long, zone: ZoneId): Int {
+        val days = HashSet<LocalDate>()
+        completed(fasts).filter { it.reachedGoal(0) }.forEach { f ->
+            val last = day(f.end!!, zone)
+            var d = day(f.start, zone).plusDays(1)
+            while (d < last) {
+                days += d
+                d = d.plusDays(1)
+            }
+            days += last
+        }
+        var day = day(now, zone)
+        if (day !in days) day = day.minusDays(1)
+        var count = 0
+        while (day in days) {
+            count++
+            day = day.minusDays(1)
+        }
+        return count
+    }
+
+    private fun day(millis: Long, zone: ZoneId): LocalDate = Instant.ofEpochMilli(millis).atZone(zone).toLocalDate()
 }

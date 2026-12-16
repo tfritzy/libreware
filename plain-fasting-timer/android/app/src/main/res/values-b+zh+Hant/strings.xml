@@ -39,7 +39,6 @@
     <string name="edit_fast">編輯斷食</string>
     <string name="delete_fast">刪除斷食</string>
     <string name="all_fasts">所有斷食</string>
-    <string name="stat_fasts">次數</string>
     <string name="stat_average">平均（最近 7 次）</string>
     <string name="stat_longest">最長</string>
     <string name="stat_goals_met">達成目標</string>
@@ -90,10 +89,62 @@
     <string name="source_code">原始碼</string>
     <string name="privacy_policy">隱私權政策</string>
     <string name="version">版本</string>
+    <string name="tab_weight">體重</string>
+    <string name="stat_streak">連續天數</string>
+    <string name="note">備註</string>
+    <string name="note_hint">感覺如何？</string>
+    <string name="add">新增</string>
+    <string name="edit">編輯</string>
+    <string name="delete">刪除</string>
+    <string name="weight">體重</string>
+    <string name="log_weight">記錄體重</string>
+    <string name="edit_weight">編輯體重</string>
+    <string name="weight_deleted">紀錄已刪除</string>
+    <string name="no_weights">還沒有體重紀錄</string>
+    <string name="no_weights_body">不時記錄一下體重，就能看到它的變化。</string>
+    <string name="weight_current">目前</string>
+    <string name="weight_change">最近 30 天</string>
+    <string name="weight_trend">最近 90 天</string>
+    <string name="all_entries">所有紀錄</string>
+    <string name="weight_value">%1$s %2$s</string>
+    <string name="unit_kg">公斤</string>
+    <string name="unit_lb">磅</string>
+    <string name="weight_unit">體重單位</string>
+    <string name="kilograms">公斤</string>
+    <string name="pounds">磅</string>
+    <string name="err_weight">請輸入 %1$s 到 %2$s 之間的體重。</string>
+    <string name="weight_range">體重 %1$s 到 %2$s</string>
+    <string name="date_and_time">日期和時間</string>
+    <string name="reminder">提醒</string>
+    <string name="remind_start">提醒我開始斷食</string>
+    <string name="remind_start_sub">在你選擇的時間傳送通知</string>
+    <string name="remind_time">時間</string>
+    <string name="remind_days">日期</string>
+    <string name="every_day">每天</string>
+    <string name="no_days">不提醒</string>
+    <string name="channel_reminder">斷食提醒</string>
+    <string name="channel_reminder_desc">到了開始斷食的時間時提醒你</string>
+    <string name="notif_reminder_title">該開始斷食了</string>
+    <string name="notif_reminder_body">你的目標是 %1$s。準備好後點按「開始斷食」。</string>
+    <string name="export_weight">匯出體重紀錄</string>
+    <string name="export_weight_sub">將體重紀錄儲存為 CSV 檔案</string>
+    <string name="import_weight">匯入體重紀錄</string>
+    <string name="import_weight_sub">從本 App 匯出的 CSV 新增紀錄</string>
+    <string name="weight_exported">體重紀錄已匯出</string>
+    <string name="import_weight_failed">這個檔案不是本 App 的體重紀錄。</string>
     <plurals name="imported">
         <item quantity="other">已匯入 %d 次斷食。</item>
     </plurals>
     <plurals name="skipped">
         <item quantity="other">已略過 %d 次重疊或已存在的斷食。</item>
+    </plurals>
+    <plurals name="streak_days">
+        <item quantity="other">%d 天</item>
+    </plurals>
+    <plurals name="imported_entries">
+        <item quantity="other">已匯入 %d 筆紀錄。</item>
+    </plurals>
+    <plurals name="skipped_entries">
+        <item quantity="other">已略過 %d 筆既有紀錄。</item>
     </plurals>
 </resources>
