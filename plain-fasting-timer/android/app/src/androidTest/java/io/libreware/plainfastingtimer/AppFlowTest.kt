@@ -136,6 +136,16 @@ class AppFlowTest {
         }
     }
 
+    private fun notificationTitles(): List<String?> =
+        context.getSystemService(NotificationManager::class.java).activeNotifications
+            .map { it.notification.extras.getString(Notification.EXTRA_TITLE) }
+
+    private fun waitForNotifications(condition: (List<String?>) -> Boolean) {
+        val until = System.currentTimeMillis() + 5_000
+        while (!condition(notificationTitles()) && System.currentTimeMillis() < until) Thread.sleep(100)
+        assertTrue(notificationTitles().toString(), condition(notificationTitles()))
+    }
+
     private fun pastFast(daysAgo: Int, hours: Int = 16, goalHours: Int = 16, note: String = ""): Fast {
         val end = System.currentTimeMillis() - daysAgo * 24 * 60 * Fast.MINUTE - 60 * Fast.MINUTE
         return Fast(UUID.randomUUID().toString(), end - hours * 60 * Fast.MINUTE, end, goalHours * 60, note)
@@ -341,21 +351,17 @@ class AppFlowTest {
         assertEquals(0b0011111, Settings.get(context).reminderDays)
         screenshot("settings_reminder")
 
+        val reminder = s(R.string.notif_reminder_title)
         ReminderReceiver().onReceive(context, Intent(context, ReminderReceiver::class.java))
-        val titles = context.getSystemService(NotificationManager::class.java).activeNotifications
-            .map { it.notification.extras.getString(Notification.EXTRA_TITLE) }
-        assertTrue(titles.toString(), s(R.string.notif_reminder_title) in titles)
+        waitForNotifications { reminder in it }
 
         ActionReceiver().onReceive(context, Intent(Notifier.ACTION_START).setClass(context, ActionReceiver::class.java))
         assertNotNull(FastStore.active(context))
-        val after = context.getSystemService(NotificationManager::class.java).activeNotifications
-            .map { it.notification.extras.getString(Notification.EXTRA_TITLE) }
-        assertTrue(after.toString(), s(R.string.notif_reminder_title) !in after)
+        waitForNotifications { reminder !in it }
 
         ReminderReceiver().onReceive(context, Intent(context, ReminderReceiver::class.java))
-        val during = context.getSystemService(NotificationManager::class.java).activeNotifications
-            .map { it.notification.extras.getString(Notification.EXTRA_TITLE) }
-        assertTrue(during.toString(), s(R.string.notif_reminder_title) !in during)
+        Thread.sleep(1_000)
+        assertTrue(notificationTitles().toString(), reminder !in notificationTitles())
     }
 
     @Test
@@ -368,12 +374,12 @@ class AppFlowTest {
         text(s(R.string.goal_reached)).assertIsDisplayed()
         screenshot("timer_goal_reached")
         Notifier.showGoalReached(context, FastStore.active(context)!!)
-        val titles = context.getSystemService(NotificationManager::class.java).activeNotifications
-            .map { it.notification.extras.getString(Notification.EXTRA_TITLE) }
-        assertTrue(titles.toString(), s(R.string.notif_goal_title, goalHours(context, 16 * 60)) in titles)
+        val goal = s(R.string.notif_goal_title, goalHours(context, 16 * 60))
+        waitForNotifications { goal in it }
 
         ActionReceiver().onReceive(context, Intent(Notifier.ACTION_END).setClass(context, ActionReceiver::class.java))
         assertNull(FastStore.active(context))
+        waitForNotifications { goal !in it }
         compose.waitForIdle()
         text(s(R.string.since_last_fast)).assertIsDisplayed()
     }

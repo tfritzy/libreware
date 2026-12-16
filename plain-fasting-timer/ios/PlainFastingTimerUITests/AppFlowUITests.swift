@@ -101,7 +101,9 @@ final class AppFlowUITests: XCTestCase {
         let stepper = app.steppers.firstMatch
         expect(stepper)
         for _ in 0..<10 { stepper.buttons["Increment"].tap() }
-        expect(any(containing: "aren't right for everyone"))
+        expect(any(containing: "28 h"))
+        app.swipeUp()
+        expect(any(containing: "Fasts longer than 24 hours"))
         snap("plan_custom")
         app.navigationBars.buttons["Save"].tap()
         expect(button(startingWith: "Goal, 28 h"))

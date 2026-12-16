@@ -110,6 +110,13 @@ jobs:
           working-directory: plain-fasting-timer
           script: sh tools/android_ui_tests.sh
 
+      - name: List UI tests
+        if: always()
+        run: |
+          find android/app/build/outputs/androidTest-results -name '*.xml' -exec grep -ho 'testcase name="[^"]*"[^>]*' {} + 2>/dev/null \
+            | sed 's/testcase name="\([^"]*\)".*time="\([^"]*\)".*/\1 (\2 s)/' | sort -u > tests.txt || true
+          echo "::notice title=Android UI tests::$(sed ':a;N;$!ba;s/\n/%0A/g' tests.txt)"
+
       - name: Summarize failures
         if: failure()
         run: |
@@ -224,6 +231,12 @@ jobs:
             -resultBundlePath build/Results.xcresult \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|warning: .*deprecated|Test Case|\*\* (TEST|BUILD)" || true
           grep -q "\*\* TEST SUCCEEDED \*\*" build.log
+
+      - name: List tests
+        if: always()
+        run: |
+          grep -oE "Test Case '-\[[A-Za-z.]+ [A-Za-z]+\]' (passed|failed)" build.log | sort -u > tests.txt || true
+          echo "::notice title=iOS tests::$(sed ':a;N;$!ba;s/\n/%0A/g' tests.txt)"
 
       - name: Export UI test screenshots
         if: always()
