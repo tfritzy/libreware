@@ -194,8 +194,12 @@ def demo_status_bar():
 
 def is_dark():
     raw = adb("exec-out", "screencap", binary=True)
+    if len(raw) < 16:
+        return False
     w, h = struct.unpack_from("<II", raw)
     header = len(raw) - w * h * 4
+    if not 0 <= header <= 32:
+        return False
     total = n = 0
     for y in range(h // 4, h * 3 // 4, h // 20):
         for x in range(0, w, w // 10):
