@@ -157,13 +157,16 @@ def demo_status_bar():
 
 
 def open_app(play, lang):
-    adb("shell", "am", "start", "-n", ACTIVITY)
     label = text(lang, "tab_history")
-    for _ in range(30):
-        time.sleep(1)
-        if "MainActivity" in focus() and any(label in t for t, _ in ui_nodes()):
+    for _ in range(3):
+        adb("shell", "am", "start", "-W", "-n", ACTIVITY)
+        for _ in range(20):
             time.sleep(1)
-            return
+            if "MainActivity" in focus() and any(label in t for t, _ in ui_nodes()):
+                time.sleep(1)
+                return
+        print(f"{play}: app not in front ({focus()}), launching again", flush=True)
+    print(sh("logcat -d -b crash | tail -n 60"), flush=True)
     sys.exit(f"{play}: app did not open ({focus()})")
 
 
