@@ -177,6 +177,8 @@ def open_app(play, lang):
                 return
         print(f"{play}: app not in front ({focus()}), launching again", flush=True)
     print(sh("logcat -d -b crash | tail -n 60"), flush=True)
+    print(sh("logcat -d | grep -E 'AndroidRuntime|ActivityTaskManager|plainfastingtimer|FATAL' | tail -n 120"), flush=True)
+    print(adb("shell", "am", "start", "-W", "-n", ACTIVITY), flush=True)
     sys.exit(f"{play}: app did not open ({focus()})")
 
 

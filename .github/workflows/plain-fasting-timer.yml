@@ -236,7 +236,7 @@ jobs:
         if: always()
         run: |
           grep -oE "Test Case '-\[[A-Za-z.]+ [A-Za-z]+\]' (passed|failed)" build.log | sort -u > tests.txt || true
-          echo "::notice title=iOS tests::$(sed ':a;N;$!ba;s/\n/%0A/g' tests.txt)"
+          echo "::notice title=iOS tests::$(tr '\n' ';' < tests.txt)"
 
       - name: Export UI test screenshots
         if: always()
@@ -256,5 +256,6 @@ jobs:
         run: |
           grep -E "error:|failed|XCTAssert" build.log | sort -u | head -80 > failures.txt || true
           cat failures.txt
+          grep -A150 "UI HIERARCHY" build.log | head -600 || true
           msg=$(sed 's/%/%25/g' failures.txt | sed ':a;N;$!ba;s/\r//g;s/\n/%0A/g')
           echo "::error title=iOS build::${msg:0:60000}"

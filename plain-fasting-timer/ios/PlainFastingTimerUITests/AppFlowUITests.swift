@@ -32,7 +32,9 @@ final class AppFlowUITests: XCTestCase {
     }
 
     private func expect(_ element: XCUIElement, _ message: String = "", file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(element.waitForExistence(timeout: 5), message, file: file, line: line)
+        let found = element.waitForExistence(timeout: 5)
+        if !found { print("UI HIERARCHY at line \(line):\n\(app.debugDescription)") }
+        XCTAssertTrue(found, message, file: file, line: line)
     }
 
     private func type(_ text: String, into identifier: String) {
@@ -98,11 +100,12 @@ final class AppFlowUITests: XCTestCase {
 
         app.buttons["Start fast"].tap()
         button(startingWith: "Goal").tap()
+        app.swipeUp()
         let stepper = app.steppers.firstMatch
         expect(stepper)
-        for _ in 0..<10 { stepper.buttons["Increment"].tap() }
+        let increment = stepper.buttons.element(boundBy: stepper.buttons.count - 1)
+        for _ in 0..<10 { increment.tap() }
         expect(any(containing: "28 h"))
-        app.swipeUp()
         expect(any(containing: "Fasts longer than 24 hours"))
         snap("plan_custom")
         app.navigationBars.buttons["Save"].tap()
@@ -169,7 +172,9 @@ final class AppFlowUITests: XCTestCase {
         openSettings()
         snap("settings")
         XCTAssertFalse(any(containing: "Days").exists)
-        app.switches.matching(NSPredicate(format: "label BEGINSWITH %@", "Remind me")).firstMatch.tap()
+        let toggle = app.switches.matching(NSPredicate(format: "label BEGINSWITH %@", "Remind me")).firstMatch
+        expect(toggle)
+        toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         if springboard.alerts.buttons["Allow"].waitForExistence(timeout: 3) {
             springboard.alerts.buttons["Allow"].tap()
