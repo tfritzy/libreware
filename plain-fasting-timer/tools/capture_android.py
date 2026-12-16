@@ -7,13 +7,16 @@ Needs a phone or emulator (Android 13+) on adb and the debug build installed:
 The debug build (package com.libreware.plainfastingtimer.debug) installs next to the Play
 build, so real fasts are never touched. It seeds a demo history and a running fast.
 
-Writes store/android/raw[-<lang>]/raw-{timer,plan,history,timer-dark}.png, and raw-weight.png for en-US.
+Writes store/android/raw[-<lang>]/raw-{timer,plan,history,weight,settings,timer-dark}.png.
+It opens the app once per language and taps through every screen, which takes a few seconds each.
+--shard 2/4 captures every fourth language, so several emulators can share the work.
 """
 import argparse
 import html
 import json
 import os
 import re
+import struct
 import shutil
 import subprocess
 import sys
@@ -93,36 +96,40 @@ def demo_weights(now):
     return json.dumps(rows)
 
 
-def push_file(local, remote_rel):
-    adb("push", local, "/data/local/tmp/pft-seed")
-    sh(f"run-as {PKG} sh -c 'mkdir -p $(dirname {remote_rel}) && cat /data/local/tmp/pft-seed > {remote_rel}'")
-    sh("rm /data/local/tmp/pft-seed")
+SETTINGS_XML = """<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<map>
+    <int name="goal_minutes" value="960" />
+    <boolean name="notify_goal" value="true" />
+    <boolean name="show_ongoing" value="true" />
+    <boolean name="reminder_on" value="true" />
+    <int name="reminder_minute" value="1140" />
+    <int name="reminder_days" value="127" />
+</map>
+"""
+
+APP_XML = """<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<map>
+    <boolean name="asked_notifications" value="true" />
+</map>
+"""
 
 
 def seed(tmp):
     sh(f"am force-stop {PKG}")
     now = int(sh("date +%s").strip()) * 1000
-    path = os.path.join(tmp, "fasts.json")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(demo_fasts(now))
-    push_file(path, "files/fasts.json")
-    weights = os.path.join(tmp, "weights.json")
-    with open(weights, "w", encoding="utf-8") as f:
-        f.write(demo_weights(now))
-    push_file(weights, "files/weights.json")
-    prefs = os.path.join(tmp, "prefs.xml")
-    with open(prefs, "w", encoding="utf-8") as f:
-        f.write('<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n'
-                '    <int name="goal_minutes" value="960" />\n'
-                '    <boolean name="notify_goal" value="true" />\n'
-                '    <boolean name="show_ongoing" value="true" />\n</map>\n')
-    push_file(prefs, "shared_prefs/settings.xml")
-    app = os.path.join(tmp, "app.xml")
-    with open(app, "w", encoding="utf-8") as f:
-        f.write('<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n'
-                '    <boolean name="asked_notifications" value="true" />\n</map>\n')
-    push_file(app, "shared_prefs/app.xml")
-    sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
+    files = {"fasts.json": demo_fasts(now), "weights.json": demo_weights(now), "settings.xml": SETTINGS_XML, "app.xml": APP_XML}
+    src = os.path.join(tmp, "pft-seed")
+    os.makedirs(src, exist_ok=True)
+    for name, body in files.items():
+        with open(os.path.join(src, name), "w", encoding="utf-8") as f:
+            f.write(body)
+    adb("push", src, "/data/local/tmp/")
+    sh(f"run-as {PKG} sh -c 'mkdir -p files shared_prefs"
+       " && cat /data/local/tmp/pft-seed/fasts.json > files/fasts.json"
+       " && cat /data/local/tmp/pft-seed/weights.json > files/weights.json"
+       " && cat /data/local/tmp/pft-seed/settings.xml > shared_prefs/settings.xml"
+       " && cat /data/local/tmp/pft-seed/app.xml > shared_prefs/app.xml'")
+    sh(f"rm -r /data/local/tmp/pft-seed; pm grant {PKG} android.permission.POST_NOTIFICATIONS")
 
 
 def focus():
@@ -144,22 +151,31 @@ def ui_nodes():
     for _ in range(4):
         out = sh("uiautomator dump /sdcard/pft-ui.xml >/dev/null 2>&1; cat /sdcard/pft-ui.xml")
         if "<hierarchy" in out:
-            return [(html.unescape(t), tuple(map(int, b)))
-                    for t, *b in re.findall(r'text="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', out) if t]
-        time.sleep(1)
+            nodes = []
+            for attrs in re.findall(r"<node ([^>]*)>", out):
+                a = dict(re.findall(r'([\w-]+)="([^"]*)"', attrs))
+                label = html.unescape(a.get("text") or a.get("content-desc") or "")
+                bounds = re.findall(r"\d+", a.get("bounds", ""))
+                if label and len(bounds) == 4:
+                    nodes.append((label, tuple(map(int, bounds))))
+            return nodes
+        time.sleep(0.5)
     sys.exit("uiautomator dump failed")
 
 
-def tap_text(play, label):
-    nodes = ui_nodes()
+def find(play, nodes, label):
     exact = [b for t, b in nodes if t == label]
     loose = [b for t, b in nodes if label in t]
     for b in exact[:1] or loose[:1]:
-        sh(f"input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}")
-        return
+        return b
     for n in nodes:
         print("   ", n)
     sys.exit(f"{play}: '{label}' not on screen")
+
+
+def tap(b, settle=0.8):
+    sh(f"input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}")
+    time.sleep(settle)
 
 
 def screencap(out):
@@ -176,16 +192,30 @@ def demo_status_bar():
         sh(f"am broadcast -a com.android.systemui.demo -e command {cmd} {' '.join(rest)}")
 
 
+def is_dark():
+    raw = adb("exec-out", "screencap", binary=True)
+    w, h = struct.unpack_from("<II", raw)
+    header = len(raw) - w * h * 4
+    total = n = 0
+    for y in range(h // 4, h * 3 // 4, h // 20):
+        for x in range(0, w, w // 10):
+            i = header + (y * w + x) * 4
+            total += raw[i] + raw[i + 1] + raw[i + 2]
+            n += 3
+    return total / n < 90
+
+
 def open_app(play, lang):
     label = text(lang, "tab_history")
     for _ in range(3):
         adb("shell", "am", "start", "-W", "-n", ACTIVITY)
-        for _ in range(20):
-            time.sleep(1)
+        for _ in range(15):
             dismiss_system_dialog()
-            if "MainActivity" in focus() and any(label in t for t, _ in ui_nodes()):
-                time.sleep(1)
-                return
+            if "MainActivity" in focus():
+                nodes = ui_nodes()
+                if any(label in t for t, _ in nodes):
+                    return nodes
+            time.sleep(0.5)
         print(f"{play}: app not in front ({focus()}), launching again", flush=True)
     print(sh("logcat -d -b crash | tail -n 60"), flush=True)
     print(sh("logcat -d | grep -E 'AndroidRuntime|ActivityTaskManager|plainfastingtimer|FATAL' | tail -n 120"), flush=True)
@@ -197,52 +227,67 @@ def capture(play, tmp):
     locale, h24, lang = LANGS[play]
     out_dir = os.path.join(ROOT, "store", "android", "raw" if play == "en-US" else f"raw-{play}")
     os.makedirs(out_dir, exist_ok=True)
-    print(f"== {play}")
+    started = time.time()
 
     seed(tmp)
     sh(f"cmd locale set-app-locales {PKG} --locales {locale}")
     sh(f"settings put system time_12_24 {24 if h24 else 12}")
     sh("cmd uimode night no")
-    open_app(play, lang)
+    nodes = open_app(play, lang)
+    tabs = {k: find(play, nodes, text(lang, k)) for k in ("tab_timer", "tab_history", "tab_weight")}
+    gear = find(play, nodes, text(lang, "settings"))
+    time.sleep(0.5)
     screencap(os.path.join(out_dir, "raw-timer.png"))
 
-    tap_text(play, text(lang, "goal"))
-    time.sleep(1.5)
+    tap(find(play, nodes, text(lang, "goal")))
     screencap(os.path.join(out_dir, "raw-plan.png"))
     sh("input keyevent 4")
-    time.sleep(1)
+    time.sleep(0.5)
 
-    tap_text(play, text(lang, "tab_history"))
-    time.sleep(1.5)
+    tap(tabs["tab_history"])
     screencap(os.path.join(out_dir, "raw-history.png"))
 
-    if play == "en-US":
-        tap_text(play, text(lang, "tab_weight"))
-        time.sleep(1.5)
-        if any(t == text(lang, "no_weights") for t, _ in ui_nodes()):
-            sys.exit(f"{play}: the seeded weights did not load")
-        screencap(os.path.join(out_dir, "raw-weight.png"))
+    tap(tabs["tab_weight"])
+    if play == "en-US" and any(t == text(lang, "no_weights") for t, _ in ui_nodes()):
+        sys.exit(f"{play}: the seeded weights did not load")
+    screencap(os.path.join(out_dir, "raw-weight.png"))
 
-    sh(f"am force-stop {PKG}")
+    tap(gear)
+    if play == "en-US" and not any(t == text(lang, "remind_time") for t, _ in ui_nodes()):
+        sys.exit(f"{play}: the reminder settings are not showing")
+    screencap(os.path.join(out_dir, "raw-settings.png"))
+    sh("input keyevent 4")
+    time.sleep(0.5)
+
+    tap(tabs["tab_timer"], settle=0.3)
     sh("cmd uimode night yes")
-    time.sleep(1)
-    open_app(play, lang)
+    for _ in range(10):
+        time.sleep(0.5)
+        if is_dark():
+            break
+    else:
+        sys.exit(f"{play}: the app did not switch to the dark theme")
+    time.sleep(0.5)
     screencap(os.path.join(out_dir, "raw-timer-dark.png"))
     sh(f"am force-stop {PKG}")
     sh("cmd uimode night no")
+    print(f"== {play} in {time.time() - started:.1f}s", flush=True)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lang", action="append")
+    ap.add_argument("--shard", default="1/1", help="i/n: capture every n-th language, starting at the i-th")
     args = ap.parse_args()
+    i, n = map(int, args.shard.split("/"))
+    langs = (args.lang or list(LANGS))[i - 1::n]
     if PKG not in adb("shell", "pm", "list", "packages", PKG):
         sys.exit(f"Install the debug build first ({PKG}).")
     old_24 = sh("settings get system time_12_24").strip()
     demo_status_bar()
     try:
         with tempfile.TemporaryDirectory() as tmp:
-            for play in args.lang or LANGS:
+            for play in langs:
                 capture(play, tmp)
     finally:
         sh(f"am force-stop {PKG}")

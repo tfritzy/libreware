@@ -9,7 +9,7 @@ Usage:
                                                   # (English in store/android/screenshots,
                                                   #  others in store/android/screenshots-<lang>)
     python tools/store_graphics.py --ios DIR      # App Store set, using iOS screenshots in DIR
-                                                  # (timer.png, plan.png, history.png, timer-dark.png)
+                                                  # (timer.png, plan.png, history.png, weight.png, settings.png, timer-dark.png)
 """
 import argparse
 import base64
@@ -18,6 +18,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from store_copy import COPY  # noqa: E402
@@ -127,7 +128,7 @@ SCRIPT_FONT = {"ja-JP": "Noto Sans JP", "ko-KR": "Noto Sans KR", "zh-CN": "Noto 
                "hi-IN": "Noto Sans Devanagari"}
 # Loose tracking and taller lines for scripts that don't suit tight Latin display type.
 WIDE = set(SCRIPT_FONT)
-SHOTS = ["timer", "plan", "history", "timer-dark"]
+SHOTS = ["timer", "plan", "history", "weight", "settings", "timer-dark"]
 
 
 def page(body_style, inner):
@@ -182,7 +183,21 @@ def frames(shots):
             </div>
             {phone(shots['history'], 740, 700)}""")),
 
-        ("04-nothing-to-unlock", page(f"background:{PAPER};color:{INK}", f"""
+        ("04-weight", page(f"background:#E9EEEC;color:{INK}", f"""
+            <div class="copy">
+              <h1>{c["weight_h1"]}</h1>
+              <div class="sub" style="color:{MUTED}">{c["weight_sub"]}</div>
+            </div>
+            {phone(shots['weight'], 740, 700)}""")),
+
+        ("05-reminders", page(f"background:{PAPER};color:{INK}", f"""
+            <div class="copy">
+              <h1>{c["remind_h1"]}</h1>
+              <div class="sub" style="color:{MUTED}">{c["remind_sub"]}</div>
+            </div>
+            {phone(shots['settings'], 740, 700)}""")),
+
+        ("06-nothing-to-unlock", page(f"background:{PAPER};color:{INK}", f"""
             <div class="center">
               <div class="kicker" style="color:{ACCENT};opacity:1">{c["kicker_all"]}</div>
               <h1 style="font-size:calc(120*var(--u))">{c["unlock_h1"]}</h1>
@@ -191,7 +206,7 @@ def frames(shots):
             </div>
             {brand()}""")),
 
-        ("05-open-source", page(f"background:{NIGHT};color:#fff", f"""
+        ("07-open-source", page(f"background:{NIGHT};color:#fff", f"""
             <div class="center">
               <img src="{data_uri(ICON)}" style="width:calc(200*var(--u));border-radius:calc(46*var(--u));display:block">
               <h1 style="font-size:calc(116*var(--u));margin-top:calc(90*var(--u))">{c["oss"][0]}<span style="color:#63CBB6">{c["oss"][1]}</span></h1>
@@ -226,54 +241,53 @@ def find_browser():
     sys.exit("Need Edge or Chrome to render the graphics.")
 
 
-def render(browser, html, out, w, h, tmp):
-    src = os.path.join(tmp, os.path.basename(out) + ".html")
+def render(browser, html, out, w, h, src):
     with open(src, "w", encoding="utf-8") as f:
         f.write(html)
     subprocess.run([
         browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
         f"--window-size={w},{h}", "--virtual-time-budget=6000", f"--screenshot={out}",
-        "file:///" + src.replace("\\", "/"),
+        f"--user-data-dir={src}.profile", "file:///" + src.replace("\\", "/"),
     ], check=True, capture_output=True)
-    print("wrote", os.path.relpath(out, ROOT))
+    print("wrote", os.path.relpath(out, ROOT), flush=True)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ios", help="directory with iOS screenshots (timer.png, plan.png, history.png, timer-dark.png)")
+    ap.add_argument("--ios", help="directory with iOS screenshots (timer.png, plan.png, history.png, weight.png, settings.png, timer-dark.png)")
     ap.add_argument("--lang", action="append", help="only these languages (default: all in store_copy.py)")
+    ap.add_argument("--jobs", type=int, default=os.cpu_count() or 4, help="pages to render at once")
     args = ap.parse_args()
-    for lang in args.lang or COPY:
-        build(lang, args)
+    browser = find_browser()
+    pages = [p for lang in args.lang or COPY for p in build(lang, args)]
+    with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(args.jobs) as pool:
+        for f in [pool.submit(render, browser, html, out, w, h, os.path.join(tmp, f"{i}.html"))
+                  for i, (html, out, w, h) in enumerate(pages)]:
+            f.result()
 
 
 def build(lang, args):
-    global LANG
+    global LANG, DRAW_STATUS_BAR
     LANG = lang
     suffix = "" if lang == "en-US" else f"-{lang}"
-    browser = find_browser()
-
-    with tempfile.TemporaryDirectory() as tmp:
-        if args.ios:
-            global DRAW_STATUS_BAR
-            DRAW_STATUS_BAR = False
-            shots = {k: os.path.join(args.ios, f"{k}.png") for k in SHOTS}
-            out_dir = os.path.join(ROOT, "store", "ios", "screenshots-6.9in" + suffix)
-            size = (1320, 2868)
-        else:
-            # Phone captures in this language when tools/capture_android.py has made them.
-            raw = os.path.join(ROOT, "store", "android", "raw" + suffix)
-            if not os.path.isdir(raw):
-                raw = os.path.join(ROOT, "store", "android", "raw")
-            shots = {k: os.path.join(raw, f"raw-{k}.png") for k in SHOTS}
-            out_dir = os.path.join(ROOT, "store", "android", "screenshots" + suffix)
-            size = (1080, 1920)
-        os.makedirs(out_dir, exist_ok=True)
-        for name, html in frames(shots):
-            render(browser, html, os.path.join(out_dir, name + ".png"), *size, tmp)
-        if not args.ios:
-            render(browser, feature_graphic(shots),
-                   os.path.join(ROOT, "store", "android", f"feature-graphic-1024x500{suffix}.png"), 1024, 500, tmp)
+    if args.ios:
+        DRAW_STATUS_BAR = False
+        shots = {k: os.path.join(args.ios, f"{k}.png") for k in SHOTS}
+        out_dir = os.path.join(ROOT, "store", "ios", "screenshots-6.9in" + suffix)
+        size = (1320, 2868)
+    else:
+        # Phone captures in this language when tools/capture_android.py has made them.
+        raw = os.path.join(ROOT, "store", "android", "raw" + suffix)
+        if not os.path.isdir(raw):
+            raw = os.path.join(ROOT, "store", "android", "raw")
+        shots = {k: os.path.join(raw, f"raw-{k}.png") for k in SHOTS}
+        out_dir = os.path.join(ROOT, "store", "android", "screenshots" + suffix)
+        size = (1080, 1920)
+    os.makedirs(out_dir, exist_ok=True)
+    pages = [(html, os.path.join(out_dir, name + ".png"), *size) for name, html in frames(shots)]
+    if not args.ios:
+        pages.append((feature_graphic(shots), os.path.join(ROOT, "store", "android", f"feature-graphic-1024x500{suffix}.png"), 1024, 500))
+    return pages
 
 
 if __name__ == "__main__":

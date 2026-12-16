@@ -116,5 +116,5 @@ python tools/store_graphics.py --ios <dir>   # App Store 6.9" screenshots from i
 ```
 
 CI (`.github/workflows/plain-fasting-timer.yml`) builds and tests both apps on every push. A push whose
-commit message contains `[capture]` also runs the emulator capture and commits the regenerated store
-graphics back to the branch.
+commit message contains `[capture]` also captures every language on four emulators at once, renders
+the store graphics and commits them back to the branch.

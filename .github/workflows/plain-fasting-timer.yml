@@ -72,11 +72,6 @@ jobs:
             plain-fasting-timer/android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: ignore
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: app-debug
-          path: plain-fasting-timer/android/app/build/outputs/apk/debug/app-debug.apk
-
   ui-tests:
     needs: android
     runs-on: ubuntu-latest
@@ -150,13 +145,37 @@ jobs:
             plain-fasting-timer/android/app/build/outputs/androidTest-results
           if-no-files-found: ignore
 
-  store-graphics:
+  apk:
     if: github.event_name == 'push' && contains(github.event.head_commit.message, '[capture]')
-    needs: android
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    permissions:
-      contents: write
+    defaults:
+      run:
+        working-directory: plain-fasting-timer/android
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Debug build
+        run: sh ./gradlew --no-daemon assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capture-apk
+          path: plain-fasting-timer/android/app/build/outputs/apk/debug/app-debug.apk
+
+  capture:
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        shard: [1, 2, 3, 4]
     defaults:
       run:
         working-directory: plain-fasting-timer
@@ -176,7 +195,7 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
-          name: app-debug
+          name: capture-apk
           path: plain-fasting-timer/android/app/build/outputs/apk/debug
 
       - name: Cache the emulator system image
@@ -196,8 +215,31 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           working-directory: plain-fasting-timer
           script: |
+            rm -rf store/android/raw*
             adb install -r android/app/build/outputs/apk/debug/app-debug.apk
-            python3 tools/capture_android.py
+            python3 tools/capture_android.py --shard ${{ matrix.shard }}/4
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw-shard-${{ matrix.shard }}
+          path: plain-fasting-timer/store/android/raw*
+
+  store-graphics:
+    needs: capture
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: plain-fasting-timer
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw-shard-*
+          merge-multiple: true
+          path: plain-fasting-timer/store/android
 
       - name: Render store graphics
         run: |
