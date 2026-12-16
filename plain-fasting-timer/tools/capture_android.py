@@ -7,7 +7,7 @@ Needs a phone or emulator (Android 13+) on adb and the debug build installed:
 The debug build (package com.libreware.plainfastingtimer.debug) installs next to the Play
 build, so real fasts are never touched. It seeds a demo history and a running fast.
 
-Writes store/android/raw[-<lang>]/raw-{timer,plan,history,timer-dark}.png.
+Writes store/android/raw[-<lang>]/raw-{timer,plan,history,timer-dark}.png, and raw-weight.png for en-US.
 """
 import argparse
 import html
@@ -76,14 +76,20 @@ def text(lang, key):
 
 
 def demo_fasts(now):
-    lengths = [(16, 31), (20, 15), (16, 5), (18, 2), (16, 40), (14, 20), (17, 5), (16, 12)]
-    goals = [16, 20, 16, 18, 16, 16, 16, 16]
+    lengths = [(15, 31), (20, 15), (16, 5), (18, 2), (16, 40), (14, 20), (17, 5), (16, 12)]
+    goals = [16, 20, 16, 18, 16, 14, 16, 16]
     offsets = [-35, 10, -20, 0, 25, -10, 15, -5]
     active_start = now - (12 * HOUR + 47 * MIN)
     rows = [dict(id="active", start=active_start, goalMinutes=16 * 60)]
     for i, ((h, m), goal, off) in enumerate(zip(lengths, goals, offsets)):
         start = active_start - (len(lengths) - i) * DAY + off * MIN
         rows.append(dict(id=f"d{i}", start=start, end=start + h * HOUR + m * MIN, goalMinutes=goal * 60))
+    return json.dumps(rows)
+
+
+def demo_weights(now):
+    kgs = [84.2, 83.9, 84.0, 83.4, 83.1, 83.3, 82.6, 82.4, 82.0, 81.7, 81.9, 81.3]
+    rows = [dict(id=f"w{i}", time=now - (len(kgs) - 1 - i) * 6 * DAY - 2 * HOUR, kg=kg) for i, kg in enumerate(kgs)]
     return json.dumps(rows)
 
 
@@ -100,6 +106,10 @@ def seed(tmp):
     with open(path, "w", encoding="utf-8") as f:
         f.write(demo_fasts(now))
     push_file(path, "files/fasts.json")
+    weights = os.path.join(tmp, "weights.json")
+    with open(weights, "w", encoding="utf-8") as f:
+        f.write(demo_weights(now))
+    push_file(weights, "files/weights.json")
     prefs = os.path.join(tmp, "prefs.xml")
     with open(prefs, "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map>\n'
@@ -192,6 +202,11 @@ def capture(play, tmp):
     tap_text(play, text(lang, "tab_history"))
     time.sleep(1.5)
     screencap(os.path.join(out_dir, "raw-history.png"))
+
+    if play == "en-US":
+        tap_text(play, text(lang, "tab_weight"))
+        time.sleep(1.5)
+        screencap(os.path.join(out_dir, "raw-weight.png"))
 
     sh(f"am force-stop {PKG}")
     sh("cmd uimode night yes")
