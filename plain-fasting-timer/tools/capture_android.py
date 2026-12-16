@@ -126,8 +126,18 @@ def seed(tmp):
 
 
 def focus():
-    m = re.search(r"mCurrentFocus=.*?(\S+)\}", sh("dumpsys window | grep mCurrentFocus"))
+    m = re.search(r"mCurrentFocus=Window\{\S+ \S+ (.*)\}", sh("dumpsys window | grep mCurrentFocus"))
     return m.group(1) if m else ""
+
+
+def dismiss_system_dialog():
+    if PKG in focus():
+        return
+    for t, b in ui_nodes():
+        if t in ("Wait", "Close app"):
+            sh(f"input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}")
+            time.sleep(1)
+            return
 
 
 def ui_nodes():
@@ -172,6 +182,7 @@ def open_app(play, lang):
         adb("shell", "am", "start", "-W", "-n", ACTIVITY)
         for _ in range(20):
             time.sleep(1)
+            dismiss_system_dialog()
             if "MainActivity" in focus() and any(label in t for t, _ in ui_nodes()):
                 time.sleep(1)
                 return
