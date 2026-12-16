@@ -93,7 +93,7 @@ fun SettingsScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp),
         ) {
-            SectionLabel(stringResource(R.string.fasting))
+            SectionLabel(stringResource(R.string.fasting_section))
             Group {
                 ValueRow(
                     title = stringResource(R.string.default_plan),

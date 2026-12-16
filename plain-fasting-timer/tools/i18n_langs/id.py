@@ -9,6 +9,7 @@ STRINGS = dict(
     back="Kembali",
     done="Selesai",
     fasting="Sedang puasa",
+    fasting_section="Puasa",
     not_fasting="Tidak puasa",
     since_last_fast="Sejak puasa terakhir",
     start_fast="Mulai puasa",

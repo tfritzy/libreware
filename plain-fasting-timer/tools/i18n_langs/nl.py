@@ -9,6 +9,7 @@ STRINGS = dict(
     back="Terug",
     done="Klaar",
     fasting="Aan het vasten",
+    fasting_section="Vasten",
     not_fasting="Niet aan het vasten",
     since_last_fast="Sinds laatste vasten",
     start_fast="Begin met vasten",

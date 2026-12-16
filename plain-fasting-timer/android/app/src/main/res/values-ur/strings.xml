@@ -8,6 +8,7 @@
     <string name="back">واپس</string>
     <string name="done">ہو گیا</string>
     <string name="fasting">روزہ جاری</string>
+    <string name="fasting_section">روزہ</string>
     <string name="not_fasting">روزہ نہیں</string>
     <string name="since_last_fast">پچھلے روزے کے بعد سے</string>
     <string name="start_fast">روزہ شروع کریں</string>

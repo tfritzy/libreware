@@ -8,6 +8,7 @@
     <string name="back">Indietro</string>
     <string name="done">Fine</string>
     <string name="fasting">Digiuno in corso</string>
+    <string name="fasting_section">Digiuno</string>
     <string name="not_fasting">Non a digiuno</string>
     <string name="since_last_fast">Dall\'ultimo digiuno</string>
     <string name="start_fast">Inizia il digiuno</string>

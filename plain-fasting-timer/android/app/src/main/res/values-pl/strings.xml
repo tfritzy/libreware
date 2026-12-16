@@ -8,6 +8,7 @@
     <string name="back">Wstecz</string>
     <string name="done">Gotowe</string>
     <string name="fasting">Post trwa</string>
+    <string name="fasting_section">Post</string>
     <string name="not_fasting">Bez postu</string>
     <string name="since_last_fast">Od ostatniego postu</string>
     <string name="start_fast">Rozpocznij post</string>

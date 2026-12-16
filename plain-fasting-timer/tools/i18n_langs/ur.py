@@ -9,6 +9,7 @@ STRINGS = dict(
     back="واپس",
     done="ہو گیا",
     fasting="روزہ جاری",
+    fasting_section="روزہ",
     not_fasting="روزہ نہیں",
     since_last_fast="پچھلے روزے کے بعد سے",
     start_fast="روزہ شروع کریں",

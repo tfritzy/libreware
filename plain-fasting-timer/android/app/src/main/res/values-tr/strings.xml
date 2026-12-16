@@ -8,6 +8,7 @@
     <string name="back">Geri</string>
     <string name="done">Bitti</string>
     <string name="fasting">Oruçtasın</string>
+    <string name="fasting_section">Oruç</string>
     <string name="not_fasting">Oruçta değilsin</string>
     <string name="since_last_fast">Son oruçtan beri</string>
     <string name="start_fast">Orucu başlat</string>

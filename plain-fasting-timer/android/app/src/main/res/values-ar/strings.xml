@@ -8,6 +8,7 @@
     <string name="back">رجوع</string>
     <string name="done">تم</string>
     <string name="fasting">صائم</string>
+    <string name="fasting_section">الصيام</string>
     <string name="not_fasting">غير صائم</string>
     <string name="since_last_fast">منذ آخر صيام</string>
     <string name="start_fast">بدء الصيام</string>

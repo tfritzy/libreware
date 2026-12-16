@@ -25,6 +25,7 @@ STRINGS = dict(
     back="Back",
     done="Done",
     fasting="Fasting",
+    fasting_section="Fasting",
     not_fasting="Not fasting",
     since_last_fast="Since last fast",
     start_fast="Start fast",

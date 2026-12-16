@@ -8,6 +8,7 @@
     <string name="back">Назад</string>
     <string name="done">Готово</string>
     <string name="fasting">Голодание</string>
+    <string name="fasting_section">Голодание</string>
     <string name="not_fasting">Нет голодания</string>
     <string name="since_last_fast">С последнего голодания</string>
     <string name="start_fast">Начать голодание</string>

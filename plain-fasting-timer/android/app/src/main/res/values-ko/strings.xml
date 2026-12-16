@@ -8,6 +8,7 @@
     <string name="back">뒤로</string>
     <string name="done">완료</string>
     <string name="fasting">단식 중</string>
+    <string name="fasting_section">단식</string>
     <string name="not_fasting">단식 중 아님</string>
     <string name="since_last_fast">지난 단식 이후</string>
     <string name="start_fast">단식 시작</string>

@@ -9,6 +9,7 @@ STRINGS = dict(
     back="ফিরে যান",
     done="হয়ে গেছে",
     fasting="উপবাস চলছে",
+    fasting_section="উপবাস",
     not_fasting="উপবাস নেই",
     since_last_fast="শেষ উপবাসের পর থেকে",
     start_fast="উপবাস শুরু করুন",

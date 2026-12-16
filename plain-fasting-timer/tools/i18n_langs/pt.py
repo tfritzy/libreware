@@ -9,6 +9,7 @@ STRINGS = dict(
     back="Voltar",
     done="Concluir",
     fasting="Em jejum",
+    fasting_section="Jejum",
     not_fasting="Sem jejum",
     since_last_fast="Desde o último jejum",
     start_fast="Iniciar jejum",

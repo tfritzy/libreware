@@ -8,6 +8,7 @@
     <string name="back">Retour</string>
     <string name="done">OK</string>
     <string name="fasting">Jeûne en cours</string>
+    <string name="fasting_section">Jeûne</string>
     <string name="not_fasting">Pas de jeûne</string>
     <string name="since_last_fast">Depuis le dernier jeûne</string>
     <string name="start_fast">Commencer le jeûne</string>

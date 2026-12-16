@@ -8,6 +8,7 @@
     <string name="back">Voltar</string>
     <string name="done">Concluir</string>
     <string name="fasting">Em jejum</string>
+    <string name="fasting_section">Jejum</string>
     <string name="not_fasting">Sem jejum</string>
     <string name="since_last_fast">Desde o último jejum</string>
     <string name="start_fast">Iniciar jejum</string>

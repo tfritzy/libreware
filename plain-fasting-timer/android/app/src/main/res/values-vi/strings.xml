@@ -8,6 +8,7 @@
     <string name="back">Quay lại</string>
     <string name="done">Xong</string>
     <string name="fasting">Đang nhịn ăn</string>
+    <string name="fasting_section">Nhịn ăn</string>
     <string name="not_fasting">Không nhịn ăn</string>
     <string name="since_last_fast">Kể từ lần nhịn ăn trước</string>
     <string name="start_fast">Bắt đầu nhịn ăn</string>

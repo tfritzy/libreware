@@ -8,6 +8,7 @@
     <string name="back">กลับ</string>
     <string name="done">เสร็จ</string>
     <string name="fasting">กำลังอดอาหาร</string>
+    <string name="fasting_section">การอดอาหาร</string>
     <string name="not_fasting">ไม่ได้อดอาหาร</string>
     <string name="since_last_fast">นับจากการอดอาหารครั้งล่าสุด</string>
     <string name="start_fast">เริ่มอดอาหาร</string>

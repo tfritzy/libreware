@@ -8,6 +8,7 @@
     <string name="back">Zurück</string>
     <string name="done">Fertig</string>
     <string name="fasting">Fasten läuft</string>
+    <string name="fasting_section">Fasten</string>
     <string name="not_fasting">Kein Fasten</string>
     <string name="since_last_fast">Seit dem letzten Fasten</string>
     <string name="start_fast">Fasten starten</string>

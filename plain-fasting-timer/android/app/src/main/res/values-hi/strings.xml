@@ -8,6 +8,7 @@
     <string name="back">वापस</string>
     <string name="done">हो गया</string>
     <string name="fasting">उपवास जारी</string>
+    <string name="fasting_section">उपवास</string>
     <string name="not_fasting">उपवास नहीं</string>
     <string name="since_last_fast">पिछले उपवास के बाद से</string>
     <string name="start_fast">उपवास शुरू करें</string>

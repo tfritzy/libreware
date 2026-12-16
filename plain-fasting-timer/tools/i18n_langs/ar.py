@@ -9,6 +9,7 @@ STRINGS = dict(
     back="رجوع",
     done="تم",
     fasting="صائم",
+    fasting_section="الصيام",
     not_fasting="غير صائم",
     since_last_fast="منذ آخر صيام",
     start_fast="بدء الصيام",

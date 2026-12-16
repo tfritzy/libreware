@@ -9,6 +9,7 @@ STRINGS = dict(
     back="Geri",
     done="Bitti",
     fasting="Oruçtasın",
+    fasting_section="Oruç",
     not_fasting="Oruçta değilsin",
     since_last_fast="Son oruçtan beri",
     start_fast="Orucu başlat",

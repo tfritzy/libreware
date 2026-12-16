@@ -9,6 +9,7 @@ STRINGS = dict(
     back="Quay lại",
     done="Xong",
     fasting="Đang nhịn ăn",
+    fasting_section="Nhịn ăn",
     not_fasting="Không nhịn ăn",
     since_last_fast="Kể từ lần nhịn ăn trước",
     start_fast="Bắt đầu nhịn ăn",

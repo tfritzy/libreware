@@ -9,6 +9,7 @@ STRINGS = dict(
     back="กลับ",
     done="เสร็จ",
     fasting="กำลังอดอาหาร",
+    fasting_section="การอดอาหาร",
     not_fasting="ไม่ได้อดอาหาร",
     since_last_fast="นับจากการอดอาหารครั้งล่าสุด",
     start_fast="เริ่มอดอาหาร",

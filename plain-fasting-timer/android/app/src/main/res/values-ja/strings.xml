@@ -8,6 +8,7 @@
     <string name="back">戻る</string>
     <string name="done">完了</string>
     <string name="fasting">断食中</string>
+    <string name="fasting_section">断食</string>
     <string name="not_fasting">断食していません</string>
     <string name="since_last_fast">前回の断食から</string>
     <string name="start_fast">断食を開始</string>

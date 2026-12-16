@@ -8,6 +8,7 @@
     <string name="back">Atrás</string>
     <string name="done">Listo</string>
     <string name="fasting">En ayuno</string>
+    <string name="fasting_section">Ayuno</string>
     <string name="not_fasting">Sin ayunar</string>
     <string name="since_last_fast">Desde el último ayuno</string>
     <string name="start_fast">Empezar ayuno</string>

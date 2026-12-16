@@ -9,6 +9,7 @@
     <string name="back">Back</string>
     <string name="done">Done</string>
     <string name="fasting">Fasting</string>
+    <string name="fasting_section">Fasting</string>
     <string name="not_fasting">Not fasting</string>
     <string name="since_last_fast">Since last fast</string>
     <string name="start_fast">Start fast</string>

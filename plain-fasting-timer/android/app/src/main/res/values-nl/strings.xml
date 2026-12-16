@@ -8,6 +8,7 @@
     <string name="back">Terug</string>
     <string name="done">Klaar</string>
     <string name="fasting">Aan het vasten</string>
+    <string name="fasting_section">Vasten</string>
     <string name="not_fasting">Niet aan het vasten</string>
     <string name="since_last_fast">Sinds laatste vasten</string>
     <string name="start_fast">Begin met vasten</string>

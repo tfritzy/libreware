@@ -8,6 +8,7 @@
     <string name="back">返回</string>
     <string name="done">完成</string>
     <string name="fasting">断食中</string>
+    <string name="fasting_section">断食</string>
     <string name="not_fasting">未断食</string>
     <string name="since_last_fast">距上次断食</string>
     <string name="start_fast">开始断食</string>

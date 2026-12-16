@@ -8,6 +8,7 @@
     <string name="back">Kembali</string>
     <string name="done">Selesai</string>
     <string name="fasting">Sedang puasa</string>
+    <string name="fasting_section">Puasa</string>
     <string name="not_fasting">Tidak puasa</string>
     <string name="since_last_fast">Sejak puasa terakhir</string>
     <string name="start_fast">Mulai puasa</string>
