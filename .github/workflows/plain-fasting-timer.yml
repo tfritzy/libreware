@@ -95,6 +95,12 @@ jobs:
         working-directory: plain-fasting-timer/android
         run: sh ./gradlew --no-daemon assembleDebug
 
+      - name: Cache the emulator system image
+        uses: actions/cache@v4
+        with:
+          path: /usr/local/lib/android/sdk/system-images/android-35/google_apis/x86_64
+          key: system-image-android-35-google_apis-x86_64
+
       - name: Capture screens on the emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
