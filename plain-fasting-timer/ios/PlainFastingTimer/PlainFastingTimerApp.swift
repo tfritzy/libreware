@@ -3,8 +3,23 @@ import UserNotifications
 
 @MainActor
 final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
-    let store = FastStore()
-    let weights = WeightStore()
+    let store: FastStore
+    let weights: WeightStore
+
+    override init() {
+        if ProcessInfo.processInfo.arguments.contains("-resetForUITests") {
+            let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            for name in ["fasts.json", "weights.json"] {
+                try? FileManager.default.removeItem(at: dir.appendingPathComponent(name))
+            }
+            if let id = Bundle.main.bundleIdentifier {
+                UserDefaults.standard.removePersistentDomain(forName: id)
+            }
+        }
+        store = FastStore()
+        weights = WeightStore()
+        super.init()
+    }
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         UNUserNotificationCenter.current().delegate = self

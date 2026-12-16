@@ -55,6 +55,19 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.libreware.plainfastingtimer.tests
         GENERATE_INFOPLIST_FILE: YES
 
+  PlainFastingTimerUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - PlainFastingTimerUITests
+    dependencies:
+      - target: PlainFastingTimer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.libreware.plainfastingtimer.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: PlainFastingTimer
+
 schemes:
   PlainFastingTimer:
     build:
@@ -63,3 +76,4 @@ schemes:
     test:
       targets:
         - PlainFastingTimerTests
+        - PlainFastingTimerUITests

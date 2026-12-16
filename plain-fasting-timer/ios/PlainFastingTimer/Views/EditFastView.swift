@@ -41,6 +41,7 @@ struct EditFastView: View {
             Section("note") {
                 TextField("note_hint", text: $draft.note, axis: .vertical)
                     .lineLimit(2...6)
+                    .accessibilityIdentifier("note_field")
             }
 
             if !isNew {
