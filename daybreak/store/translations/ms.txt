@@ -1,21 +1,25 @@
-Daybreak: Fasting Timer
-Pemasa puasa berselang. Tiada iklan, tiada langganan, semua pelan percuma.
+Daybreak: Puasa Berselang
+Pemasa dan penjejak puasa 16:8, OMAD dan lain-lain. Tanpa iklan dan langganan.
 
-Pemasa puasa berselang dengan semua pelan, statistik dan tetapan percuma.
+Daybreak ialah pemasa dan penjejak puasa berselang dengan semua ciri disertakan. Pilih pelan seperti 16:8, 18:6, 20:4 atau OMAD, mulakan puasa, dan terima pemberitahuan apabila anda mencapai sasaran.
 
-Tiada iklan, tiada langganan, tiada versi Pro dan tiada akaun. Mulakan puasa, lihat sudah berapa lama, dan terima pemberitahuan apabila anda mencapai sasaran.
+Tiada iklan, tiada langganan dan tiada akaun. Tiada apa-apa yang dikunci dalam apl ini.
 
-APA YANG DILAKUKAN
+MASA PUASA ANDA
 • Mengira puasa anda hingga ke saat, dengan gelang yang penuh apabila anda menghampiri sasaran
-• Semua pelan disertakan: 12:12, 14:10, 16:8, 18:6, 20:4, 23:1, 24, 36, 48 dan 72 jam, atau apa-apa tempoh dari 1 hingga 120 jam
-• Memberitahu apabila anda mencapai sasaran, dan boleh menunjukkan pemasa dalam pemberitahuan semasa berpuasa
+• Semua pelan disertakan: 12:12, 14:10, 16:8, 18:6, 20:4, OMAD (23:1), 24, 36, 48 dan 72 jam, atau apa-apa tempoh dari 1 hingga 120 jam
 • Tukar masa mula atau sasaran puasa yang sedang berjalan
+• Memberitahu apabila anda mencapai sasaran, dan boleh menunjukkan pemasa dalam pemberitahuan semasa berpuasa
+• Tema cerah dan gelap
+
+KEKAL KONSISTEN
 • Mengingatkan anda untuk mula berpuasa pada masa dan hari yang anda pilih
 • Menyimpan seluruh sejarah: setiap puasa, hari berturut-turut, purata 7 terakhir, puasa paling lama dan bilangan sasaran dicapai
+
+LIHAT KEMAJUAN ANDA
 • Tambah nota pada mana-mana puasa, tambah puasa yang terlupa direkod, dan edit atau padam mana-mana puasa
 • Log berat badan ringkas dengan carta 90 hari, dalam kilogram atau paun
 • Eksport dan import puasa dan log berat sebagai fail CSV
-• Tema cerah dan gelap
 
 APA YANG TIDAK DILAKUKAN
 • Menunjukkan iklan

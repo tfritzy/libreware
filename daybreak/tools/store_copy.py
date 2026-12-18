@@ -8,7 +8,6 @@ import pathlib
 
 COPY = {
     "en-US": dict(
-        no_ads="No ads.<br>No Pro version.<br>No subscription.",
         hero_h1="Track every fast.<br>Nothing locked.",
         hero_tags=["No ads", "No subscription", "No account"],
         list_sub="An intermittent fasting timer with every feature included.",

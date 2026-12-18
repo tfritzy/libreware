@@ -41,28 +41,27 @@ Daybreak is an intermittent fasting timer and tracker with every feature include
 No ads, no subscription and no account. Nothing in the app is locked.
 
 TIME YOUR FAST
-• A large timer and a ring that fills as you get closer to your goal
-• Every plan: 12:12, 14:10, 16:8, 18:6, 20:4, OMAD (23:1), and 24, 36, 48 or 72 hour fasts
-• Or set any length from 1 to 120 hours
+• Times your fast to the second, with a ring that fills as you approach your goal
+• Every plan included: 12:12, 14:10, 16:8, 18:6, 20:4, OMAD (23:1), 24, 36, 48 and 72 hours, or any length from 1 to 120 hours
 • Change when a fast started, or its goal, while it's running
-• Keep the timer in your notifications while you fast
+• Notifies you when you reach your goal, and can show the timer in your notifications while you fast
 • Light and dark themes
 
 STAY ON TRACK
-• A reminder to start fasting, at the time and on the days you choose
-• A notification when you reach your goal
-• Your streak, your average over the last 7 fasts, your longest fast and how many goals you met
+• Reminds you to start fasting at the time and on the days you choose
+• Keeps your full history: every fast, your streak, your average over the last 7, your longest fast and how many goals you met
 
 SEE YOUR PROGRESS
-• Your full fasting history, with a note on any fast
-• Add a fast you forgot to log, and edit or delete any of them
-• A weight log with a 90-day chart, in kilograms or pounds
+• Add a note to any fast, add fasts you forgot to log, and edit or delete any of them
+• A simple weight log with a 90-day chart, in kilograms or pounds
 • Export and import your fasts and weight log as CSV files
 
-PRIVATE BY DESIGN
-• No sign-up
-• Your fasts and weight stay on your phone. Daybreak doesn't collect or share any data
-• It doesn't use the internet, and doesn't even ask for permission to
+WHAT IT DOESN'T DO
+• Show ads
+• Lock plans, history or stats behind a subscription
+• Ask you to sign up
+• Collect or share any data
+• Use the internet. It doesn't even ask for the permission
 
 WHY IT'S FREE
 Daybreak is made by Libreware, a small project that builds useful apps with no ads and no in-app purchases. The source code is public under the GPL-3.0 license at github.com/tfritzy/libreware.
@@ -92,26 +91,26 @@ Daybreak is an intermittent fasting timer and tracker with every feature include
 No ads, no subscription and no account. Nothing in the app is locked.
 
 TIME YOUR FAST
-• A large timer and a ring that fills as you get closer to your goal
-• Every plan: 12:12, 14:10, 16:8, 18:6, 20:4, OMAD (23:1), and 24, 36, 48 or 72 hour fasts
-• Or set any length from 1 to 120 hours
+• Times your fast to the second, with a ring that fills as you approach your goal
+• Every plan included: 12:12, 14:10, 16:8, 18:6, 20:4, OMAD (23:1), 24, 36, 48 and 72 hours, or any length from 1 to 120 hours
 • Change when a fast started, or its goal, while it's running
+• Notifies you when you reach your goal
 • Light and dark themes
 
 STAY ON TRACK
-• A reminder to start fasting, at the time and on the days you choose
-• A notification when you reach your goal
-• Your streak, your average over the last 7 fasts, your longest fast and how many goals you met
+• Reminds you to start fasting at the time and on the days you choose
+• Keeps your full history: every fast, your streak, your average over the last 7, your longest fast and how many goals you met
 
 SEE YOUR PROGRESS
-• Your full fasting history, with a note on any fast
-• Add a fast you forgot to log, and edit or delete any of them
-• A weight log with a 90-day chart, in kilograms or pounds
+• Add a note to any fast, add fasts you forgot to log, and edit or delete any of them
+• A simple weight log with a 90-day chart, in kilograms or pounds
 • Export and import your fasts and weight log as CSV files
 
-PRIVATE BY DESIGN
-• No sign-up
-• Your fasts and weight stay on your phone. Daybreak doesn't collect or share any data
+WHAT IT DOESN'T DO
+• Show ads
+• Lock plans, history or stats behind a subscription
+• Ask you to sign up
+• Collect or share any data
 
 WHY IT'S FREE
 Daybreak is made by Libreware, a small project that builds useful apps with no ads and no in-app purchases. The source code is public under the GPL-3.0 license at github.com/tfritzy/libreware.

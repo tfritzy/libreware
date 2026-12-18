@@ -1,21 +1,25 @@
-Daybreak: Fasting Timer
-Minuteur de jeûne intermittent. Sans pub ni abonnement, tous les programmes.
+Daybreak: Jeûne intermittent
+Minuteur et suivi de jeûne 16:8, OMAD et plus. Sans publicité ni abonnement.
 
-Un minuteur de jeûne intermittent dont chaque programme, statistique et réglage est gratuit.
+Daybreak est un minuteur et un outil de suivi du jeûne intermittent, avec toutes les fonctions incluses. Choisissez un programme comme 16:8, 18:6, 20:4 ou OMAD, lancez votre jeûne et recevez une notification quand vous atteignez votre objectif.
 
-Sans publicité, sans abonnement, sans version Pro et sans compte. Commencez un jeûne, voyez depuis combien de temps vous jeûnez et recevez une notification quand vous atteignez votre objectif.
+Pas de publicité, pas d'abonnement et pas de compte. Rien n'est verrouillé dans l'application.
 
-CE QU'IL FAIT
+CHRONOMÉTREZ VOTRE JEÛNE
 • Chronomètre votre jeûne à la seconde, avec un anneau qui se remplit à l'approche de l'objectif
-• Tous les programmes inclus : 12:12, 14:10, 16:8, 18:6, 20:4, 23:1, 24, 36, 48 et 72 heures, ou toute durée de 1 à 120 heures
-• Vous prévient quand vous atteignez l'objectif et peut afficher le minuteur dans les notifications pendant le jeûne
+• Tous les programmes inclus : 12:12, 14:10, 16:8, 18:6, 20:4, OMAD (23:1), 24, 36, 48 et 72 heures, ou toute durée de 1 à 120 heures
 • Modifiez le début ou l'objectif d'un jeûne en cours
+• Vous prévient quand vous atteignez l'objectif et peut afficher le minuteur dans les notifications pendant le jeûne
+• Thèmes clair et sombre
+
+GARDEZ LE CAP
 • Vous rappelle de commencer le jeûne à l'heure et les jours de votre choix
 • Garde tout votre historique : chaque jeûne, votre série, votre moyenne sur les 7 derniers, votre plus long jeûne et le nombre d'objectifs atteints
+
+SUIVEZ VOS PROGRÈS
 • Ajoutez une note à n'importe quel jeûne, ajoutez ceux que vous avez oublié de noter, modifiez-les ou supprimez-les
 • Un suivi du poids simple avec un graphique sur 90 jours, en kilogrammes ou en livres
 • Exportez et importez vos jeûnes et votre suivi du poids en fichiers CSV
-• Thèmes clair et sombre
 
 CE QU'IL NE FAIT PAS
 • Afficher de la publicité

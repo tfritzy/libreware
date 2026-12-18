@@ -1,21 +1,25 @@
-Daybreak: Fasting Timer
-Temporizador de ayuno intermitente. Sin anuncios ni suscripción, todo gratis.
+Daybreak: Ayuno intermitente
+Temporizador y registro de ayuno 16:8, OMAD y más. Sin anuncios ni suscripción.
 
-Un temporizador de ayuno intermitente con todos los planes, estadísticas y ajustes gratis.
+Daybreak es un temporizador y registro de ayuno intermitente con todas las funciones incluidas. Elige un plan como 16:8, 18:6, 20:4 u OMAD, empieza tu ayuno y recibe una notificación al alcanzar tu meta.
 
-Sin anuncios, sin suscripción, sin versión Pro y sin cuenta. Empieza un ayuno, mira cuánto llevas y recibe un aviso cuando alcances tu meta.
+Sin anuncios, sin suscripción y sin cuenta. Nada en la app está bloqueado.
 
-QUÉ HACE
+CRONOMETRA TU AYUNO
 • Cronometra tu ayuno al segundo, con un anillo que se llena a medida que te acercas a la meta
-• Todos los planes incluidos: 12:12, 14:10, 16:8, 18:6, 20:4, 23:1, 24, 36, 48 y 72 horas, o cualquier duración de 1 a 120 horas
-• Te avisa cuando alcanzas tu meta y puede mostrar el temporizador en las notificaciones mientras ayunas
+• Todos los planes incluidos: 12:12, 14:10, 16:8, 18:6, 20:4, OMAD (23:1), 24, 36, 48 y 72 horas, o cualquier duración de 1 a 120 horas
 • Cambia la hora de inicio o la meta de un ayuno en curso
+• Te avisa cuando alcanzas tu meta y puede mostrar el temporizador en las notificaciones mientras ayunas
+• Temas claro y oscuro
+
+MANTÉN EL RUMBO
 • Te recuerda empezar a ayunar a la hora y en los días que elijas
 • Guarda todo tu historial: cada ayuno, tu racha, tu promedio de los últimos 7, tu ayuno más largo y cuántas metas cumpliste
+
+MIRA TU PROGRESO
 • Agrega una nota a cualquier ayuno, agrega ayunos que olvidaste registrar, y edita o elimina cualquiera
 • Un registro de peso sencillo con una gráfica de 90 días, en kilogramos o libras
 • Exporta e importa tus ayunos y tu registro de peso en archivos CSV
-• Temas claro y oscuro
 
 QUÉ NO HACE
 • Mostrar anuncios

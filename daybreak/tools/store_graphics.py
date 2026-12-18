@@ -163,14 +163,14 @@ def frames(shots):
     tags = "".join(
         f"<span style='display:inline-block;padding:calc(14*var(--u)) calc(30*var(--u));margin:0 calc(14*var(--u)) calc(14*var(--u)) 0;"
         f"border-radius:999px;background:rgba(255,255,255,.16);font-size:calc(34*var(--u));font-weight:600'>{n}</span>"
-        for n in c.get("hero_tags", []))
-    tags = f"<div>{tags}</div>" if tags else ""
+        for n in c["hero_tags"])
+    tags = f"<div>{tags}</div>"
 
     return [
         ("01-no-ads", page(f"background:{ACCENT};color:#fff", f"""
             <div class="copy">
               <div class="kicker">Daybreak</div>
-              <h1>{c.get("hero_h1", c["no_ads"])}</h1>
+              <h1>{c["hero_h1"]}</h1>
               <div class="sub" style="opacity:.92">{c["list_sub"]}</div>
               {tags}
             </div>
@@ -233,7 +233,7 @@ def feature_graphic(shots):
           <img src="{data_uri(ICON)}" style="width:calc(64*var(--u));border-radius:calc(15*var(--u));box-shadow:0 0 0 calc(2*var(--u)) rgba(255,255,255,.35)">
           <span style="font-size:calc(28*var(--u));font-weight:700;letter-spacing:-.01em">Daybreak</span>
         </div>
-        <div style="font-size:calc(58*var(--u));line-height:1.05;font-weight:800;letter-spacing:-.035em;margin-top:calc(40*var(--u));white-space:nowrap">{c.get("hero_h1", c["no_ads"])}</div>
+        <div style="font-size:calc(58*var(--u));line-height:1.05;font-weight:800;letter-spacing:-.035em;margin-top:calc(40*var(--u));white-space:nowrap">{c["hero_h1"]}</div>
         <div style="font-size:calc(25*var(--u));font-weight:600;margin-top:calc(26*var(--u));opacity:.92">{c["fg_sub"]}</div>
       </div>
       {phone(shots['timer'], 330, 64, left="83%")}""")

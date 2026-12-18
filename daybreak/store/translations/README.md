@@ -2,7 +2,7 @@
 
 One file per Play Console language code. Format:
 
-- Line 1: app name (kept as "Daybreak: Fasting Timer" everywhere, to match the brand)
+- Line 1: app name: "Daybreak" plus the term people search for in that language (≤30 characters)
 - Line 2: short description (≤80 characters)
 - Line 3: blank
 - Rest: full description (≤4000 characters)
