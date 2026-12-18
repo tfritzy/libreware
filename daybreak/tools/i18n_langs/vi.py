@@ -145,7 +145,7 @@ PLURALS = dict(
 )
 
 STORE_COPY = dict(
-    hero_h1="Theo dõi mọi lần nhịn ăn.<br>Không gì bị khóa.",
+    hero_h1="Ghi mọi lần nhịn ăn.<br>Không gì bị khóa.",
     hero_tags=["Không quảng cáo", "Không đăng ký", "Không tài khoản"],
     list_sub="Đồng hồ nhịn ăn gián đoạn, có sẵn mọi tính năng.",
     plan_h1="16:8, 20:4, OMAD.<br>Có sẵn mọi chế độ.",

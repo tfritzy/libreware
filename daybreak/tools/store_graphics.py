@@ -168,13 +168,15 @@ def frames(shots):
 
     return [
         ("01-no-ads", page(f"background:{ACCENT};color:#fff", f"""
-            <div class="copy">
-              <div class="kicker">Daybreak</div>
-              <h1>{c["hero_h1"]}</h1>
-              <div class="sub" style="opacity:.92">{c["list_sub"]}</div>
-              {tags}
-            </div>
-            {phone(shots['timer'], 780, 720)}""")),
+            <div style="position:absolute;left:0;right:0;top:calc(130*var(--u));bottom:0;display:flex;flex-direction:column">
+              <div class="copy" style="position:static;margin:0 calc(80*var(--u))">
+                <div class="kicker">Daybreak</div>
+                <h1 style="font-size:calc(84*var(--u))">{c["hero_h1"]}</h1>
+                <div class="sub" style="opacity:.92">{c["list_sub"]}</div>
+                {tags}
+              </div>
+              <div style="position:relative;flex:1;margin-top:calc(60*var(--u))">{phone(shots['timer'], 780, 0)}</div>
+            </div>""")),
 
         ("02-every-plan", page(f"background:#E9EEEC;color:{INK}", f"""
             <div class="copy">
@@ -233,7 +235,7 @@ def feature_graphic(shots):
           <img src="{data_uri(ICON)}" style="width:calc(64*var(--u));border-radius:calc(15*var(--u));box-shadow:0 0 0 calc(2*var(--u)) rgba(255,255,255,.35)">
           <span style="font-size:calc(28*var(--u));font-weight:700;letter-spacing:-.01em">Daybreak</span>
         </div>
-        <div style="font-size:calc(58*var(--u));line-height:1.05;font-weight:800;letter-spacing:-.035em;margin-top:calc(40*var(--u));white-space:nowrap">{c["hero_h1"]}</div>
+        <div style="font-size:calc(52*var(--u));line-height:1.08;font-weight:800;letter-spacing:-.03em;margin-top:calc(36*var(--u))">{c["hero_h1"]}</div>
         <div style="font-size:calc(25*var(--u));font-weight:600;margin-top:calc(26*var(--u));opacity:.92">{c["fg_sub"]}</div>
       </div>
       {phone(shots['timer'], 330, 64, left="83%")}""")

@@ -145,7 +145,7 @@ PLURALS = dict(
 )
 
 STORE_COPY = dict(
-    hero_h1="모든 단식을 기록하세요.<br>잠긴 기능 없음.",
+    hero_h1="모든 단식 기록.<br>잠긴 기능 없음.",
     hero_tags=["광고 없음", "구독 없음", "계정 없음"],
     list_sub="모든 기능이 포함된 간헐적 단식 타이머.",
     plan_h1="16:8, 20:4, OMAD.<br>모든 플랜 포함.",

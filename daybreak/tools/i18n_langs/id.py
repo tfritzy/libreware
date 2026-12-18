@@ -145,7 +145,7 @@ PLURALS = dict(
 )
 
 STORE_COPY = dict(
-    hero_h1="Catat setiap puasa.<br>Tanpa ada yang dikunci.",
+    hero_h1="Catat setiap puasa.<br>Tak ada yang dikunci.",
     hero_tags=["Tanpa iklan", "Tanpa langganan", "Tanpa akun"],
     list_sub="Timer puasa intermiten dengan semua fitur sudah termasuk.",
     plan_h1="16:8, 20:4, OMAD.<br>Semua rencana tersedia.",

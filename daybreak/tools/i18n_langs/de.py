@@ -146,7 +146,7 @@ PLURALS = dict(
 )
 
 STORE_COPY = dict(
-    hero_h1="Jedes Fasten erfassen.<br>Nichts gesperrt.",
+    hero_h1="Jedes Fasten im Blick.<br>Nichts gesperrt.",
     hero_tags=["Keine Werbung", "Kein Abo", "Kein Konto"],
     list_sub="Ein Timer für Intervallfasten mit allen Funktionen inklusive.",
     plan_h1="16:8, 20:4, OMAD.<br>Alle Pläne inklusive.",
