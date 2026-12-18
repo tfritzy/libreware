@@ -105,8 +105,14 @@ enum FastHistory {
             guard let end = fast.end else { continue }
             days.formUnion(fastDays(start: fast.start, end: end, calendar: calendar))
         }
-        var day = calendar.startOfDay(for: now)
+        let today = calendar.startOfDay(for: now)
+        var day = today
         if !days.contains(day), let yesterday = calendar.date(byAdding: .day, value: -1, to: day) { day = yesterday }
+        if !days.contains(day), let running = active(fasts).map({ calendar.startOfDay(for: $0.start) }),
+           let yesterday = calendar.date(byAdding: .day, value: -1, to: today), running >= yesterday,
+           let before = calendar.date(byAdding: .day, value: -1, to: running) {
+            day = before
+        }
         var count = 0
         while days.contains(day) {
             count += 1

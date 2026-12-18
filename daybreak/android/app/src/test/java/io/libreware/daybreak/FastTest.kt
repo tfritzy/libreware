@@ -159,6 +159,12 @@ class FastTest {
         assertEquals(1, FastHistory.streak(fasts, at(13, 18), zone))
     }
 
+    @Test fun runningFastKeepsTheStreakAlive() {
+        val fasts = listOf(fast("a", 11, 15, 16), fast("b", 12, 15, 16), Fast("live", at(13, 15)))
+        assertEquals(2, FastHistory.streak(fasts, at(14, 4), zone))
+        assertEquals(0, FastHistory.streak(fasts.take(2), at(14, 4), zone))
+    }
+
     @Test fun runningFastDoesNotCount() {
         val fasts = listOf(fast("a", 12, 20, 16), Fast("live", at(13, 20)))
         assertEquals(1, FastHistory.streak(fasts, at(14, 15), zone))

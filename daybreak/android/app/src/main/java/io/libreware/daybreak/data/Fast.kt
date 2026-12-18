@@ -78,8 +78,11 @@ object FastHistory {
     fun streak(fasts: List<Fast>, now: Long, zone: ZoneId): Int {
         val days = HashSet<LocalDate>()
         completed(fasts).filter { it.reachedGoal(0) }.forEach { f -> days += fastDays(f.start, f.end!!, zone) }
-        var day = day(now, zone)
+        val today = day(now, zone)
+        var day = today
         if (day !in days) day = day.minusDays(1)
+        val running = active(fasts)?.let { day(it.start, zone) }
+        if (day !in days && running != null && running >= today.minusDays(1)) day = running.minusDays(1)
         var count = 0
         while (day in days) {
             count++
