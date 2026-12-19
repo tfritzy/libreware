@@ -27,7 +27,9 @@
     <string name="last_fast">Último ayuno</string>
     <string name="long_fast_note">Los ayunos de más de 24 horas no son para todos. Consulta primero a tu médico.</string>
     <string name="plan_intro">Se adelgaza sobre todo comiendo menos en total. Los ayunos largos pueden ayudar, pero cuesta más mantenerlos. Elige uno que puedas seguir y sube cuando te resulte fácil.</string>
-    <string name="plan_guide">%1$s · %2$s</string>
+    <string name="plan_group_daily">Planes diarios</string>
+    <string name="plan_group_long">Ayunos largos</string>
+    <string name="plan_custom_hint">Cualquier duración de 1 a 120 horas</string>
     <string name="level_easy">Fácil</string>
     <string name="level_moderate">Moderado</string>
     <string name="level_hard">Difícil</string>

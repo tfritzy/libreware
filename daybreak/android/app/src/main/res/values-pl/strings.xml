@@ -27,7 +27,9 @@
     <string name="last_fast">Ostatni post</string>
     <string name="long_fast_note">Post dłuższy niż 24 godziny nie jest dla każdego. Najpierw porozmawiaj z lekarzem.</string>
     <string name="plan_intro">Chudnie się głównie dzięki temu, że je się mniej w sumie. Dłuższy post może w tym pomóc, ale trudniej go utrzymać. Wybierz plan, którego się utrzymasz, i przejdź dalej, gdy stanie się łatwy.</string>
-    <string name="plan_guide">%1$s · %2$s</string>
+    <string name="plan_group_daily">Plany codzienne</string>
+    <string name="plan_group_long">Dłuższe posty</string>
+    <string name="plan_custom_hint">Dowolna długość od 1 do 120 godzin</string>
     <string name="level_easy">Łatwy</string>
     <string name="level_moderate">Średni</string>
     <string name="level_hard">Trudny</string>

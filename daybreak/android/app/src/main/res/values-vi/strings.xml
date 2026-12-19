@@ -27,7 +27,9 @@
     <string name="last_fast">Lần nhịn ăn trước</string>
     <string name="long_fast_note">Nhịn ăn quá 24 giờ không phù hợp với mọi người. Hãy hỏi bác sĩ trước.</string>
     <string name="plan_intro">Giảm cân chủ yếu nhờ tổng lượng ăn ít hơn. Nhịn ăn lâu hơn có thể giúp việc đó dễ hơn nhưng khó duy trì hơn. Hãy chọn kiểu bạn theo được, rồi nâng lên khi thấy dễ.</string>
-    <string name="plan_guide">%1$s · %2$s</string>
+    <string name="plan_group_daily">Kiểu hằng ngày</string>
+    <string name="plan_group_long">Nhịn ăn dài hơn</string>
+    <string name="plan_custom_hint">Độ dài bất kỳ, từ 1 đến 120 giờ</string>
     <string name="level_easy">Dễ</string>
     <string name="level_moderate">Vừa</string>
     <string name="level_hard">Khó</string>

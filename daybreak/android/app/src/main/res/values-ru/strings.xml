@@ -27,7 +27,9 @@
     <string name="last_fast">Последнее голодание</string>
     <string name="long_fast_note">Голодание дольше 24 часов подходит не всем. Сначала посоветуйтесь с врачом.</string>
     <string name="plan_intro">Вес уходит в основном за счёт того, что вы в целом едите меньше. Долгое голодание может в этом помочь, но его труднее выдержать. Выберите план, которого сможете придерживаться, и переходите дальше, когда станет легко.</string>
-    <string name="plan_guide">%1$s · %2$s</string>
+    <string name="plan_group_daily">На каждый день</string>
+    <string name="plan_group_long">Долгое голодание</string>
+    <string name="plan_custom_hint">Любая длительность от 1 до 120 часов</string>
     <string name="level_easy">Легко</string>
     <string name="level_moderate">Средне</string>
     <string name="level_hard">Трудно</string>

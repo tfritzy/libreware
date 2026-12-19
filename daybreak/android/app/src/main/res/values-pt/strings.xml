@@ -27,7 +27,9 @@
     <string name="last_fast">Último jejum</string>
     <string name="long_fast_note">Jejuns de mais de 24 horas não são para todo mundo. Consulte seu médico antes.</string>
     <string name="plan_intro">O emagrecimento vem principalmente de comer menos no total. Jejuns mais longos podem facilitar isso, mas são mais difíceis de manter. Escolha um que você consiga seguir e avance quando ficar fácil.</string>
-    <string name="plan_guide">%1$s · %2$s</string>
+    <string name="plan_group_daily">Planos diários</string>
+    <string name="plan_group_long">Jejuns mais longos</string>
+    <string name="plan_custom_hint">Qualquer duração de 1 a 120 horas</string>
     <string name="level_easy">Fácil</string>
     <string name="level_moderate">Moderado</string>
     <string name="level_hard">Difícil</string>

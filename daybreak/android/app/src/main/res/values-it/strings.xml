@@ -27,7 +27,9 @@
     <string name="last_fast">Ultimo digiuno</string>
     <string name="long_fast_note">I digiuni oltre le 24 ore non sono adatti a tutti. Parlane prima con il tuo medico.</string>
     <string name="plan_intro">Si dimagrisce soprattutto mangiando meno in totale. I digiuni più lunghi possono aiutare, ma sono più difficili da mantenere. Scegli un piano che riesci a seguire e sali quando ti sembra facile.</string>
-    <string name="plan_guide">%1$s · %2$s</string>
+    <string name="plan_group_daily">Piani giornalieri</string>
+    <string name="plan_group_long">Digiuni più lunghi</string>
+    <string name="plan_custom_hint">Qualsiasi durata da 1 a 120 ore</string>
     <string name="level_easy">Facile</string>
     <string name="level_moderate">Medio</string>
     <string name="level_hard">Difficile</string>

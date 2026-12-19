@@ -27,7 +27,9 @@
     <string name="last_fast">پچھلا روزہ</string>
     <string name="long_fast_note">24 گھنٹے سے لمبا روزہ ہر کسی کے لیے موزوں نہیں۔ پہلے اپنے ڈاکٹر سے مشورہ کریں۔</string>
     <string name="plan_intro">وزن زیادہ تر مجموعی طور پر کم کھانے سے کم ہوتا ہے۔ لمبا روزہ اس میں مدد کر سکتا ہے مگر اسے جاری رکھنا مشکل ہے۔ ایسا پلان چنیں جس پر قائم رہ سکیں، اور آسان لگے تو آگے بڑھیں۔</string>
-    <string name="plan_guide">%1$s · %2$s</string>
+    <string name="plan_group_daily">روزانہ پلان</string>
+    <string name="plan_group_long">لمبے روزے</string>
+    <string name="plan_custom_hint">1 سے 120 گھنٹے تک کوئی بھی مدت</string>
     <string name="level_easy">آسان</string>
     <string name="level_moderate">درمیانہ</string>
     <string name="level_hard">مشکل</string>

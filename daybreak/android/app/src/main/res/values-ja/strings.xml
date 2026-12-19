@@ -27,7 +27,9 @@
     <string name="last_fast">前回の断食</string>
     <string name="long_fast_note">24 時間を超える断食は誰にでも向いているわけではありません。先に医師に相談してください。</string>
     <string name="plan_intro">体重が減るのは、主に全体の食べる量が減るからです。長い断食はそれを助けますが、続けるのは難しくなります。続けられるプランを選び、楽になったら次に進みましょう。</string>
-    <string name="plan_guide">%1$s · %2$s</string>
+    <string name="plan_group_daily">毎日のプラン</string>
+    <string name="plan_group_long">長めの断食</string>
+    <string name="plan_custom_hint">1〜120 時間の好きな長さ</string>
     <string name="level_easy">やさしい</string>
     <string name="level_moderate">ふつう</string>
     <string name="level_hard">きつい</string>

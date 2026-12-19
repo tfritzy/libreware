@@ -11,7 +11,7 @@ import io.libreware.daybreak.ui.dayAndTime
 import io.libreware.daybreak.ui.daysSummary
 import io.libreware.daybreak.ui.duration
 import io.libreware.daybreak.ui.formatMinuteOfDay
-import io.libreware.daybreak.ui.planGuide
+import io.libreware.daybreak.ui.planInfo
 import io.libreware.daybreak.ui.planSubtitle
 import io.libreware.daybreak.ui.planTitle
 import io.libreware.daybreak.ui.weight
@@ -53,7 +53,7 @@ class LocalizationTest {
                 add(planTitle(c, it * 60))
                 add(planSubtitle(c, it * 60))
             }
-            Plans.PRESET_HOURS.forEach { add(planGuide(c, it * 60)!!) }
+            Plans.PRESET_HOURS.forEach { planInfo(c, it * 60)!!.let { i -> add(i.level); add(i.about) } }
             listOf(0L, 45L, 60L, 61L, 16 * 60L + 12).forEach { add(duration(c, it * Fast.MINUTE)) }
             add(dayAndTime(c, now - 16 * Fast.HOUR, now, zone))
             add(dayAndTime(c, now - 3 * Fast.DAY, now, zone))
@@ -116,8 +116,9 @@ class LocalizationTest {
         assertEquals("16:8", planTitle(c, 16 * 60))
         assertEquals("36 h", planTitle(c, 36 * 60))
         assertEquals("Extended fast", planSubtitle(c, 36 * 60))
-        assertEquals("Moderate · The most popular plan. Usually means skipping breakfast.", planGuide(c, 16 * 60))
-        assertEquals(null, planGuide(c, 17 * 60))
+        assertEquals("Moderate", planInfo(c, 16 * 60)!!.level)
+        assertEquals("The most popular plan. Usually means skipping breakfast.", planInfo(c, 16 * 60)!!.about)
+        assertEquals(null, planInfo(c, 17 * 60))
         assertEquals("16 h 12 min", duration(c, (16 * 60 + 12) * Fast.MINUTE))
         assertEquals("Yesterday, 8:30 PM", dayAndTime(c, now - 16 * Fast.HOUR, now, zone).replace('\u202F', ' '))
     }

@@ -27,7 +27,9 @@
     <string name="last_fast">पिछला उपवास</string>
     <string name="long_fast_note">24 घंटे से लंबे उपवास हर किसी के लिए सही नहीं होते। पहले अपने डॉक्टर से सलाह लें।</string>
     <string name="plan_intro">वज़न ज़्यादातर कुल मिलाकर कम खाने से घटता है। लंबा उपवास इसमें मदद कर सकता है, पर उसे निभाना कठिन है। ऐसा प्लान चुनें जिसे आप निभा सकें, और आसान लगने पर आगे बढ़ें।</string>
-    <string name="plan_guide">%1$s · %2$s</string>
+    <string name="plan_group_daily">रोज़ के प्लान</string>
+    <string name="plan_group_long">लंबे उपवास</string>
+    <string name="plan_custom_hint">1 से 120 घंटे तक कोई भी अवधि</string>
     <string name="level_easy">आसान</string>
     <string name="level_moderate">मध्यम</string>
     <string name="level_hard">कठिन</string>

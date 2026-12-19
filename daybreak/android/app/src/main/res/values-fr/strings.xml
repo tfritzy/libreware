@@ -27,7 +27,9 @@
     <string name="last_fast">Dernier jeûne</string>
     <string name="long_fast_note">Les jeûnes de plus de 24 heures ne conviennent pas à tout le monde. Parlez-en d\'abord à votre médecin.</string>
     <string name="plan_intro">On perd du poids surtout en mangeant moins au total. Les jeûnes plus longs peuvent aider, mais sont plus durs à tenir. Choisissez un plan que vous pouvez suivre, et passez au suivant quand il devient facile.</string>
-    <string name="plan_guide">%1$s · %2$s</string>
+    <string name="plan_group_daily">Programmes quotidiens</string>
+    <string name="plan_group_long">Jeûnes plus longs</string>
+    <string name="plan_custom_hint">N\'importe quelle durée, de 1 à 120 heures</string>
     <string name="level_easy">Facile</string>
     <string name="level_moderate">Modéré</string>
     <string name="level_hard">Difficile</string>

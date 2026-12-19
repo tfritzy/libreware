@@ -27,7 +27,9 @@
     <string name="last_fast">Puasa terakhir</string>
     <string name="long_fast_note">Puasa lebih dari 24 jam tidak cocok untuk semua orang. Tanyakan dokter Anda dulu.</string>
     <string name="plan_intro">Berat badan turun terutama karena total makan lebih sedikit. Puasa yang lebih lama bisa membantu, tapi lebih sulit dijalani. Pilih yang bisa Anda jalani, lalu naik saat sudah terasa mudah.</string>
-    <string name="plan_guide">%1$s · %2$s</string>
+    <string name="plan_group_daily">Rencana harian</string>
+    <string name="plan_group_long">Puasa lebih lama</string>
+    <string name="plan_custom_hint">Durasi apa pun dari 1 hingga 120 jam</string>
     <string name="level_easy">Mudah</string>
     <string name="level_moderate">Sedang</string>
     <string name="level_hard">Sulit</string>

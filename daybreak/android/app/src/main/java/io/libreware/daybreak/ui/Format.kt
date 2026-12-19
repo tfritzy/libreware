@@ -96,21 +96,30 @@ fun planSubtitle(context: Context, goalMinutes: Int): String {
     }
 }
 
-fun planGuide(context: Context, goalMinutes: Int): String? {
+class PlanInfo(val level: String, val effort: Int, val about: String)
+
+fun planInfo(context: Context, goalMinutes: Int): PlanInfo? {
     if (goalMinutes % 60 != 0) return null
-    val (level, about) = when (goalMinutes / 60) {
-        12 -> R.string.level_easy to R.string.plan_about_12
-        14 -> R.string.level_easy to R.string.plan_about_14
-        16 -> R.string.level_moderate to R.string.plan_about_16
-        18 -> R.string.level_moderate to R.string.plan_about_18
-        20 -> R.string.level_hard to R.string.plan_about_20
-        23 -> R.string.level_very_hard to R.string.plan_about_23
-        24 -> R.string.level_very_hard to R.string.plan_about_24
-        36 -> R.string.level_occasional to R.string.plan_about_36
-        48, 72 -> R.string.level_occasional to R.string.plan_about_long
+    val (effort, about) = when (goalMinutes / 60) {
+        12 -> 1 to R.string.plan_about_12
+        14 -> 1 to R.string.plan_about_14
+        16 -> 2 to R.string.plan_about_16
+        18 -> 2 to R.string.plan_about_18
+        20 -> 3 to R.string.plan_about_20
+        23 -> 4 to R.string.plan_about_23
+        24 -> 4 to R.string.plan_about_24
+        36 -> 0 to R.string.plan_about_36
+        48, 72 -> 0 to R.string.plan_about_long
         else -> return null
     }
-    return context.getString(R.string.plan_guide, context.getString(level), context.getString(about))
+    val level = when (effort) {
+        1 -> R.string.level_easy
+        2 -> R.string.level_moderate
+        3 -> R.string.level_hard
+        4 -> R.string.level_very_hard
+        else -> R.string.level_occasional
+    }
+    return PlanInfo(context.getString(level), effort, context.getString(about))
 }
 
 fun localizeDigits(text: String): String {

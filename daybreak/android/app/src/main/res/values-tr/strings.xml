@@ -27,7 +27,9 @@
     <string name="last_fast">Son oruç</string>
     <string name="long_fast_note">24 saatten uzun oruç herkese uygun değildir. Önce doktoruna danış.</string>
     <string name="plan_intro">Kilo kaybı çoğunlukla genel olarak daha az yemekten gelir. Uzun oruçlar bunu kolaylaştırabilir ama sürdürmesi daha zordur. Devam ettirebileceğin bir plan seç, kolay gelince bir üste geç.</string>
-    <string name="plan_guide">%1$s · %2$s</string>
+    <string name="plan_group_daily">Günlük planlar</string>
+    <string name="plan_group_long">Uzun oruçlar</string>
+    <string name="plan_custom_hint">1 ile 120 saat arası istediğin süre</string>
     <string name="level_easy">Kolay</string>
     <string name="level_moderate">Orta</string>
     <string name="level_hard">Zor</string>

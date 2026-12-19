@@ -27,7 +27,9 @@
     <string name="last_fast">上次断食</string>
     <string name="long_fast_note">超过 24 小时的断食并不适合所有人。请先咨询医生。</string>
     <string name="plan_intro">减重主要来自总体吃得更少。断食时间越长越容易做到这一点，但也越难坚持。选一个能坚持的方案，觉得轻松了再往上加。</string>
-    <string name="plan_guide">%1$s · %2$s</string>
+    <string name="plan_group_daily">每日方案</string>
+    <string name="plan_group_long">长时间断食</string>
+    <string name="plan_custom_hint">1 到 120 小时的任意时长</string>
     <string name="level_easy">轻松</string>
     <string name="level_moderate">适中</string>
     <string name="level_hard">较难</string>

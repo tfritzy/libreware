@@ -140,7 +140,9 @@ enum Plans {
     static let defaultGoalMinutes = 16 * 60
     static let minHours = 1
     static let maxHours = 120
-    static let presetHours = [12, 14, 16, 18, 20, 23, 24, 36, 48, 72]
+    static let dailyHours = [12, 14, 16, 18, 20, 23]
+    static let longHours = [24, 36, 48, 72]
+    static let presetHours = dailyHours + longHours
 
     static func isPreset(_ goalMinutes: Int) -> Bool {
         goalMinutes % 60 == 0 && presetHours.contains(goalMinutes / 60)

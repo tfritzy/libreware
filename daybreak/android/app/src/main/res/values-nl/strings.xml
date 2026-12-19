@@ -27,7 +27,9 @@
     <string name="last_fast">Laatste vasten</string>
     <string name="long_fast_note">Vasten langer dan 24 uur is niet voor iedereen geschikt. Overleg eerst met je arts.</string>
     <string name="plan_intro">Afvallen komt vooral door in totaal minder te eten. Langer vasten kan dat makkelijker maken, maar is lastiger vol te houden. Kies er een die je volhoudt, en ga een stap verder als het makkelijk voelt.</string>
-    <string name="plan_guide">%1$s · %2$s</string>
+    <string name="plan_group_daily">Dagelijkse schema\'s</string>
+    <string name="plan_group_long">Langer vasten</string>
+    <string name="plan_custom_hint">Elke duur van 1 tot 120 uur</string>
     <string name="level_easy">Makkelijk</string>
     <string name="level_moderate">Gemiddeld</string>
     <string name="level_hard">Moeilijk</string>

@@ -27,7 +27,9 @@
     <string name="last_fast">Останнє голодування</string>
     <string name="long_fast_note">Голодування понад 24 години підходить не всім. Спершу порадьтеся з лікарем.</string>
     <string name="plan_intro">Вага зменшується здебільшого через те, що ви загалом їсте менше. Довше голодування може в цьому допомогти, але його важче витримати. Оберіть план, якого зможете дотримуватися, і переходьте далі, коли стане легко.</string>
-    <string name="plan_guide">%1$s · %2$s</string>
+    <string name="plan_group_daily">На кожен день</string>
+    <string name="plan_group_long">Довге голодування</string>
+    <string name="plan_custom_hint">Будь-яка тривалість від 1 до 120 годин</string>
     <string name="level_easy">Легко</string>
     <string name="level_moderate">Середньо</string>
     <string name="level_hard">Важко</string>

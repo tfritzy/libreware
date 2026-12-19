@@ -5,7 +5,9 @@ object Plans {
     const val MIN_HOURS = 1
     const val MAX_HOURS = 120
 
-    val PRESET_HOURS = listOf(12, 14, 16, 18, 20, 23, 24, 36, 48, 72)
+    val DAILY_HOURS = listOf(12, 14, 16, 18, 20, 23)
+    val LONG_HOURS = listOf(24, 36, 48, 72)
+    val PRESET_HOURS = DAILY_HOURS + LONG_HOURS
 
     fun isPreset(goalMinutes: Int): Boolean = goalMinutes % 60 == 0 && goalMinutes / 60 in PRESET_HOURS
 

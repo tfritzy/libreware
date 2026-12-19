@@ -27,7 +27,9 @@
     <string name="last_fast">Letztes Fasten</string>
     <string name="long_fast_note">Fasten über 24 Stunden ist nicht für alle geeignet. Sprich vorher mit deiner Ärztin oder deinem Arzt.</string>
     <string name="plan_intro">Abnehmen kommt vor allem davon, insgesamt weniger zu essen. Längeres Fasten kann das erleichtern, ist aber schwerer durchzuhalten. Wähl einen Plan, den du durchhältst, und steig auf, wenn er dir leichtfällt.</string>
-    <string name="plan_guide">%1$s · %2$s</string>
+    <string name="plan_group_daily">Tägliche Pläne</string>
+    <string name="plan_group_long">Längeres Fasten</string>
+    <string name="plan_custom_hint">Beliebige Dauer von 1 bis 120 Stunden</string>
     <string name="level_easy">Leicht</string>
     <string name="level_moderate">Mittel</string>
     <string name="level_hard">Schwer</string>

@@ -27,7 +27,9 @@
     <string name="last_fast">শেষ উপবাস</string>
     <string name="long_fast_note">২৪ ঘণ্টার বেশি উপবাস সবার জন্য উপযুক্ত নয়। আগে আপনার ডাক্তারের সঙ্গে কথা বলুন।</string>
     <string name="plan_intro">ওজন কমে মূলত সব মিলিয়ে কম খাওয়ার ফলে। লম্বা উপবাস এতে সাহায্য করতে পারে, তবে চালিয়ে যাওয়া কঠিন। এমন প্ল্যান বেছে নিন যা আপনি চালিয়ে যেতে পারবেন, আর সহজ লাগলে এক ধাপ এগোন।</string>
-    <string name="plan_guide">%1$s · %2$s</string>
+    <string name="plan_group_daily">প্রতিদিনের প্ল্যান</string>
+    <string name="plan_group_long">দীর্ঘ উপবাস</string>
+    <string name="plan_custom_hint">১ থেকে ১২০ ঘণ্টার যেকোনো সময়</string>
     <string name="level_easy">সহজ</string>
     <string name="level_moderate">মাঝারি</string>
     <string name="level_hard">কঠিন</string>

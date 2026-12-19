@@ -107,9 +107,10 @@ final class FastTests: XCTestCase {
 
     func testEveryPresetPlanHasGuidance() {
         for hours in Plans.presetHours {
-            XCTAssertNotNil(Format.planGuide(hours * 60), "\(hours) h")
+            XCTAssertNotNil(Format.planInfo(hours * 60), "\(hours) h")
         }
-        XCTAssertNil(Format.planGuide(17 * 60))
+        XCTAssertEqual(Format.planInfo(20 * 60)?.effort, 3)
+        XCTAssertNil(Format.planInfo(17 * 60))
     }
 }
 

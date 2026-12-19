@@ -187,7 +187,7 @@ class AppFlowTest {
         launch()
         tap(s(R.string.plan))
         tapInDialog("18:6")
-        tapInDialog(s(R.string.ok))
+        tapInDialog(s(R.string.save))
         assertEquals(18 * 60, Settings.get(context).goalMinutes)
         text("18:6").assertIsDisplayed()
 
@@ -200,7 +200,7 @@ class AppFlowTest {
         repeat(10) { compose.onNode(hasContentDescription(s(R.string.more_hours))).scrolledTo().performClick() }
         inDialog(s(R.string.long_fast_note)).scrolledTo().assertIsDisplayed()
         screenshot("plan_custom")
-        tapInDialog(s(R.string.ok))
+        tapInDialog(s(R.string.save))
         assertEquals(28 * 60, FastStore.active(context)!!.goalMinutes)
         assertEquals(18 * 60, Settings.get(context).goalMinutes)
     }

@@ -27,7 +27,9 @@
     <string name="last_fast">ครั้งล่าสุด</string>
     <string name="long_fast_note">การอดอาหารเกิน 24 ชั่วโมงไม่เหมาะกับทุกคน ปรึกษาแพทย์ก่อน</string>
     <string name="plan_intro">การลดน้ำหนักมาจากการกินน้อยลงโดยรวมเป็นหลัก การอดนานขึ้นช่วยได้แต่ทำต่อเนื่องยากกว่า เลือกแบบที่ทำได้จริง แล้วค่อยขยับขึ้นเมื่อรู้สึกง่าย</string>
-    <string name="plan_guide">%1$s · %2$s</string>
+    <string name="plan_group_daily">แผนรายวัน</string>
+    <string name="plan_group_long">การอดอาหารนานขึ้น</string>
+    <string name="plan_custom_hint">ตั้งได้ตั้งแต่ 1 ถึง 120 ชั่วโมง</string>
     <string name="level_easy">ง่าย</string>
     <string name="level_moderate">ปานกลาง</string>
     <string name="level_hard">ยาก</string>

@@ -27,7 +27,9 @@
     <string name="last_fast">آخر صيام</string>
     <string name="long_fast_note">الصيام لأكثر من 24 ساعة لا يناسب الجميع. استشر طبيبك أولًا.</string>
     <string name="plan_intro">يأتي فقدان الوزن في الغالب من تناول طعام أقل إجمالًا. الصيام الأطول قد يسهّل ذلك لكنه أصعب في الاستمرار. اختر خطة تستطيع الالتزام بها، وانتقل للأعلى عندما تصبح سهلة.</string>
-    <string name="plan_guide">%1$s · %2$s</string>
+    <string name="plan_group_daily">خطط يومية</string>
+    <string name="plan_group_long">صيام أطول</string>
+    <string name="plan_custom_hint">أي مدة من 1 إلى 120 ساعة</string>
     <string name="level_easy">سهل</string>
     <string name="level_moderate">متوسط</string>
     <string name="level_hard">صعب</string>

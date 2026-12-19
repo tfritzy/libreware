@@ -59,22 +59,23 @@ enum Format {
         return goalMinutes < 24 * 60 ? L.t("custom") : L.t("plan_extended")
     }
 
-    static func planGuide(_ goalMinutes: Int) -> String? {
+    static func planInfo(_ goalMinutes: Int) -> PlanInfo? {
         guard goalMinutes % 60 == 0 else { return nil }
-        let keys: (String, String)
+        let pair: (Int, String)
         switch goalMinutes / 60 {
-        case 12: keys = ("level_easy", "plan_about_12")
-        case 14: keys = ("level_easy", "plan_about_14")
-        case 16: keys = ("level_moderate", "plan_about_16")
-        case 18: keys = ("level_moderate", "plan_about_18")
-        case 20: keys = ("level_hard", "plan_about_20")
-        case 23: keys = ("level_very_hard", "plan_about_23")
-        case 24: keys = ("level_very_hard", "plan_about_24")
-        case 36: keys = ("level_occasional", "plan_about_36")
-        case 48, 72: keys = ("level_occasional", "plan_about_long")
+        case 12: pair = (1, "plan_about_12")
+        case 14: pair = (1, "plan_about_14")
+        case 16: pair = (2, "plan_about_16")
+        case 18: pair = (2, "plan_about_18")
+        case 20: pair = (3, "plan_about_20")
+        case 23: pair = (4, "plan_about_23")
+        case 24: pair = (4, "plan_about_24")
+        case 36: pair = (0, "plan_about_36")
+        case 48, 72: pair = (0, "plan_about_long")
         default: return nil
         }
-        return L.t("plan_guide", L.t(keys.0), L.t(keys.1))
+        let level = ["level_occasional", "level_easy", "level_moderate", "level_hard", "level_very_hard"][pair.0]
+        return PlanInfo(level: L.t(level), effort: pair.0, about: L.t(pair.1))
     }
 
     static func weightNumber(_ kg: Double, unit: WeightUnit) -> String {
@@ -109,4 +110,10 @@ enum Format {
                 .joined(separator: ", ")
         }
     }
+}
+
+struct PlanInfo {
+    let level: String
+    let effort: Int
+    let about: String
 }
