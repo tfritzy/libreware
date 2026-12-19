@@ -110,7 +110,7 @@ class AppFlowTest {
     private fun inDialog(value: String) = compose.onNode(hasText(value) and hasAnyAncestor(isDialog()))
 
     private fun tapInDialog(value: String) {
-        inDialog(value).performClick()
+        inDialog(value).performScrollTo().performClick()
         compose.waitForIdle()
     }
 
@@ -194,8 +194,9 @@ class AppFlowTest {
 
         tap(s(R.string.goal))
         tapInDialog(s(R.string.custom))
-        repeat(10) { compose.onNode(hasContentDescription(s(R.string.more_hours))).performClick() }
-        inDialog(s(R.string.long_fast_note)).assertIsDisplayed()
+        compose.waitForIdle()
+        repeat(10) { compose.onNode(hasContentDescription(s(R.string.more_hours))).performScrollTo().performClick() }
+        inDialog(s(R.string.long_fast_note)).performScrollTo().assertIsDisplayed()
         screenshot("plan_custom")
         tapInDialog(s(R.string.ok))
         assertEquals(28 * 60, FastStore.active(context)!!.goalMinutes)

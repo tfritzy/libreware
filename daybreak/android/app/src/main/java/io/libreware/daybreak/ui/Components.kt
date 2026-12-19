@@ -42,6 +42,7 @@ import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -191,6 +192,8 @@ fun PlanDialog(
     val startHours = Plans.clampHours((goalMinutes + 30) / 60)
     var hours by remember { mutableIntStateOf(startHours) }
     var custom by remember { mutableStateOf(!Plans.isPreset(startHours * 60)) }
+    val scroll = rememberScrollState()
+    LaunchedEffect(custom) { if (custom) scroll.animateScrollTo(scroll.maxValue) }
 
     BasicAlertDialog(onDismissRequest = onDismiss) {
         Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
@@ -200,7 +203,7 @@ fun PlanDialog(
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.padding(horizontal = 24.dp).padding(bottom = 12.dp),
                 )
-                Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                Column(Modifier.weight(1f, fill = false).verticalScroll(scroll)) {
                     Text(
                         stringResource(R.string.plan_intro),
                         style = MaterialTheme.typography.bodyMedium,
