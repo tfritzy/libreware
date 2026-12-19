@@ -243,7 +243,16 @@ def capture(play, tmp):
     time.sleep(0.5)
     screencap(os.path.join(out_dir, "raw-timer.png"))
 
-    tap(find(play, nodes, text(lang, "goal")))
+    goal = find(play, nodes, text(lang, "goal"))
+    for attempt in range(8):
+        if attempt % 4 == 0:
+            tap(goal)
+        if any(t == text(lang, "plan_intro") for t, _ in ui_nodes()):
+            break
+        time.sleep(0.5)
+    else:
+        sys.exit(f"{play}: the plan dialog did not open")
+    time.sleep(0.5)
     screencap(os.path.join(out_dir, "raw-plan.png"))
     sh("input keyevent 4")
     time.sleep(0.5)
