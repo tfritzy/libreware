@@ -286,14 +286,14 @@ private fun PlanOption(title: String, subtitle: String?, guide: String?, selecte
         RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(8.dp))
         Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                Text(title, style = MaterialTheme.typography.bodyLarge, softWrap = false)
                 if (subtitle != null) {
                     Text(
                         subtitle,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.End,
-                        modifier = Modifier.padding(start = 12.dp, end = 8.dp),
+                        modifier = Modifier.weight(1f).padding(start = 12.dp, end = 8.dp),
                     )
                 }
             }
