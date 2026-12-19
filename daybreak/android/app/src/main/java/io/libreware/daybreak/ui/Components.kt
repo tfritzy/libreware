@@ -201,11 +201,18 @@ fun PlanDialog(
                     modifier = Modifier.padding(horizontal = 24.dp).padding(bottom = 12.dp),
                 )
                 Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                    Text(
+                        stringResource(R.string.plan_intro),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 24.dp).padding(bottom = 8.dp),
+                    )
                     Plans.PRESET_HOURS.forEach { h ->
                         val selected = !custom && hours == h
                         PlanOption(
                             title = planTitle(context, h * 60),
                             subtitle = planSubtitle(context, h * 60),
+                            guide = planGuide(context, h * 60),
                             selected = selected,
                             onSelect = {
                                 hours = h
@@ -216,6 +223,7 @@ fun PlanDialog(
                     PlanOption(
                         title = stringResource(R.string.custom),
                         subtitle = null,
+                        guide = null,
                         selected = custom,
                         onSelect = { custom = true },
                     )
@@ -264,7 +272,7 @@ fun PlanDialog(
 }
 
 @Composable
-private fun PlanOption(title: String, subtitle: String?, selected: Boolean, onSelect: () -> Unit) {
+private fun PlanOption(title: String, subtitle: String?, guide: String?, selected: Boolean, onSelect: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -273,15 +281,27 @@ private fun PlanOption(title: String, subtitle: String?, selected: Boolean, onSe
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(8.dp))
-        Text(title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-        if (subtitle != null) {
-            Text(
-                subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.End,
-                modifier = Modifier.padding(start = 12.dp, end = 8.dp),
-            )
+        Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                if (subtitle != null) {
+                    Text(
+                        subtitle,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.padding(start = 12.dp, end = 8.dp),
+                    )
+                }
+            }
+            if (guide != null) {
+                Text(
+                    guide,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(end = 8.dp, top = 2.dp),
+                )
+            }
         }
     }
 }

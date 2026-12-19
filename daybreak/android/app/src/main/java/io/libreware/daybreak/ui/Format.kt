@@ -96,6 +96,23 @@ fun planSubtitle(context: Context, goalMinutes: Int): String {
     }
 }
 
+fun planGuide(context: Context, goalMinutes: Int): String? {
+    if (goalMinutes % 60 != 0) return null
+    val (level, about) = when (goalMinutes / 60) {
+        12 -> R.string.level_easy to R.string.plan_about_12
+        14 -> R.string.level_easy to R.string.plan_about_14
+        16 -> R.string.level_moderate to R.string.plan_about_16
+        18 -> R.string.level_moderate to R.string.plan_about_18
+        20 -> R.string.level_hard to R.string.plan_about_20
+        23 -> R.string.level_very_hard to R.string.plan_about_23
+        24 -> R.string.level_very_hard to R.string.plan_about_24
+        36 -> R.string.level_occasional to R.string.plan_about_36
+        48, 72 -> R.string.level_occasional to R.string.plan_about_long
+        else -> return null
+    }
+    return context.getString(R.string.plan_guide, context.getString(level), context.getString(about))
+}
+
 fun localizeDigits(text: String): String {
     val zero = DecimalStyle.of(Locale.getDefault()).zeroDigit
     if (zero == '0') return text

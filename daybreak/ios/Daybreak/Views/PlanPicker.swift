@@ -21,6 +21,9 @@ struct PlanPicker: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(Format.planTitle(hours * 60)).foregroundStyle(.primary)
                                 Text(Format.planSubtitle(hours * 60)).font(.footnote).foregroundStyle(.secondary)
+                                if let guide = Format.planGuide(hours * 60) {
+                                    Text(guide).font(.footnote).foregroundStyle(.secondary)
+                                }
                             }
                             Spacer()
                             if goalMinutes == hours * 60 {
@@ -29,6 +32,8 @@ struct PlanPicker: View {
                         }
                     }
                 }
+            } header: {
+                Text("plan_intro").textCase(nil)
             }
 
             Section {

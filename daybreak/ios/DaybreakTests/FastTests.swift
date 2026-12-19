@@ -104,6 +104,13 @@ final class FastTests: XCTestCase {
         XCTAssertEqual(Plans.clampHours(500), Plans.maxHours)
         XCTAssertEqual(Plans.clampHours(0), Plans.minHours)
     }
+
+    func testEveryPresetPlanHasGuidance() {
+        for hours in Plans.presetHours {
+            XCTAssertNotNil(Format.planGuide(hours * 60), "\(hours) h")
+        }
+        XCTAssertNil(Format.planGuide(17 * 60))
+    }
 }
 
 final class CsvTests: XCTestCase {

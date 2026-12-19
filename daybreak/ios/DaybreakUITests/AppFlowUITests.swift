@@ -100,8 +100,8 @@ final class AppFlowUITests: XCTestCase {
 
         app.buttons["Start fast"].tap()
         button(startingWith: "Goal").tap()
-        app.swipeUp()
         let stepper = app.steppers.firstMatch
+        for _ in 0..<4 where !(stepper.exists && stepper.isHittable) { app.swipeUp() }
         expect(stepper)
         let increment = stepper.buttons.element(boundBy: stepper.buttons.count - 1)
         for _ in 0..<10 { increment.tap() }
