@@ -40,7 +40,7 @@
     <string name="plan_about_20">มื้อใหญ่หนึ่งมื้อกับของว่าง จะหิวมากขึ้น</string>
     <string name="plan_about_23">วันละมื้อ (OMAD) ได้สารอาหารครบยาก</string>
     <string name="plan_about_24">จากมื้อเย็นถึงมื้อเย็น สัปดาห์ละหนึ่งหรือสองครั้ง ไม่ใช่ทุกวัน</string>
-    <string name="plan_about_36">ไม่กินอาหารทั้งวัน นานๆ ครั้ง ปรึกษาแพทย์ก่อน</string>
+    <string name="plan_about_36">ไม่กินอาหารทั้งวัน ปรึกษาแพทย์ก่อน</string>
     <string name="plan_about_long">นานๆ ครั้ง และเมื่อแพทย์อนุญาตเท่านั้น</string>
     <string name="fewer_hours">ลดชั่วโมง</string>
     <string name="more_hours">เพิ่มชั่วโมง</string>
